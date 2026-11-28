@@ -3050,6 +3050,19 @@
   flex: 1 1 200px;
 }
 
+/* Visibilidad inicial sin parpadeo: Lectura Cómoda en móvil (<=900px) y PDF en escritorio (>900px) */
+@media (min-width: 901px) {
+  .reading-mode-wrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .pdf-protected-wrapper {
+    display: none;
+  }
+}
+
 /* ==========================================================================
    MODO LECTURA CÓMODA (estudio.html · Texto Editorial Adaptable + Temas)
    ========================================================================== */

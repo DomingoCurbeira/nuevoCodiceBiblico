@@ -30,6 +30,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
+  const esHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+  const urlEstudio = (id) =>
+    esHttp
+      ? `estudios/${encodeURIComponent(id)}/`
+      : `estudio.html?id=${encodeURIComponent(id)}`;
+
   const RUTAS_DOCTRINALES = [
     {
       roman: 'Ruta I',
@@ -216,7 +222,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const esLeido = leidosSet.has(ep.id);
         const badgeText = ep.edicion || `Estudio ${idx + 1}`;
         return `
-          <a href="estudio.html?id=${encodeURIComponent(ep.id)}" class="route-ep-row${esLeido ? ' is-read' : ''}">
+          <a href="${urlEstudio(ep.id)}" class="route-ep-row${esLeido ? ' is-read' : ''}">
             <span class="route-ep-num">${esLeido ? '✓' : idx + 1}</span>
             <div class="route-ep-info">
               <span class="route-ep-edition">${escapeHtml(badgeText)}</span>
@@ -252,7 +258,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="route-modal-actions">
         ${
           siguientePorLeer
-            ? `<a href="estudio.html?id=${encodeURIComponent(siguientePorLeer.id)}" class="btn btn-bronze">
+            ? `<a href="${urlEstudio(siguientePorLeer.id)}" class="btn btn-bronze">
                 ${escapeHtml(ctaLabel)}
               </a>`
             : ''
@@ -489,7 +495,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const esLeido = leidosSet.has(estudio.id);
         return `
         <article class="study-card${esLeido ? ' is-read' : ''}">
-          <a href="estudio.html?id=${encodeURIComponent(estudio.id)}" class="study-cover-wrap" aria-label="Leer ${estudio.titulo}">
+          <a href="${urlEstudio(estudio.id)}" class="study-cover-wrap" aria-label="Leer ${estudio.titulo}">
             <img src="${estudio.portada}" alt="Portada de ${estudio.titulo}" class="study-cover-img" loading="lazy">
             ${esLeido ? '<span class="study-read-badge" title="Ya leíste este estudio">✓ Leído</span>' : ''}
             <span class="study-edition-badge">${estudio.edicion || 'Estudio'}</span>
@@ -497,13 +503,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="study-body">
             <div class="study-series">${estudio.serie}</div>
             <h2 class="study-title">
-              <a href="estudio.html?id=${encodeURIComponent(estudio.id)}">${estudio.titulo}</a>
+              <a href="${urlEstudio(estudio.id)}">${estudio.titulo}</a>
             </h2>
             <div class="study-scripture">${estudio.referencia}</div>
             <p class="study-excerpt">${estudio.subtitulo}</p>
             <div class="study-footer">
               <span class="${esLeido ? 'study-footer-read' : ''}">${esLeido ? '✓ Estudio leído' : 'Lectura en línea · PDF'}</span>
-              <a href="estudio.html?id=${encodeURIComponent(estudio.id)}" class="study-read-link">
+              <a href="${urlEstudio(estudio.id)}" class="study-read-link">
                 ${esLeido ? 'Volver a leer' : 'Leer estudio'}
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M5 12h14M12 5l7 7-7 7"/>

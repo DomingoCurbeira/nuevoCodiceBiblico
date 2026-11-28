@@ -3,9 +3,27 @@
  * Visor de estudios teológicos basado en Mozilla PDF.js (<canvas> puro).
  * Renderiza todas las páginas del documento completo sin capa de texto seleccionable.
  */
-document.addEventListener('DOMContentLoaded', async () => {
+function obtenerStudyIdActual() {
   const params = new URLSearchParams(window.location.search);
-  const studyId = params.get('id') || 'bautismo';
+  const fromQuery = params.get('id');
+  if (fromQuery) return fromQuery;
+  if (document.documentElement.dataset.studyId) {
+    return document.documentElement.dataset.studyId;
+  }
+  const pathMatch = window.location.pathname.match(/\/estudios\/([^/]+)/);
+  if (pathMatch) return decodeURIComponent(pathMatch[1]);
+  return 'bautismo';
+}
+
+function obtenerUrlEstudio(id) {
+  const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+  return isHttp
+    ? `estudios/${encodeURIComponent(id)}/`
+    : `estudio.html?id=${encodeURIComponent(id)}`;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const studyId = obtenerStudyIdActual();
 
   const stageEl = document.getElementById('pdf-canvas-stage');
   const wrapperEl = document.getElementById('pdf-protected-wrapper');
@@ -261,7 +279,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="episode-nav-grid">
           ${
             prevEstudio
-              ? `<a href="estudio.html?id=${encodeURIComponent(prevEstudio.id)}" class="episode-nav-card prev">
+              ? `<a href="${obtenerUrlEstudio(prevEstudio.id)}" class="episode-nav-card prev">
                   <span class="episode-nav-dir">← Episodio Anterior · ${escapeHtml(prevEstudio.edicion || 'Estudio')}</span>
                   <span class="episode-nav-title">${checkLeido(prevEstudio)}${escapeHtml(acortarTitulo(prevEstudio.titulo))}</span>
                 </a>`
@@ -269,7 +287,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           }
           ${
             nextEstudio
-              ? `<a href="estudio.html?id=${encodeURIComponent(nextEstudio.id)}" class="episode-nav-card next">
+              ? `<a href="${obtenerUrlEstudio(nextEstudio.id)}" class="episode-nav-card next">
                   <span class="episode-nav-dir">Siguiente Episodio · ${escapeHtml(nextEstudio.edicion || 'Estudio')} →</span>
                   <span class="episode-nav-title">${checkLeido(nextEstudio)}${escapeHtml(acortarTitulo(nextEstudio.titulo))}</span>
                 </a>`
@@ -292,7 +310,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="sidebar-episode-links">
           ${
             prevEstudio
-              ? `<a href="estudio.html?id=${encodeURIComponent(prevEstudio.id)}" class="sidebar-episode-link">
+              ? `<a href="${obtenerUrlEstudio(prevEstudio.id)}" class="sidebar-episode-link">
                   <span class="sidebar-ep-dir">← Anterior (${escapeHtml(prevEstudio.edicion || 'Estudio')})</span>
                   <span class="sidebar-ep-title">${checkLeido(prevEstudio)}${escapeHtml(acortarTitulo(prevEstudio.titulo))}</span>
                 </a>`
@@ -300,7 +318,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           }
           ${
             nextEstudio
-              ? `<a href="estudio.html?id=${encodeURIComponent(nextEstudio.id)}" class="sidebar-episode-link is-next">
+              ? `<a href="${obtenerUrlEstudio(nextEstudio.id)}" class="sidebar-episode-link is-next">
                   <span class="sidebar-ep-dir">Siguiente (${escapeHtml(nextEstudio.edicion || 'Estudio')}) →</span>
                   <span class="sidebar-ep-title">${checkLeido(nextEstudio)}${escapeHtml(acortarTitulo(nextEstudio.titulo))}</span>
                 </a>`
@@ -398,8 +416,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   let lecturaCargando = false;
   let modoVistaActual = window.matchMedia('(max-width: 900px)').matches ? 'lectura' : 'pdf';
 
+  function observarFinLectura() {
+    const colophonEl = document.getElementById('reading-colophon-end');
+    if (colophonEl && 'IntersectionObserver' in window) {
+      const renderedAt = Date.now();
+      const obs = new IntersectionObserver(
+        entries => {
+          if (entries.some(en => en.isIntersecting)) {
+            if (Date.now() - renderedAt > 1500 && !usuarioDesmarcoManual) {
+              marcarEstudioLeido(true, false);
+              obs.disconnect();
+            }
+          }
+        },
+        { threshold: 0.4 }
+      );
+      obs.observe(colophonEl);
+    }
+  }
+
   async function cargarModoLectura() {
     if (!readingSheetEl || lecturaCargada || lecturaCargando) return;
+    if (readingSheetEl.dataset.prerendered === 'true') {
+      lecturaCargada = true;
+      observarFinLectura();
+      return;
+    }
     lecturaCargando = true;
     try {
       const res = await fetch(`data/textos/${encodeURIComponent(estudio.id)}.json`);
@@ -457,24 +499,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       `;
 
       lecturaCargada = true;
-
-      // Marcar estudio como leído automáticamente al llegar al colofón final en Modo Lectura
-      const colophonEl = document.getElementById('reading-colophon-end');
-      if (colophonEl && 'IntersectionObserver' in window) {
-        const renderedAt = Date.now();
-        const obs = new IntersectionObserver(
-          entries => {
-            if (entries.some(en => en.isIntersecting)) {
-              if (Date.now() - renderedAt > 1500 && !usuarioDesmarcoManual) {
-                marcarEstudioLeido(true, false);
-                obs.disconnect();
-              }
-            }
-          },
-          { threshold: 0.4 }
-        );
-        obs.observe(colophonEl);
-      }
+      observarFinLectura();
     } catch (err) {
       console.error('Error cargando Modo Lectura Cómoda:', err);
       // Si el texto no está disponible, abrir automáticamente el visor PDF A4
@@ -742,8 +767,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // Renderizado de Infografía Doctrinal, Esquema de Contraste y Axiomas
 document.addEventListener('DOMContentLoaded', async () => {
-  const params = new URLSearchParams(window.location.search);
-  const studyId = params.get('id') || 'bautismo';
+  const studyId = obtenerStudyIdActual();
   const infoSection = document.getElementById('study-infographic-section');
 
   if (!infoSection) return;
@@ -756,7 +780,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const info = estudio.infografia;
 
-    infoSection.innerHTML = `
+    if (infoSection.dataset.prerendered !== 'true') {
+      infoSection.innerHTML = `
       <div class="infographic-header">
         <span class="eyebrow">Esquema Doctrinal e Infografía</span>
         <h2>${info.tema_central}</h2>
@@ -843,6 +868,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           .join('')}
       </div>
     `;
+    }
 
     infoSection.querySelectorAll('.btn-copy-axiom').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1128,8 +1154,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (!btnDownload) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const studyId = params.get('id') || 'bautismo';
+  const studyId = obtenerStudyIdActual();
   let estudioActual = null;
   let modoDescargaPendiente = 'completo'; // 'completo' | 'lamina'
 
