@@ -1,6 +1,40 @@
 {
   "palabras": [
     {
+      "id": "gehena-gr",
+      "termino": "Gehena",
+      "original": "γέεννα",
+      "transliteracion": "géenna",
+      "strong": "G1067",
+      "idioma": "Griego",
+      "raiz": "Transcripción griega del hebreo Gê-Hinnōm (גֵּיא הִנֹּם, «valle de Hinom»), al sur de Jerusalén; figura del juicio final y el lago de fuego.",
+      "significado_exegetico": "En labios de Jesús (Mateo 5:22; 10:28; 23:33), Gehena designa el lugar del juicio final y la condenación eterna, preparado originalmente «para el diablo y sus ángeles» (Mateo 25:41). La Escritura jamás lo presenta como el reino o trono desde donde Satanás gobierna, sino como la prisión judicial bajo la autoridad soberana de Dios donde el mismo adversario será arrojado y juzgado para siempre (Apocalipsis 20:10).",
+      "cita": "Mateo 10:28",
+      "versiculo": "«Temed más bien a aquel que puede destruir el alma y el cuerpo en el infierno (géenna).»",
+      "cristologia": "Cristo sufrió en la cruz el juicio justo que merecía nuestra rebelión para librarnos de la ira venidera; en Él descansamos seguros porque toda autoridad sobre la vida, la muerte y el juicio pertenece únicamente a Dios.",
+      "estudio_relacionado": {
+        "id": "temor-al-creador",
+        "titulo": "¿Por Qué Algunos Temen a la Criatura Más que al Creador?"
+      }
+    },
+    {
+      "id": "makrothymeo-gr",
+      "termino": "Makrothyméō",
+      "original": "μακροθυμέω",
+      "transliteracion": "makrothyméō",
+      "strong": "G3114",
+      "idioma": "Griego",
+      "raiz": "De makrós (largo, distante) + thymós (ánimo, ardor, ira). Tener largo aliento, paciencia incansable y lentitud soberana para airarse.",
+      "significado_exegetico": "En 2 Pedro 3:9, el apóstol declara que el Señor «es paciente (makrothyméō) para con nosotros, no queriendo que ninguno perezca, sino que todos procedan al arrepentimiento». Desmiente por completo la caricatura de un Dios frío que espera un tropiezo para entregar a sus criaturas al enemigo; revela un corazón misericordioso que sostiene la historia con paciencia redentora mientras hay vida.",
+      "cita": "2 Pedro 3:9",
+      "versiculo": "«El Señor no retarda su promesa, según algunos la tienen por tardanza, sino que es paciente (makrothyméō) para con nosotros, no queriendo que ninguno perezca, sino que todos procedan al arrepentimiento.»",
+      "cristologia": "La paciencia de Dios tiene su prueba suprema en Jesucristo: el Padre envió a Su Hijo para salvar pecadores y hoy nos concede un Abogado justo ante Su trono cuando tropezamos y volvemos en arrepentimiento.",
+      "estudio_relacionado": {
+        "id": "temor-al-creador",
+        "titulo": "¿Por Qué Algunos Temen a la Criatura Más que al Creador?"
+      }
+    },
+    {
       "id": "prosagoge-gr",
       "termino": "Prosagōgḗ",
       "original": "προσαγωγή",

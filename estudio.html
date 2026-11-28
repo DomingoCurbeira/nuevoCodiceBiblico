@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
@@ -99,8 +99,11 @@
     <div class="reader-layout">
 
       <div>
-        <!-- Pestañas de Navegación Rápida entre Documento, Infografía, Descarga y Compartir -->
+        <!-- Pestañas de Navegación Rápida entre Lectura Cómoda, Documento PDF, Infografía, Descarga y Compartir -->
         <div class="reader-view-tabs">
+          <button type="button" class="reader-tab-btn" id="tab-btn-lectura">
+            📱 Lectura Cómoda
+          </button>
           <button type="button" class="reader-tab-btn active" id="tab-btn-pdf">
             📖 Documento (PDF)
           </button>
@@ -151,6 +154,53 @@
             </button>
           </div>
         </div>
+
+        <!-- Modo Lectura Cómoda (Texto Editorial Adaptable, Ideal para Celular) -->
+        <section
+          class="reading-mode-wrapper"
+          id="reading-mode-wrapper"
+          data-theme="ivory"
+          aria-label="Modo lectura cómoda protegido"
+          style="display: none;"
+        >
+          <div class="reading-toolbar">
+            <div class="reading-toolbar-group" aria-label="Tamaño de letra">
+              <button type="button" class="reading-tool-btn" id="reading-font-dec" title="Reducir tamaño de letra" aria-label="Reducir tamaño de letra">
+                A−
+              </button>
+              <span class="reading-font-label" id="reading-font-label">18 px</span>
+              <button type="button" class="reading-tool-btn" id="reading-font-inc" title="Aumentar tamaño de letra" aria-label="Aumentar tamaño de letra">
+                A+
+              </button>
+            </div>
+
+            <div class="reading-toolbar-group reading-theme-group" role="group" aria-label="Tema de lectura">
+              <button type="button" class="reading-theme-btn active" data-theme="ivory" title="Papel marfil clásico">
+                <span class="theme-dot theme-dot-ivory" aria-hidden="true"></span>
+                Marfil
+              </button>
+              <button type="button" class="reading-theme-btn" data-theme="sepia" title="Pergamino sepia suave (reduce fatiga visual)">
+                <span class="theme-dot theme-dot-sepia" aria-hidden="true"></span>
+                Sepia
+              </button>
+              <button type="button" class="reading-theme-btn" data-theme="night" title="Modo noche cálido sin deslumbramiento">
+                <span class="theme-dot theme-dot-night" aria-hidden="true"></span>
+                Noche
+              </button>
+            </div>
+
+            <div class="reading-security-pill" title="Lectura web protegida contra copia">
+              🔒 Lectura protegida
+            </div>
+          </div>
+
+          <div class="reading-sheet" id="reading-sheet-content">
+            <div class="reading-loader">
+              <span class="eyebrow">Códice Bíblico · Lectura Cómoda</span>
+              <p>Preparando texto editorial...</p>
+            </div>
+          </div>
+        </section>
 
         <!-- Columna Principal: Visor PDF.js en <canvas> sin selección ni copia -->
         <section class="pdf-protected-wrapper" id="pdf-protected-wrapper" aria-label="Visor de documento protegido">

@@ -1,5 +1,65 @@
 [
   {
+    "id": "temor-al-creador",
+    "slug": "por-que-algunos-temen-a-la-criatura-mas-que-al-creador",
+    "titulo": "¿Por Qué Algunos Temen a la Criatura Más que al Creador?",
+    "subtitulo": "Isaías 8:12–13; Mateo 10:28; Mateo 25:41; Apocalipsis 20:10 — Desmontar desde la Escritura el miedo desproporcionado hacia Satanás que termina empequeñeciendo la soberanía de Dios, comprender con rigor bíblico por qué fue creado el infierno y cuál es el destino real del enemigo en él, y afirmar el corazón en el temor reverente al Creador, cuya justicia respeta la libertad humana y cuya paciencia busca el arrepentimiento mientras haya vida.",
+    "categoria": "TEOLOGÍA REFORMADA",
+    "serie": "Teología Reformada",
+    "referencia": "Job 1:6–12; Isaías 8:12–13; Ezequiel 33:11; Mateo 10:28; Mateo 25:41; Juan 3:16–19; Colosenses 1:16; Colosenses 2:15; Hebreos 2:14–15; 2 Pedro 3:9; Apocalipsis 20:10",
+    "autor": "Códice Bíblico",
+    "edicion": "Episodio 7",
+    "fecha": "28 de noviembre de 2026",
+    "portada": "assets/covers/temor-al-creador.webp",
+    "pdfUrl": "assets/pdfs/temor-al-creador.pdf",
+    "palabras": 1980,
+    "apoyoUrl": "https://ko-fi.com/codicebiblico",
+    "infografia": {
+      "tema_central": "La Supremacía Absoluta de Dios sobre Satanás, el Verdadero Propósito del Infierno y el Descanso del Creyente en la Justicia y la Gracia",
+      "contraste": {
+        "error_titulo": "Dualismo Silencioso y Pánico Esclavizante ante Satanás",
+        "error_puntos": [
+          "Habla, ora y reacciona como si Dios y el diablo fueran dos potencias casi equivalentes en una lucha reñida.",
+          "Imagina el infierno como el reino o trono donde Satanás gobierna y tortura almas como dueño autónomo.",
+          "Teme que ante cualquier tropiezo Dios se cruce de brazos y entregue a Sus hijos en manos del adversario."
+        ],
+        "verdad_titulo": "Supremacía del Creador y Temor Reverente (Is. 8:13; Mat. 10:28; Apoc. 20:10)",
+        "verdad_puntos": [
+          "Satanás es una criatura limitada, cercada por el permiso soberano de Dios y públicamente desarmada en la cruz (apekdýomai).",
+          "El infierno (Gehena) fue preparado para el diablo y sus ángeles: allí el adversario será prisionero juzgado, jamás rey.",
+          "El Padre es paciente (makrothyméō), disciplina con amor al hijo que tropieza y el temor reverente (yiráh) desinfla todo pánico."
+        ]
+      },
+      "flujo": [
+        {
+          "paso": "1. El Fin del Dualismo",
+          "detalle": "Satanás es criatura cercada por Dios (Job 1:12), despojada (apekdýomai) e inoperante (katargéō) por la cruz de Cristo."
+        },
+        {
+          "paso": "2. Prisión Judicial, No Trono",
+          "detalle": "La Gehena fue preparada para el diablo y sus ángeles (Mat. 25:41); allí él será condenado (Apoc. 20:10), no soberano."
+        },
+        {
+          "paso": "3. Reverencia, Paciencia y Firmeza",
+          "detalle": "El Padre es paciente (makrothyméō); el temor reverente (yiráh) nos libra del pánico y nos afirma en Su victoria (Sant. 4:7)."
+        }
+      ],
+      "axiomas": [
+        "«La furia de Satanás contra la humanidad no es señal de supremacía frente a Dios, sino de impotencia frente al Rey eterno.»",
+        "«En rigor bíblico, el infierno no es la casa ni el trono de Satanás; es la prisión judicial donde él mismo será el principal condenado bajo la autoridad absoluta de Dios.»",
+        "«Cuando el temor reverente a Dios (yiráh) ocupa el centro del corazón, ningún temor secundario tiene autoridad para gobernar nuestra paz.»"
+      ],
+      "terminos_etymos": [
+        "Diábolos",
+        "Apekdýomai",
+        "Katargéō",
+        "Yiráh",
+        "Gehena",
+        "Makrothyméō"
+      ]
+    }
+  },
+  {
     "id": "dios-trino-5",
     "slug": "conociendo-al-dios-trino-la-trinidad-en-accion-en-tu-vida",
     "titulo": "La Trinidad en Acción en tu Vida",

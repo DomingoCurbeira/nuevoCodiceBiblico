@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const searchInput = document.getElementById('catalog-search');
   const countEl = document.getElementById('studies-count');
   const paginationEl = document.getElementById('catalog-pagination');
+  const pathsGridEl = document.getElementById('paths-grid');
+  const routeModalBackdrop = document.getElementById('route-modal-backdrop');
+  const routeModalContent = document.getElementById('route-modal-content');
 
   if (!gridEl) return;
 
@@ -19,6 +22,71 @@ document.addEventListener('DOMContentLoaded', async () => {
   let serieActiva = 'Todos';
   let busqueda = '';
   let paginaActual = 1;
+
+  const escapeHtml = (str) =>
+    String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const RUTAS_DOCTRINALES = [
+    {
+      roman: 'Ruta I',
+      serie: 'Conociendo al Dios Trino',
+      enfoque: 'Doctrina Bíblica de la Trinidad',
+      etiqueta: '✦ Nueva',
+      estado: 'Serie Completa',
+      destacada: true,
+      descripcion:
+        'Un recorrido bíblico, claro y reverente para contemplar al único Dios verdadero en tres Personas eternas —Padre, Hijo y Espíritu Santo—, desarmando los errores comunes y descansando en la obra unida del Dios Trino.'
+    },
+    {
+      roman: 'Ruta II',
+      serie: 'Conoce el Corazón de tu Padre',
+      enfoque: 'Los 24 Nombres de Dios',
+      estado: 'Serie Completa',
+      descripcion:
+        'De El-Shaddai, El-Roi y YHWH-Shalom hasta El-Gibbor, Ha-Tsur, Emanuel, Abba Padre y el Alfa y la Omega: corre a la torre fuerte del Nombre de Dios.'
+    },
+    {
+      roman: 'Ruta III',
+      serie: 'Cristo en las Sombras',
+      enfoque: 'Tipología y Cristofanías del AT',
+      estado: 'Serie Completa',
+      descripcion:
+        'Contempla a Jesucristo revelado en el Antiguo Testamento: del Camino a Emaús, Moriah, la Pascua y Booz hasta Isaías 53, Zacarías 3 y el Cuerpo consumado.'
+    },
+    {
+      roman: 'Ruta IV',
+      serie: 'El Sermón del Monte',
+      enfoque: 'Exégesis de Mateo 5 al 7',
+      estado: 'Serie Completa',
+      descripcion:
+        'Del Nuevo Sinaí y las Bienaventuranzas hasta la puerta estrecha, los frutos del corazón y el gran final de la casa edificada sobre la Roca.'
+    },
+    {
+      roman: 'Ruta V',
+      serie: 'Trilogía de la Salvación',
+      enfoque: 'El Orden de la Redención',
+      descripcion:
+        'Comprende la obra trinitaria desde el veredicto legal de la cruz y el reflector de la santificación hasta las dos resurrecciones.'
+    },
+    {
+      roman: 'Ruta VI',
+      serie: 'La Gracia Soberana',
+      enfoque: 'Monergismo Bíblico',
+      descripcion:
+        'La iniciativa unilateral de Dios que resucita al muerto en su «cuarto día», abraza nuestra fe herida y nos escolta a la gloria.'
+    },
+    {
+      roman: 'Ruta VII',
+      serie: 'Teología Reformada',
+      enfoque: 'Desmontando la Religión',
+      descripcion:
+        'Derriba los rituales mágicos, los clichés místicos, el fatalismo pasivo, la guerra espiritual carnal y el miedo a la criatura para descansar en la supremacía del Creador.'
+    }
+  ];
 
   function obtenerEstudiosLeidos() {
     try {
@@ -87,6 +155,168 @@ document.addEventListener('DOMContentLoaded', async () => {
     `;
   }
 
+  function cerrarModalRuta() {
+    if (routeModalBackdrop) {
+      routeModalBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function seleccionarSerieYDesplazar(targetSerie) {
+    cerrarModalRuta();
+    serieActiva = targetSerie;
+    paginaActual = 1;
+    if (filtersEl) {
+      filtersEl.querySelectorAll('.filter-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.serie === targetSerie);
+      });
+    }
+    renderizarCatalogo();
+    const controls = document.querySelector('.catalog-controls') || gridEl;
+    controls.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function abrirModalRuta(ruta) {
+    if (!routeModalBackdrop || !routeModalContent) {
+      seleccionarSerieYDesplazar(ruta.serie);
+      return;
+    }
+
+    const deSerie = estudios
+      .filter(e => e.serie === ruta.serie)
+      .sort((a, b) => {
+        const epA = obtenerNumeroEpisodio(a.edicion);
+        const epB = obtenerNumeroEpisodio(b.edicion);
+        if (epA !== epB) return epA - epB;
+        return (a.titulo || '').localeCompare(b.titulo || '', 'es');
+      });
+
+    const totalEp = deSerie.length;
+    const leidosEnSerie = deSerie.filter(e => leidosSet.has(e.id)).length;
+    const siguientePorLeer = deSerie.find(e => !leidosSet.has(e.id)) || deSerie[0];
+
+    let ctaLabel = 'Comenzar Ruta →';
+    if (leidosEnSerie > 0 && leidosEnSerie < totalEp && siguientePorLeer) {
+      ctaLabel = `Continuar (${siguientePorLeer.edicion || 'Siguiente'}) →`;
+    } else if (totalEp > 0 && leidosEnSerie >= totalEp) {
+      ctaLabel = 'Volver a leer desde el inicio →';
+    }
+
+    const epRowsHtml = deSerie
+      .map((ep, idx) => {
+        const esLeido = leidosSet.has(ep.id);
+        const badgeText = ep.edicion || `Estudio ${idx + 1}`;
+        return `
+          <a href="estudio.html?id=${encodeURIComponent(ep.id)}" class="route-ep-row${esLeido ? ' is-read' : ''}">
+            <span class="route-ep-num">${esLeido ? '✓' : idx + 1}</span>
+            <div class="route-ep-info">
+              <span class="route-ep-edition">${escapeHtml(badgeText)}</span>
+              <span class="route-ep-title">${escapeHtml(ep.titulo)}</span>
+            </div>
+            <span class="route-ep-arrow" aria-hidden="true">→</span>
+          </a>
+        `;
+      })
+      .join('');
+
+    routeModalContent.innerHTML = `
+      <button type="button" class="modal-close-btn" id="route-modal-close" aria-label="Cerrar ruta">✕</button>
+      <div class="route-modal-head">
+        <div class="route-modal-meta-row">
+          <span class="eyebrow" style="margin-bottom: 0;">${escapeHtml(ruta.roman)} · ${escapeHtml(ruta.enfoque)}</span>
+          ${ruta.estado ? `<span class="panorama-ready-badge">✦ ${escapeHtml(ruta.estado)}</span>` : ''}
+          ${leidosEnSerie > 0 ? `<span class="path-progress-pill">✓ ${leidosEnSerie}/${totalEp} leídos</span>` : ''}
+        </div>
+        <h2 id="route-modal-title" class="route-modal-title">${escapeHtml(ruta.serie)}</h2>
+        <p class="route-modal-desc">${escapeHtml(ruta.descripcion)}</p>
+      </div>
+
+      <div class="route-modal-list-wrap">
+        <div class="lexicon-field-label" style="margin-bottom: 0.65rem;">
+          Recorrido paso a paso (${totalEp} ${totalEp === 1 ? 'entrega' : 'entregas'})
+        </div>
+        <div class="route-modal-episodes">
+          ${epRowsHtml}
+        </div>
+      </div>
+
+      <div class="route-modal-actions">
+        ${
+          siguientePorLeer
+            ? `<a href="estudio.html?id=${encodeURIComponent(siguientePorLeer.id)}" class="btn btn-bronze">
+                ${escapeHtml(ctaLabel)}
+              </a>`
+            : ''
+        }
+        <button type="button" class="btn btn-outline" id="btn-filter-route-catalog">
+          Ver serie en el catálogo
+        </button>
+      </div>
+    `;
+
+    const closeBtn = document.getElementById('route-modal-close');
+    if (closeBtn) closeBtn.addEventListener('click', cerrarModalRuta);
+
+    const filterBtn = document.getElementById('btn-filter-route-catalog');
+    if (filterBtn) {
+      filterBtn.addEventListener('click', () => seleccionarSerieYDesplazar(ruta.serie));
+    }
+
+    routeModalBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  if (routeModalBackdrop) {
+    routeModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === routeModalBackdrop) cerrarModalRuta();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && routeModalBackdrop.classList.contains('open')) {
+        cerrarModalRuta();
+      }
+    });
+  }
+
+  function renderizarRutasDoctrinales() {
+    if (!pathsGridEl) return;
+
+    pathsGridEl.innerHTML = RUTAS_DOCTRINALES.map((ruta, idx) => {
+      const deSerie = estudios.filter(e => e.serie === ruta.serie);
+      const totalEp = deSerie.length;
+      const leidosEnSerie = deSerie.filter(e => leidosSet.has(e.id)).length;
+      const badgeHtml =
+        leidosEnSerie > 0
+          ? `<span class="path-compact-progress">✓ ${leidosEnSerie}/${totalEp}</span>`
+          : ruta.etiqueta
+            ? `<span class="path-compact-new">${escapeHtml(ruta.etiqueta)}</span>`
+            : '';
+
+      return `
+        <button
+          type="button"
+          class="path-compact-card${ruta.destacada ? ' is-featured' : ''}"
+          data-route-index="${idx}"
+          aria-label="Abrir recorrido de ${escapeHtml(ruta.serie)} (${totalEp} entregas)"
+        >
+          <div class="path-compact-top">
+            <span class="path-compact-roman">${escapeHtml(ruta.roman)} · ${totalEp} ep.</span>
+            ${badgeHtml}
+          </div>
+          <h3 class="path-compact-title">${escapeHtml(ruta.serie)}</h3>
+          <span class="path-compact-cue">Ver recorrido →</span>
+        </button>
+      `;
+    }).join('');
+
+    pathsGridEl.querySelectorAll('.path-compact-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.routeIndex, 10);
+        const ruta = RUTAS_DOCTRINALES[idx];
+        if (ruta) abrirModalRuta(ruta);
+      });
+    });
+  }
+
   function inicializarFiltros() {
     if (!filtersEl) return;
     const seriesPresentes = [...new Set(estudios.map(e => e.serie).filter(Boolean))];
@@ -117,40 +347,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     });
 
-    document.querySelectorAll('[data-select-serie]').forEach(card => {
-      const targetSerie = card.dataset.selectSerie;
-      const deSerie = estudios.filter(e => e.serie === targetSerie);
-      const leidosEnSerie = deSerie.filter(e => leidosSet.has(e.id)).length;
-      if (leidosEnSerie > 0 && deSerie.length > 0) {
-        const pill = document.createElement('span');
-        pill.className = 'path-progress-pill';
-        pill.textContent = `✓ ${leidosEnSerie}/${deSerie.length} leídos`;
-        const head = card.querySelector('.path-card-head');
-        if (head) {
-          head.appendChild(pill);
-        } else {
-          const eyebrow = card.querySelector('.eyebrow');
-          if (eyebrow) {
-            const wrap = document.createElement('div');
-            wrap.className = 'path-card-head';
-            eyebrow.parentNode.insertBefore(wrap, eyebrow);
-            wrap.appendChild(eyebrow);
-            wrap.appendChild(pill);
-          }
-        }
-      }
-
-      card.addEventListener('click', () => {
-        serieActiva = targetSerie;
-        paginaActual = 1;
-        filtersEl.querySelectorAll('.filter-tab').forEach(b => {
-          b.classList.toggle('active', b.dataset.serie === targetSerie);
-        });
-        renderizarCatalogo();
-        const controls = document.querySelector('.catalog-controls') || gridEl;
-        controls.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
+    renderizarRutasDoctrinales();
   }
 
   if (searchInput) {

@@ -122,7 +122,7 @@ try {
     }
   }
 
-  // 3. Copiar únicamente los JSON limpios de la nueva biblioteca
+  // 3. Copiar únicamente los JSON limpios de la nueva biblioteca + textos de lectura cómoda
   const distDataDir = path.join(distPath, 'data');
   fs.mkdirSync(distDataDir, { recursive: true });
   for (const dataFile of dataFilesToCopy) {
@@ -132,6 +132,14 @@ try {
       fs.copyFileSync(src, dest);
       console.log(`📚 Datos copiados: data/${dataFile}`);
     }
+  }
+
+  const textosSrcDir = path.join(rootDir, 'data', 'textos');
+  if (fs.existsSync(textosSrcDir)) {
+    const textosDestDir = path.join(distDataDir, 'textos');
+    fs.cpSync(textosSrcDir, textosDestDir, { recursive: true });
+    const textosCount = fs.readdirSync(textosSrcDir).filter(f => f.endsWith('.json')).length;
+    console.log(`📖 Textos de lectura copiados: data/textos/ (${textosCount} archivos)`);
   }
 
   // 4. Generar páginas estáticas Open Graph por estudio (dist/estudios/<id>/index.html)

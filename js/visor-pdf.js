@@ -9,6 +9,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const stageEl = document.getElementById('pdf-canvas-stage');
   const wrapperEl = document.getElementById('pdf-protected-wrapper');
+  const readingWrapperEl = document.getElementById('reading-mode-wrapper');
+  const readingSheetEl = document.getElementById('reading-sheet-content');
+  const tabLectura = document.getElementById('tab-btn-lectura');
+  const tabPdf = document.getElementById('tab-btn-pdf');
+  const tabInfo = document.getElementById('tab-btn-infografia');
+  const infoSectionEl = document.getElementById('study-infographic-section');
+  const btnFontDec = document.getElementById('reading-font-dec');
+  const btnFontInc = document.getElementById('reading-font-inc');
+  const fontLabelEl = document.getElementById('reading-font-label');
+  const themeBtns = document.querySelectorAll('.reading-theme-btn');
   const pageIndicatorEl = document.getElementById('pdf-page-indicator');
   const btnPrev = document.getElementById('pdf-prev-page');
   const btnNext = document.getElementById('pdf-next-page');
@@ -31,13 +41,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     return false;
   };
 
-  if (wrapperEl) {
-    wrapperEl.addEventListener('contextmenu', bloquearEvento);
-    wrapperEl.addEventListener('selectstart', bloquearEvento);
-    wrapperEl.addEventListener('dragstart', bloquearEvento);
-    wrapperEl.addEventListener('copy', bloquearEvento);
-    wrapperEl.addEventListener('cut', bloquearEvento);
-  }
+  [wrapperEl, readingWrapperEl].forEach(el => {
+    if (!el) return;
+    el.addEventListener('contextmenu', bloquearEvento);
+    el.addEventListener('selectstart', bloquearEvento);
+    el.addEventListener('dragstart', bloquearEvento);
+    el.addEventListener('copy', bloquearEvento);
+    el.addEventListener('cut', bloquearEvento);
+  });
 
   window.addEventListener('keydown', (e) => {
     const isCtrlOrCmd = e.ctrlKey || e.metaKey;
@@ -300,91 +311,303 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   })();
 
-  // 3. Configurar PDF.js y renderizar todas las páginas en <canvas> con barra de progreso real
-  if (!window.pdfjsLib) {
-    stageEl.innerHTML = `<p style="color:#E4E2DD; padding:3rem;">Cargando motor de lectura protegido...</p>`;
-    return;
+  // 3. Sistema Dual de Lectura (Modo Lectura Cómoda en móvil + Visor PDF A4 en computadora)
+  const FONT_STORAGE_KEY = 'codice_reader_font_size';
+  const THEME_STORAGE_KEY = 'codice_reader_theme';
+  const MIN_FONT = 15;
+  const MAX_FONT = 26;
+  const FONT_STEP = 1.5;
+
+  let readerFontSize = 18;
+  let readerTheme = 'ivory';
+
+  try {
+    const savedFont = parseFloat(localStorage.getItem(FONT_STORAGE_KEY));
+    if (!Number.isNaN(savedFont) && savedFont >= MIN_FONT && savedFont <= MAX_FONT) {
+      readerFontSize = savedFont;
+    }
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === 'ivory' || savedTheme === 'sepia' || savedTheme === 'night') {
+      readerTheme = savedTheme;
+    }
+  } catch {
+    // Usar valores por defecto
   }
 
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  function aplicarPreferenciasLectura() {
+    if (readingWrapperEl) {
+      readingWrapperEl.style.setProperty('--reader-font-size', `${readerFontSize}px`);
+      readingWrapperEl.dataset.theme = readerTheme;
+    }
+    if (fontLabelEl) {
+      const displaySize = Number.isInteger(readerFontSize)
+        ? `${readerFontSize} px`
+        : `${readerFontSize.toFixed(1)} px`;
+      fontLabelEl.textContent = displaySize;
+    }
+    if (btnFontDec) btnFontDec.disabled = readerFontSize <= MIN_FONT;
+    if (btnFontInc) btnFontInc.disabled = readerFontSize >= MAX_FONT;
+    themeBtns.forEach(btn => {
+      const activo = btn.dataset.theme === readerTheme;
+      btn.classList.toggle('active', activo);
+      btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    });
+  }
+
+  aplicarPreferenciasLectura();
+
+  if (btnFontDec) {
+    btnFontDec.addEventListener('click', () => {
+      readerFontSize = Math.max(MIN_FONT, Number((readerFontSize - FONT_STEP).toFixed(1)));
+      try {
+        localStorage.setItem(FONT_STORAGE_KEY, String(readerFontSize));
+      } catch {}
+      aplicarPreferenciasLectura();
+    });
+  }
+
+  if (btnFontInc) {
+    btnFontInc.addEventListener('click', () => {
+      readerFontSize = Math.min(MAX_FONT, Number((readerFontSize + FONT_STEP).toFixed(1)));
+      try {
+        localStorage.setItem(FONT_STORAGE_KEY, String(readerFontSize));
+      } catch {}
+      aplicarPreferenciasLectura();
+    });
+  }
+
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextTheme = btn.dataset.theme;
+      if (nextTheme !== 'ivory' && nextTheme !== 'sepia' && nextTheme !== 'night') return;
+      readerTheme = nextTheme;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, readerTheme);
+      } catch {}
+      aplicarPreferenciasLectura();
+    });
+  });
 
   let pdfDoc = null;
   let zoomFactor = 1.0;
   let currentPage = 1;
   let totalPages = 0;
   let isRendering = false;
+  let pdfIniciado = false;
+  let lecturaCargada = false;
+  let lecturaCargando = false;
+  let modoVistaActual = window.matchMedia('(max-width: 900px)').matches ? 'lectura' : 'pdf';
 
-  const progressBarEl = document.getElementById('pdf-progress-bar');
-  const progressTextEl = document.getElementById('pdf-progress-text');
-  const progressDetailEl = document.getElementById('pdf-progress-detail');
+  async function cargarModoLectura() {
+    if (!readingSheetEl || lecturaCargada || lecturaCargando) return;
+    lecturaCargando = true;
+    try {
+      const res = await fetch(`data/textos/${encodeURIComponent(estudio.id)}.json`);
+      if (!res.ok) throw new Error('Texto de lectura no disponible');
+      const textoData = await res.json();
 
-  try {
-    const loadingTask = window.pdfjsLib.getDocument({
-      url: estudio.pdfUrl,
-      disableAutoFetch: false,
-      disableStream: false
-    });
+      const waUrl = 'https://whatsapp.com/channel/0029VbC3wXTDZ4LS6fQ4oB2U';
+      const fbUrl = 'https://www.facebook.com/profile.php?id=61582655326586';
 
-    loadingTask.onProgress = (progressData) => {
-      if (!progressData) return;
-      const loaded = progressData.loaded || 0;
-      const total = progressData.total || 0;
+      readingSheetEl.innerHTML = `
+        <header class="reading-header">
+          <div class="reading-meta-top">
+            <span>${escapeHtml(estudio.categoria || estudio.serie)}</span>
+            <span>${escapeHtml(estudio.edicion || '')}${estudio.fecha ? ' · ' + escapeHtml(estudio.fecha) : ''}</span>
+          </div>
+          <h2 class="reading-title">${escapeHtml(estudio.titulo)}</h2>
+          ${estudio.subtitulo ? `<p class="reading-subtitle">${escapeHtml(estudio.subtitulo)}</p>` : ''}
+          <div class="reading-scripture-bar">
+            <div>
+              <span class="reading-scripture-label">Pasajes Bíblicos Base:</span>
+              <span class="reading-scripture-refs">${escapeHtml(estudio.referencia)}</span>
+            </div>
+            <span class="reading-author">Por <strong>${escapeHtml(estudio.autor || 'Códice Bíblico')}</strong></span>
+          </div>
+          ${
+            estudio.portada
+              ? `<figure class="reading-cover-figure">
+                  <div class="reading-cover-frame">
+                    <img src="${escapeHtml(estudio.portada)}" alt="${escapeHtml(estudio.titulo)}" loading="eager">
+                  </div>
+                  ${textoData.coverCaption ? `<figcaption class="reading-cover-caption">${escapeHtml(textoData.coverCaption)}</figcaption>` : ''}
+                </figure>`
+              : ''
+          }
+        </header>
 
-      if (total > 0) {
-        const pct = Math.min(100, Math.round((loaded / total) * 100));
-        const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
-        const totalMb = (total / (1024 * 1024)).toFixed(1);
+        <article class="reading-prose">
+          ${textoData.html}
+        </article>
 
-        if (progressBarEl) {
-          progressBarEl.classList.remove('indeterminate');
-          progressBarEl.style.width = `${pct}%`;
-        }
-        if (progressTextEl) {
-          progressTextEl.textContent = `Cargando estudio: ${pct}%`;
-        }
-        if (progressDetailEl) {
-          progressDetailEl.textContent = `${loadedMb} MB de ${totalMb} MB · Optimizando pergamino digital...`;
-        }
-        if (pageIndicatorEl) {
-          pageIndicatorEl.textContent = `Cargando ${pct}%...`;
-        }
-      } else if (loaded > 0) {
-        const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
-        if (progressTextEl) {
-          progressTextEl.textContent = `Descargando estudio (${loadedMb} MB)...`;
-        }
-        if (pageIndicatorEl) {
-          pageIndicatorEl.textContent = `Cargando (${loadedMb} MB)...`;
-        }
+        <footer class="reading-colophon" id="reading-colophon-end">
+          <div class="reading-colophon-inner">
+            <img src="assets/sello.png" alt="Sello Códice Bíblico" class="reading-colophon-seal">
+            <div>
+              <p class="reading-colophon-title">Escudriñando las Escrituras · Soli Deo Gloria</p>
+              <p class="reading-colophon-links">
+                Más estudios gratuitos en nuestro
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer">Canal de WhatsApp</a>
+                y en
+                <a href="${fbUrl}" target="_blank" rel="noopener noreferrer">Facebook Oficial</a>.
+              </p>
+            </div>
+          </div>
+        </footer>
+      `;
+
+      lecturaCargada = true;
+
+      // Marcar estudio como leído automáticamente al llegar al colofón final en Modo Lectura
+      const colophonEl = document.getElementById('reading-colophon-end');
+      if (colophonEl && 'IntersectionObserver' in window) {
+        const renderedAt = Date.now();
+        const obs = new IntersectionObserver(
+          entries => {
+            if (entries.some(en => en.isIntersecting)) {
+              if (Date.now() - renderedAt > 1500 && !usuarioDesmarcoManual) {
+                marcarEstudioLeido(true, false);
+                obs.disconnect();
+              }
+            }
+          },
+          { threshold: 0.4 }
+        );
+        obs.observe(colophonEl);
       }
-    };
-
-    pdfDoc = await loadingTask.promise;
-    totalPages = pdfDoc.numPages;
-
-    if (progressBarEl) {
-      progressBarEl.classList.remove('indeterminate');
-      progressBarEl.style.width = '100%';
+    } catch (err) {
+      console.error('Error cargando Modo Lectura Cómoda:', err);
+      // Si el texto no está disponible, abrir automáticamente el visor PDF A4
+      cambiarModoVista('pdf', false);
+    } finally {
+      lecturaCargando = false;
     }
-    if (progressTextEl) {
-      progressTextEl.textContent = 'Cargando estudio: 100%';
-    }
-    if (progressDetailEl) {
-      progressDetailEl.textContent = `Documento listo (${totalPages} páginas). Dibujando en alta definición...`;
-    }
-
-    actualizarControles();
-    await renderizarTodasLasPaginas();
-  } catch (err) {
-    console.error('Error al renderizar el PDF:', err);
-    stageEl.innerHTML = `
-      <div style="color:#E4E2DD; text-align:center; padding:3rem; max-width:460px;">
-        <p style="font-family:var(--font-serif); font-size:1.4rem; margin-bottom:0.5rem;">No se pudo abrir el documento</p>
-        <p style="font-size:0.88rem; color:#A8A49C;">Verifica tu conexión o vuelve al catálogo de estudios.</p>
-      </div>
-    `;
   }
+
+  async function inicializarVisorPdf() {
+    if (pdfIniciado) return;
+    pdfIniciado = true;
+
+    if (!window.pdfjsLib) {
+      stageEl.innerHTML = `<p style="color:#E4E2DD; padding:3rem;">Cargando motor de lectura protegido...</p>`;
+      return;
+    }
+
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const progressBarEl = document.getElementById('pdf-progress-bar');
+    const progressTextEl = document.getElementById('pdf-progress-text');
+    const progressDetailEl = document.getElementById('pdf-progress-detail');
+
+    try {
+      const loadingTask = window.pdfjsLib.getDocument({
+        url: estudio.pdfUrl,
+        disableAutoFetch: false,
+        disableStream: false
+      });
+
+      loadingTask.onProgress = (progressData) => {
+        if (!progressData) return;
+        const loaded = progressData.loaded || 0;
+        const total = progressData.total || 0;
+
+        if (total > 0) {
+          const pct = Math.min(100, Math.round((loaded / total) * 100));
+          const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
+          const totalMb = (total / (1024 * 1024)).toFixed(1);
+
+          if (progressBarEl) {
+            progressBarEl.classList.remove('indeterminate');
+            progressBarEl.style.width = `${pct}%`;
+          }
+          if (progressTextEl) {
+            progressTextEl.textContent = `Cargando estudio: ${pct}%`;
+          }
+          if (progressDetailEl) {
+            progressDetailEl.textContent = `${loadedMb} MB de ${totalMb} MB · Optimizando pergamino digital...`;
+          }
+          if (pageIndicatorEl) {
+            pageIndicatorEl.textContent = `Cargando ${pct}%...`;
+          }
+        } else if (loaded > 0) {
+          const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
+          if (progressTextEl) {
+            progressTextEl.textContent = `Descargando estudio (${loadedMb} MB)...`;
+          }
+          if (pageIndicatorEl) {
+            pageIndicatorEl.textContent = `Cargando (${loadedMb} MB)...`;
+          }
+        }
+      };
+
+      pdfDoc = await loadingTask.promise;
+      totalPages = pdfDoc.numPages;
+
+      if (progressBarEl) {
+        progressBarEl.classList.remove('indeterminate');
+        progressBarEl.style.width = '100%';
+      }
+      if (progressTextEl) {
+        progressTextEl.textContent = 'Cargando estudio: 100%';
+      }
+      if (progressDetailEl) {
+        progressDetailEl.textContent = `Documento listo (${totalPages} páginas). Dibujando en alta definición...`;
+      }
+
+      actualizarControles();
+      await renderizarTodasLasPaginas();
+    } catch (err) {
+      console.error('Error al renderizar el PDF:', err);
+      stageEl.innerHTML = `
+        <div style="color:#E4E2DD; text-align:center; padding:3rem; max-width:460px;">
+          <p style="font-family:var(--font-serif); font-size:1.4rem; margin-bottom:0.5rem;">No se pudo abrir el documento</p>
+          <p style="font-size:0.88rem; color:#A8A49C;">Verifica tu conexión o prueba el Modo Lectura Cómoda.</p>
+        </div>
+      `;
+    }
+  }
+
+  function cambiarModoVista(modo, hacerScroll = false) {
+    modoVistaActual = modo;
+    if (tabLectura) tabLectura.classList.toggle('active', modo === 'lectura');
+    if (tabPdf) tabPdf.classList.toggle('active', modo === 'pdf');
+    if (tabInfo) tabInfo.classList.remove('active');
+
+    if (modo === 'lectura' && readingWrapperEl) {
+      readingWrapperEl.style.display = 'block';
+      if (wrapperEl) wrapperEl.style.display = 'none';
+      cargarModoLectura();
+      if (hacerScroll) {
+        readingWrapperEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else {
+      if (readingWrapperEl) readingWrapperEl.style.display = 'none';
+      if (wrapperEl) wrapperEl.style.display = 'block';
+      inicializarVisorPdf();
+      if (hacerScroll && wrapperEl) {
+        wrapperEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  if (tabLectura) {
+    tabLectura.addEventListener('click', () => cambiarModoVista('lectura', true));
+  }
+  if (tabPdf) {
+    tabPdf.addEventListener('click', () => cambiarModoVista('pdf', true));
+  }
+  if (tabInfo && infoSectionEl) {
+    tabInfo.addEventListener('click', () => {
+      if (tabLectura) tabLectura.classList.remove('active');
+      if (tabPdf) tabPdf.classList.remove('active');
+      tabInfo.classList.add('active');
+      infoSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // Arrancar con Lectura Cómoda en celular y PDF A4 en escritorio
+  cambiarModoVista(modoVistaActual, false);
 
   async function renderizarTodasLasPaginas() {
     if (!pdfDoc || isRendering) return;
@@ -522,23 +745,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
   const studyId = params.get('id') || 'bautismo';
   const infoSection = document.getElementById('study-infographic-section');
-  const tabPdf = document.getElementById('tab-btn-pdf');
-  const tabInfo = document.getElementById('tab-btn-infografia');
-  const pdfWrapper = document.getElementById('pdf-protected-wrapper');
-
-  if (tabPdf && tabInfo && pdfWrapper && infoSection) {
-    tabPdf.addEventListener('click', () => {
-      tabPdf.classList.add('active');
-      tabInfo.classList.remove('active');
-      pdfWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    tabInfo.addEventListener('click', () => {
-      tabInfo.classList.add('active');
-      tabPdf.classList.remove('active');
-      infoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  }
 
   if (!infoSection) return;
 
