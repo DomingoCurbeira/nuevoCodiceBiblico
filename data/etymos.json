@@ -1,6 +1,142 @@
 {
   "palabras": [
     {
+      "id": "hagah-he",
+      "termino": "Hagáh",
+      "original": "הָגָה",
+      "transliteracion": "hagáh",
+      "strong": "H1897",
+      "idioma": "Hebreo",
+      "raiz": "Murmurar en voz baja, rumiar, meditar profunda y repetidamente en un pensamiento hasta asimilarlo por completo.",
+      "significado_exegetico": "En Josué 1:8 y Salmo 1:2 («en su ley medita [hagáh] de día y de noche»), la meditación bíblica es exactamente lo contrario de vaciar la mente: consiste en llenar el corazón con la Palabra de Dios y darle vueltas una y otra vez hasta que eche raíces profundas y produzca obediencia viva.",
+      "cita": "Salmo 1:2; Josué 1:8",
+      "versiculo": "«Sino que en la ley de Jehová está su delicia, y en su ley medita (hagáh) de día y de noche.»",
+      "cristologia": "Cristo es el Bienaventurado perfecto del Salmo 1 cuya delicia constante fue la voluntad del Padre; al meditar en Su Palabra permanecemos arraigados en Sus corrientes de agua viva.",
+      "estudio_relacionado": {
+        "id": "sola-scriptura-6",
+        "titulo": "De Lectores a Hacedores: Temblando Ante la Palabra Viva"
+      }
+    },
+    {
+      "id": "orthotomeo-gr",
+      "termino": "Orthotoméō",
+      "original": "ὀρθοτομέω",
+      "transliteracion": "orthotoméō",
+      "strong": "G3718",
+      "idioma": "Griego",
+      "raiz": "De orthós (recto) + témnō (cortar, trazar). Cortar en línea recta con precisión de artesano, trazar un surco sin torcerlo.",
+      "significado_exegetico": "Usado únicamente en 2 Timoteo 2:15 («que usa bien [orthotoméō] la palabra de verdad»). Demanda interpretar la Escritura respetando su contexto inmediato, su género literario y su sentido histórico-gramatical, sin mutilar ni torcer versículos para respaldar prejuicios personales.",
+      "cita": "2 Timoteo 2:15",
+      "versiculo": "«Procura con diligencia presentarte a Dios aprobado, como obrero que no tiene de qué avergonzarse, que usa bien (orthotoméō) la palabra de verdad.»",
+      "cristologia": "Cada corte recto en las Escrituras conduce a Jesucristo, la Piedra Angular y el cumplimiento unificador de la Ley y los Profetas (Lucas 24:27).",
+      "estudio_relacionado": {
+        "id": "sola-scriptura-5",
+        "titulo": "Cómo Leer la Biblia Sin Torcerla: Hermenéutica Bíblica Práctica"
+      }
+    },
+    {
+      "id": "photizo-gr",
+      "termino": "Phōtízō",
+      "original": "φωτίζω",
+      "transliteracion": "phōtízō",
+      "strong": "G5461",
+      "idioma": "Griego",
+      "raiz": "De phōs (luz). Alumbrar, arrojar luz clara sobre algo, iluminar los ojos interiores del entendimiento.",
+      "significado_exegetico": "En Efesios 1:18, Pablo ora para que Dios alumbre (phōtízō) los ojos del entendimiento de los creyentes. Expresa la doctrina de la iluminación del Espíritu Santo: la Escritura es clara en sí misma, pero el Espíritu quita el velo del corazón caído para que comprendamos y amemos la verdad ya revelada.",
+      "cita": "Efesios 1:18",
+      "versiculo": "«Alumbrando (phōtízō) los ojos de vuestro entendimiento, para que sepáis cuál es la esperanza a que él os ha llamado.»",
+      "cristologia": "Cristo es la Luz verdadera que alumbra a todo hombre (Juan 1:9) y el Resucitado que abre el entendimiento de Sus discípulos para comprender las Escrituras (Lucas 24:45).",
+      "estudio_relacionado": {
+        "id": "sola-scriptura-4",
+        "titulo": "Claridad e Iluminación: La Lámpara del Creyente y el Espíritu Santo"
+      }
+    },
+    {
+      "id": "kanon-gr",
+      "termino": "Kanṓn",
+      "original": "κανών",
+      "transliteracion": "kanṓn",
+      "strong": "G2583",
+      "idioma": "Griego",
+      "raiz": "Relacionado con el hebreo qaneh (caña o vara recta de medir). Regla, norma o estándar infalible de medición.",
+      "significado_exegetico": "En Gálatas 6:16 designa la regla de verdad conforme a la cual camina el pueblo de Dios. En la historia de la iglesia nombró el Canon de los 66 libros inspirados: no una lista inventada por poder humano, sino el estándar definitivo de Dios reconocido por Su pueblo.",
+      "cita": "Gálatas 6:16",
+      "versiculo": "«Y a todos los que anden conforme a esta regla (kanṓn), paz y misericordia sea a ellos.»",
+      "cristologia": "La Iglesia no está por encima del Canon, sino debajo de él: las ovejas de Cristo reconocen la voz de Su Pastor en los 66 libros y rechazan voces extrañas (Juan 10:27).",
+      "estudio_relacionado": {
+        "id": "sola-scriptura-3",
+        "titulo": "El Canon de los 66 Libros: ¿Quién Escogió la Biblia?"
+      }
+    },
+    {
+      "id": "exartizo-gr",
+      "termino": "Exartízō",
+      "original": "ἐξαρτίζω",
+      "transliteracion": "exartízō",
+      "strong": "G1822",
+      "idioma": "Griego",
+      "raiz": "De ek (completamente) + ártios (ajustado, completo). Equipar por completo hasta el último detalle, como un barco aparejado para zarpar.",
+      "significado_exegetico": "En 2 Timoteo 3:17, Pablo declara que la Escritura hace que el hombre de Dios esté «enteramente preparado (exartízō) para toda buena obra». Es el pilar léxico de la suficiencia bíblica: no faltan nuevas revelaciones extrabíblicas para caminar en piedad.",
+      "cita": "2 Timoteo 3:17",
+      "versiculo": "«A fin de que el hombre de Dios sea perfecto, enteramente preparado (exartízō) para toda buena obra.»",
+      "cristologia": "La suficiencia de la Escritura refleja la suficiencia de Cristo, la Palabra final del Padre en estos postreros días (Hebreos 1:1–2).",
+      "estudio_relacionado": {
+        "id": "sola-scriptura-2",
+        "titulo": "La Suficiencia de la Escritura: Por Qué No Necesitamos «Nuevas Revelaciones»"
+      }
+    },
+    {
+      "id": "theopneustos-gr",
+      "termino": "Theópneustos",
+      "original": "θεόπνευστος",
+      "transliteracion": "theópneustos",
+      "strong": "G2315",
+      "idioma": "Griego",
+      "raiz": "De theós (Dios) + pnéō (soplar, exhalar). Literalmente «exhalado por Dios», nacido del aliento mismo del Creador.",
+      "significado_exegetico": "Término único en todo el Nuevo Testamento (2 Timoteo 3:16: «Toda la Escritura es inspirada por Dios [theópneustos]»). No significa que Dios dio entusiasmo a un texto humano, sino que la Biblia entera tiene su origen soberano en la boca misma de Dios, garantizando su veracidad e inerrancia.",
+      "cita": "2 Timoteo 3:16",
+      "versiculo": "«Toda la Escritura es inspirada por Dios (theópneustos), y útil para enseñar, para redargüir, para corregir, para instruir en justicia.»",
+      "cristologia": "El mismo Aliento creador que formó el universo y concibió al Verbo encarnado exhaló las Escrituras para darnos a conocer a Jesucristo sin error.",
+      "estudio_relacionado": {
+        "id": "sola-scriptura-1",
+        "titulo": "El Aliento de Dios (Theópneustos): Inspiración e Inerrancia"
+      }
+    },
+    {
+      "id": "phero-gr",
+      "termino": "Phérō",
+      "original": "φέρω",
+      "transliteracion": "phérō",
+      "strong": "G5342",
+      "idioma": "Griego",
+      "raiz": "Llevar, conducir, impulsar hacia un destino; usado en lenguaje náutico para el viento que llena las velas de una nave (Hechos 27:15).",
+      "significado_exegetico": "En 2 Pedro 1:21 («los santos hombres de Dios hablaron siendo inspirados [phérō] por el Espíritu Santo»), refuta la caricatura del dictado robótico: los autores conservaron su mente, estilo y vocabulario reales mientras el Espíritu los impulsaba infaliblemente al mensaje exacto de Dios.",
+      "cita": "2 Pedro 1:21",
+      "versiculo": "«Sino que los santos hombres de Dios hablaron siendo inspirados (phérō) por el Espíritu Santo.»",
+      "cristologia": "Así como Cristo es plenamente Dios y plenamente hombre sin pecado, la Escritura impulsada por el Espíritu tiene auténtica voz humana y autoridad 100% divina sin error.",
+      "estudio_relacionado": {
+        "id": "sola-scriptura-1",
+        "titulo": "El Aliento de Dios (Theópneustos): Inspiración e Inerrancia"
+      }
+    },
+    {
+      "id": "dabar-he",
+      "termino": "Dabár",
+      "original": "דָּבָר",
+      "transliteracion": "dabár",
+      "strong": "H1697",
+      "idioma": "Hebreo",
+      "raiz": "Palabra, asunto, hecho real y eficaz. En hebreo la palabra de Dios no es mero sonido, sino acción creadora y veraz.",
+      "significado_exegetico": "En el Salmo 119:89 y 160 («Para siempre, oh Jehová, permanece tu palabra [dabár] en los cielos; la suma de tu palabra es verdad»), dabár expresa la solidez inmutable de todo lo que el Creador habla y preserva en las Escrituras.",
+      "cita": "Salmo 119:89, 160",
+      "versiculo": "«La suma de tu palabra (dabár) es verdad, y eterno es todo juicio de tu justicia.»",
+      "cristologia": "La palabra eficaz (dabár) del Antiguo Testamento halla su plenitud personal en el Lógos encarnado, Jesucristo, el Hijo eterno de Dios.",
+      "estudio_relacionado": {
+        "id": "sola-scriptura-1",
+        "titulo": "El Aliento de Dios (Theópneustos): Inspiración e Inerrancia"
+      }
+    },
+    {
       "id": "stoicheo-gr",
       "termino": "Stoichéō",
       "original": "στοιχέω",
@@ -7711,6 +7847,108 @@
       "estudio_relacionado": {
         "id": "deuda",
         "titulo": "La Justificación: El Gran Intercambio"
+      }
+    },
+    {
+      "id": "anamnesis-gr",
+      "termino": "Anámnēsis (Memoria Viva)",
+      "original": "ἀνάμνησις",
+      "transliteracion": "Anámnēsis",
+      "strong": "G364",
+      "idioma": "Griego",
+      "raiz": "De 'aná' (de nuevo, hacia arriba) y 'mimnēskō' (recordar, traer a la mente); no mera nostalgia del pasado, sino actualización fiel de un pacto vigente.",
+      "significado_exegetico": "En el mundo bíblico y litúrgico, anámnēsis significa mucho más que evocar con tristeza a alguien ausente. En 1 Corintios 11:24–25 y Lucas 22:19 («haced esto en memoria de mí»), designa el acto congregacional de traer al presente, con fe viva y gratitud, la eficacia permanente de la muerte redentora de Cristo. Es recordar activamente el Nuevo Pacto sellado en Su sangre hasta que Él regrese.",
+      "cita": "Lucas 22:19; 1 Corintios 11:24–25",
+      "versiculo": "Esto es mi cuerpo, que por vosotros es dado; haced esto en memoria de mí.",
+      "cristologia": "La Cena del Señor no es un altar donde Cristo vuelve a ser sacrificado, ni un trámite vacío de cinco minutos: es la anámnēsis del Nuevo Pacto, el banquete familiar donde el Espíritu Santo aviva nuestra fe en el sacrificio único y suficiente del Calvario y despierta el anhelo de las Bodas del Cordero.",
+      "estudio_relacionado": {
+        "id": "eclesiologia-2",
+        "titulo": "La Cena del Señor: El Banquete del Nuevo Pacto"
+      }
+    },
+    {
+      "id": "presbyteros-gr",
+      "termino": "Presbýteros (Anciano)",
+      "original": "πρεσβύτερος",
+      "transliteracion": "Presbýteros",
+      "strong": "G4245",
+      "idioma": "Griego",
+      "raiz": "Comparativo de 'présbys' (anciano, persona madura y respetada); designa madurez espiritual probada y sabiduría pastoral.",
+      "significado_exegetico": "En el Nuevo Testamento, presbýteros es el título que enfatiza la madurez moral, doctrinal y familiar de quienes gobiernan y enseñan la iglesia local (1 Timoteo 5:17; Tito 1:5; 1 Pedro 5:1). Siempre aparece en plural dentro de cada congregación (Hechos 14:23), revelando que Dios diseñó un liderazgo colegiado y transparente bajo la Escritura, y es intercambiable con epískopos (obispo) y poimḗn (pastor).",
+      "cita": "1 Pedro 5:1–2; Tito 1:5; Hechos 14:23",
+      "versiculo": "Ruego a los ancianos que están entre vosotros... Apacentad la grey de Dios que está entre vosotros.",
+      "cristologia": "El anciano bíblico jamás ocupa el trono de Cristo ni se enseñorea del rebaño: es un subpastor humilde que modela la mansedumbre del Príncipe de los pastores y rinde cuentas ante Él.",
+      "estudio_relacionado": {
+        "id": "eclesiologia-3",
+        "titulo": "El Liderazgo Bíblico Frente al Caudillismo Espiritual"
+      }
+    },
+    {
+      "id": "episkopos-gr",
+      "termino": "Epískopos (Obispo / Sobreveedor)",
+      "original": "ἐπίσκοπος",
+      "transliteracion": "Epískopos",
+      "strong": "G1985",
+      "idioma": "Griego",
+      "raiz": "De 'epí' (sobre) y 'skopéō' (mirar atentamente, vigilar, cuidar); significa literalmente supervisor o guardián vigilante.",
+      "significado_exegetico": "Lejos de una jerarquía principesca de poder, epískopos describe en Hechos 20:28, Filipenses 1:1 y 1 Timoteo 3:1–2 la función vigilante del mismo oficio de anciano-pastor: velar atentamente por la pureza doctrinal y el bienestar espiritual de las ovejas que Cristo compró con Su sangre. El énfasis no está en mandar desde arriba, sino en cuidar de cerca.",
+      "cita": "Hechos 20:28; 1 Timoteo 3:1–2; 1 Pedro 2:25",
+      "versiculo": "Por tanto, mirad por vosotros, y por todo el rebaño en que el Espíritu Santo os ha puesto por obispos.",
+      "cristologia": "En 1 Pedro 2:25, Jesucristo mismo es llamado el «Pastor y Obispo (Epískopos) de vuestras almas». Todo supervisor fiel en la iglesia local apenas refleja el cuidado vigilante, tierno y sacrificial del Buen Pastor.",
+      "estudio_relacionado": {
+        "id": "eclesiologia-3",
+        "titulo": "El Liderazgo Bíblico Frente al Caudillismo Espiritual"
+      }
+    },
+    {
+      "id": "diakonos-gr",
+      "termino": "Diákonos (Diácono / Siervo)",
+      "original": "διάκονος",
+      "transliteracion": "Diákonos",
+      "strong": "G1249",
+      "idioma": "Griego",
+      "raiz": "De raíz asociada a 'diakō' (servir diligentemente, atender mesas); designa a un ministro de servicio práctico y misericordia.",
+      "significado_exegetico": "En Filipenses 1:1 y 1 Timoteo 3:8–13, diákonos identifica el segundo oficio ordinario y permanente de la iglesia local: creyentes probados en carácter, honestidad y fe que lideran el servicio práctico, la misericordia hacia los necesitados y la logística del cuerpo (siguiendo el modelo de Hechos 6:1–7), protegiendo la unidad y liberando a los ancianos para la oración y la Palabra.",
+      "cita": "1 Timoteo 3:8–13; Marcos 10:43–45; Filipenses 1:1",
+      "versiculo": "Porque los que ejerzan bien el diaconado, ganan para sí un grado honroso, y mucha confianza en la fe que es en Cristo Jesús.",
+      "cristologia": "El Hijo del Hombre no vino para ser servido, sino para servir (diakonéō) y dar Su vida en rescate por muchos (Marcos 10:45). El oficio diaconal encarna las manos misericordiosas de Cristo lavando los pies de Su pueblo.",
+      "estudio_relacionado": {
+        "id": "eclesiologia-3",
+        "titulo": "El Liderazgo Bíblico Frente al Caudillismo Espiritual"
+      }
+    },
+    {
+      "id": "matheteuo-gr",
+      "termino": "Mathēteúō (Hacer Discípulos)",
+      "original": "μαθητεύω",
+      "transliteracion": "Mathēteúō",
+      "strong": "G3100",
+      "idioma": "Griego",
+      "raiz": "Verbo derivado de 'mathētḗs' (aprendiz, discípulo); significa tanto llegar a ser aprendiz como formar activamente a otros como discípulos.",
+      "significado_exegetico": "En Mateo 28:19, mathēteúō es el único verbo imperativo principal de toda la Gran Comisión («haced discípulos a todas las naciones»). Los demás verbos (yendo, bautizando, enseñando) describen cómo se ejecuta este mandato. Cristo no envió a Su Iglesia a coleccionar simples «decisiones» momentáneas, sino a incorporar pecadores arrepentidos a Su cuerpo y formarlos en obediencia a toda Su Palabra.",
+      "cita": "Mateo 28:19; Hechos 14:21",
+      "versiculo": "Por tanto, id, y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo.",
+      "cristologia": "Hacer discípulos no consiste en clonar seguidores de un líder humano, sino en conducir a hombres y mujeres de toda nación a aprender de Cristo, descansar en Su autoridad absoluta y caminar bajo Su promesa perpetua.",
+      "estudio_relacionado": {
+        "id": "eclesiologia-6",
+        "titulo": "La Misión Invencible de la Iglesia: Embajadores del Rey"
+      }
+    },
+    {
+      "id": "presbeuo-gr",
+      "termino": "Presbeúō (Ser Embajador)",
+      "original": "πρεσβεύω",
+      "transliteracion": "Presbeúō",
+      "strong": "G4243",
+      "idioma": "Griego",
+      "raiz": "De 'présbys' (anciano, enviado digno de respeto); en el mundo grecorromano designaba oficialmente al enviado plenipotenciario de un emperador o rey.",
+      "significado_exegetico": "En 2 Corintios 5:20 y Efesios 6:20, Pablo describe a los creyentes con el verbo presbeúō: «somos embajadores en nombre de Cristo». Un embajador no habla en nombre propio ni tiene permiso para editar los términos del tratado de su soberano para caer bien al país anfitrión; representa fielmente la autoridad, la verdad y la oferta de paz de su Rey.",
+      "cita": "2 Corintios 5:20; Efesios 6:20",
+      "versiculo": "Así que, somos embajadores en nombre de Cristo, como si Dios rogase por medio de nosotros; os rogamos en nombre de Cristo: Reconciliaos con Dios.",
+      "cristologia": "El evangelismo fiel no es una técnica manipuladora de ventas religiosas: es la diplomacia compasiva del Reino, mediante la cual el Dios reconciliador ruega a los pecadores por medio de Su Iglesia que abracen la paz comprada por la sangre de Cristo.",
+      "estudio_relacionado": {
+        "id": "eclesiologia-6",
+        "titulo": "La Misión Invencible de la Iglesia: Embajadores del Rey"
       }
     }
   ],
