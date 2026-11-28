@@ -1,6 +1,227 @@
 {
   "palabras": [
     {
+      "id": "stoicheo-gr",
+      "termino": "Stoichéō",
+      "original": "στοιχέω",
+      "transliteracion": "stoichéō",
+      "strong": "G4748",
+      "idioma": "Griego",
+      "raiz": "De stoíchos (fila, línea ordenada). Marchar en fila, mantener el paso y avanzar en línea recta siguiendo al guía.",
+      "significado_exegetico": "En Gálatas 5:25, Pablo concluye su exposición del fruto del Espíritu con este verbo disciplinado: «Si vivimos por el Espíritu, andemos (stoichéō) también por el Espíritu». Señala que la vida regenerada no corre impulsivamente delante de Dios ni se rezaga en pasividad, sino que sincroniza cada decisión cotidiana con la dirección del Espíritu revelada en las Escrituras.",
+      "cita": "Gálatas 5:25",
+      "versiculo": "«Si vivimos por el Espíritu, andemos (stoichéō) también por el Espíritu.»",
+      "cristologia": "Cristo es el Capitán de nuestra salvación que marcó la senda perfecta de obediencia; Su Espíritu nos concede tanto la nueva vida como el paso firme para seguir Sus pisadas cada día.",
+      "estudio_relacionado": {
+        "id": "conclusion-anatomia",
+        "titulo": "Crucificados con Cristo: Caminando en el Espíritu Cuando el Fruto Tarda en Madurar"
+      }
+    },
+    {
+      "id": "enkrateia-gr",
+      "termino": "Enkráteia",
+      "original": "ἐγκράτεια",
+      "transliteracion": "enkráteia",
+      "strong": "G1466",
+      "idioma": "Griego",
+      "raiz": "De en (dentro) + krátos (poder, fuerza, dominio soberano). Dominio ejercido desde adentro sobre los propios impulsos y pasiones.",
+      "significado_exegetico": "Último rasgo del fruto del Espíritu en Gálatas 5:23 («templanza» o dominio propio). A diferencia de la represión legalista —que solo oculta el pecado por miedo externo al «qué dirán»—, enkráteia describe la soberanía interior obrada por el Espíritu Santo que gobierna los apetitos, la lengua y los deseos del corazón para la gloria de Dios.",
+      "cita": "Gálatas 5:23",
+      "versiculo": "«Mansedumbre, templanza (enkráteia); contra tales cosas no hay ley.»",
+      "cristologia": "En el desierto, Jesucristo exhibió la enkráteia perfecta al someter incluso el hambre legítima a la Palabra del Padre; por Su gracia somos liberados de la esclavitud de los impulsos carnales.",
+      "estudio_relacionado": {
+        "id": "anatomia-9",
+        "titulo": "Templanza: La Represión Legalista vs. El Dominio Propio"
+      }
+    },
+    {
+      "id": "sophronismos-gr",
+      "termino": "Sōphronismós",
+      "original": "σωφρονισμός",
+      "transliteracion": "sōphronismós",
+      "strong": "G4995",
+      "idioma": "Griego",
+      "raiz": "De sṓphrōn (mente sana, cuerda y sobria). Disciplina mental equilibrada, autocontrol lúcido y sobriedad espiritual.",
+      "significado_exegetico": "Usado por Pablo en 2 Timoteo 1:7 para recordar que Dios no nos dio un espíritu de cobardía, sino de poder, amor y dominio propio (sōphronismós). Demuestra que la sobriedad frente a la tentación y el temor no nace de la fuerza de voluntad orgullosa, sino del don vivo del Espíritu Santo.",
+      "cita": "2 Timoteo 1:7",
+      "versiculo": "«Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio (sōphronismós).»",
+      "cristologia": "Solo la mente renovada en Cristo posee verdadera lucidez: la gracia que nos salva es la misma maestra que nos enseña a vivir sobria, justa y piadosamente.",
+      "estudio_relacionado": {
+        "id": "anatomia-9",
+        "titulo": "Templanza: La Represión Legalista vs. El Dominio Propio"
+      }
+    },
+    {
+      "id": "praytes-gr",
+      "termino": "Praýtēs",
+      "original": "πραΰτης",
+      "transliteracion": "praýtēs",
+      "strong": "G4240",
+      "idioma": "Griego",
+      "raiz": "En el griego clásico designaba fuerza real domada y bajo control (como un corcel de guerra entrenado que responde con docilidad a las riendas).",
+      "significado_exegetico": "Lejos de significar debilidad o falsa modestia teatral, la mansedumbre (praýtēs) de Gálatas 5:23 es poder real sometido voluntariamente al gobierno del Padre. Permite recibir la Palabra sin resistencia orgullosa (Santiago 1:21) y restaurar con ternura firme al hermano caído (Gálatas 6:1).",
+      "cita": "Gálatas 5:23; Mateo 11:29",
+      "versiculo": "«Aprended de mí, que soy manso (praýs) y humilde de corazón; y hallaréis descanso para vuestras almas.»",
+      "cristologia": "Cristo ante Pilato es la cima de praýtēs: teniendo más de doce legiones de ángeles a Su disposición, envainó Su poder y encomendó Su causa al Padre para consumar nuestra redención.",
+      "estudio_relacionado": {
+        "id": "anatomia-8",
+        "titulo": "Mansedumbre: La Falsa Modestia vs. El Poder Sometido"
+      }
+    },
+    {
+      "id": "pistis-gr",
+      "termino": "Pístis",
+      "original": "πίστις",
+      "transliteracion": "pístis",
+      "strong": "G4102",
+      "idioma": "Griego",
+      "raiz": "De peíthō (persuadir, confiar plenamente). Confianza rendida, fidelidad constante y lealtad digna de toda confianza.",
+      "significado_exegetico": "En la lista del fruto del Espíritu (Gálatas 5:22), pístis trasciende la mera creencia intelectual y desarma la «fe mágica» de decretos: designa la fidelidad inquebrantable del discípulo que permanece leal a Cristo y a Su Palabra tanto cuando recibe un «Sí» como cuando la sabiduría divina responde con un «No».",
+      "cita": "Gálatas 5:22; Habacuc 2:4",
+      "versiculo": "«Mas el fruto del Espíritu es amor, gozo, paz, paciencia, benignidad, bondad, fe (pístis).»",
+      "cristologia": "Nuestra fidelidad nace de la fidelidad inmutable de Cristo (2 Timoteo 2:13), quien en Getsemaní sometió Su copa diciendo: «No sea como yo quiero, sino como tú».",
+      "estudio_relacionado": {
+        "id": "anatomia-7",
+        "titulo": "Fe (Fidelidad): La Fe Mágica vs. La Lealtad Inquebrantable"
+      }
+    },
+    {
+      "id": "agathosyne-gr",
+      "termino": "Agathōsýnē",
+      "original": "ἀγαθωσύνη",
+      "transliteracion": "agathōsýnē",
+      "strong": "G19",
+      "idioma": "Griego",
+      "raiz": "De agathós (intrínsecamente bueno, recto y benéfico). Bondad moral activa que brota de una naturaleza transformada por Dios.",
+      "significado_exegetico": "Término exclusivamente bíblico usado solo cuatro veces en el Nuevo Testamento (Rom. 15:14; Gál. 5:22; Ef. 5:9; 2 Tes. 1:11). Mientras chrestótēs destaca la ternura del trato, agathōsýnē señala la rectitud profunda y generosa de un corazón regenerado que obra el bien en el anonimato sin convertirlo en moneda de mérito ni vitrina de orgullo.",
+      "cita": "Gálatas 5:22; Efesios 5:9",
+      "versiculo": "«Porque el fruto del Espíritu es en toda bondad (agathōsýnē), justicia y verdad.»",
+      "cristologia": "Solo Dios es intrínsecamente bueno (Marcos 10:18); únicamente al ser recreados como hechura Suya en Cristo Jesús brota de nuestra vida verdadera agathōsýnē para gloria del Padre.",
+      "estudio_relacionado": {
+        "id": "anatomia-6",
+        "titulo": "Bondad: El Moralismo de Méritos vs. La Naturaleza Transformada"
+      }
+    },
+    {
+      "id": "charizomai-gr",
+      "termino": "Charízomai",
+      "original": "χαρίζομαι",
+      "transliteracion": "charízomai",
+      "strong": "G5483",
+      "idioma": "Griego",
+      "raiz": "Derivado directo de cháris (gracia). Conceder algo gratuitamente como un regalo inmerecido; perdonar cancelando la deuda sin exigir pago.",
+      "significado_exegetico": "En Efesios 4:32, Pablo liga la benignidad con este verbo lleno de evangelio: «Sed benignos unos con otros, misericordiosos, perdonándoos (charízomai) unos a otros, como Dios también os perdonó a vosotros en Cristo». Demuele el «buenismo transaccional» porque da gracia precisamente a quien no puede ni merece pagarla.",
+      "cita": "Efesios 4:32",
+      "versiculo": "«Perdonándoos (charízomai) unos a otros, como Dios también os perdonó a vosotros en Cristo.»",
+      "cristologia": "En la cruz, Dios nos concedió perdón gratuito (charízomai) clavando el acta de nuestros decretos; solo quien ha recibido esa cancelación inmerecida puede derramar benignidad sin facturas ocultas.",
+      "estudio_relacionado": {
+        "id": "anatomia-5",
+        "titulo": "Benignidad: El «Buenismo» Transaccional vs. La Gracia Hacia Otros"
+      }
+    },
+    {
+      "id": "gongysmos-gr",
+      "termino": "Gongysmós",
+      "original": "γογγυσμός",
+      "transliteracion": "gongysmós",
+      "strong": "G1112",
+      "idioma": "Griego",
+      "raiz": "Término onomatopéyico que imita el murmullo sordo y persistente de descontento, queja secreta y rebeldía encubierta.",
+      "significado_exegetico": "En Filipenses 2:14 («Haced todo sin murmuraciones [gongysmós] y contiendas»), Pablo evoca la queja constante de Israel en el desierto. La murmuración delata al victimismo religioso: aunque el ego parece «aguantar» la prueba por fuera, por dentro cuestiona la sabiduría y el reloj soberano de Dios.",
+      "cita": "Filipenses 2:14",
+      "versiculo": "«Haced todo sin murmuraciones (gongysmós) y contiendas.»",
+      "cristologia": "Jesús atravesó la mayor injusticia de la historia sin abrir Su boca en murmuración contra el Padre; Su Espíritu reemplaza la queja del mártir por la espera confiada del labrador fiel.",
+      "estudio_relacionado": {
+        "id": "anatomia-4",
+        "titulo": "Paciencia: El Victimismo Religioso vs. La Espera Soberana"
+      }
+    },
+    {
+      "id": "phroureo-gr",
+      "termino": "Phrouréō",
+      "original": "φρουρέω",
+      "transliteracion": "phrouréō",
+      "strong": "G5432",
+      "idioma": "Griego",
+      "raiz": "De phrourós (centinela, guardia militar). Montar guardia armada alrededor de una ciudad para custodiarla y repeler invasores.",
+      "significado_exegetico": "En Filipenses 4:7, Pablo describe cómo obra la paz de la rendición: «La paz de Dios, que sobrepasa todo entendimiento, guardará (phrouréō) vuestros corazones y vuestros pensamientos en Cristo Jesús». No es el creyente sosteniendo su calma a fuerza de control, sino la paz misma de Dios actuando como guarnición protectora alrededor de la mente.",
+      "cita": "Filipenses 4:7",
+      "versiculo": "«Y la paz de Dios, que sobrepasa todo entendimiento, guardará (phrouréō) vuestros corazones y vuestros pensamientos en Cristo Jesús.»",
+      "cristologia": "Porque Cristo ganó primero nuestra paz con Dios en la cruz (Romanos 5:1), Su paz sobrenatural vigila hoy nuestras emociones y pensamientos incluso en medio del caos.",
+      "estudio_relacionado": {
+        "id": "anatomia-3",
+        "titulo": "Paz: La Paz del Control vs. La Paz de la Rendición"
+      }
+    },
+    {
+      "id": "ankyra-gr",
+      "termino": "Ánkyra",
+      "original": "ἄγκυρα",
+      "transliteracion": "ánkyra",
+      "strong": "G45",
+      "idioma": "Griego",
+      "raiz": "Término náutico para el ancla pesada de hierro que sujeta una nave al fondo firme en medio de las tempestades.",
+      "significado_exegetico": "En Hebreos 6:19, la Escritura afirma que la esperanza del Evangelio es «segura y firme ancla (ánkyra) del alma, y que penetra hasta dentro del velo». Fundamenta el gozo bíblico (chará) frente a la euforia emocional: el creyente no depende de la calma del mar ni de su ánimo, sino de un ancla clavada en la salvación eterna.",
+      "cita": "Hebreos 6:19",
+      "versiculo": "«La cual tenemos como segura y firme ancla (ánkyra) del alma, y que penetra hasta dentro del velo.»",
+      "cristologia": "Nuestro ancla no cae hacia el fondo del mar, sino que penetra hacia el cielo mismo, donde Jesucristo entró como Precursor y Sumo Sacerdote eterno en favor nuestro.",
+      "estudio_relacionado": {
+        "id": "anatomia-2",
+        "titulo": "Gozo: La Euforia Emocional vs. El Ancla de Salvación"
+      }
+    },
+    {
+      "id": "aletheuo-gr",
+      "termino": "Alētheúō",
+      "original": "ἀληθεύω",
+      "transliteracion": "alētheúō",
+      "strong": "G226",
+      "idioma": "Griego",
+      "raiz": "De alḗtheia (verdad). Hablar, sostener y practicar la verdad con integridad transparente.",
+      "significado_exegetico": "En Efesios 4:15 («siguiendo la verdad en amor», alētheúontes en agápē), Pablo une de forma indisoluble la verdad y el amor. Desarma tanto la falsa empatía que calla el pecado para caer bien, como la brutalidad religiosa que usa la verdad sin compasión para aplastar al prójimo.",
+      "cita": "Efesios 4:15",
+      "versiculo": "«Sino que siguiendo la verdad en amor (alētheúō), crezcamos en todo en aquel que es la cabeza, esto es, Cristo.»",
+      "cristologia": "Jesucristo vino lleno de gracia y de verdad (Juan 1:14): jamás minimizó el pecado ni rechazó al pecador quebrantado, amándonos hasta la cruz para nuestra redención.",
+      "estudio_relacionado": {
+        "id": "anatomia-1",
+        "titulo": "Amor: La Falsa Empatía vs. El Amor de Cruz"
+      }
+    },
+    {
+      "id": "peripateo-gr",
+      "termino": "Peripatéō",
+      "original": "περιπατέω",
+      "transliteracion": "peripatéō",
+      "strong": "G4043",
+      "idioma": "Griego",
+      "raiz": "De perí (alrededor) + patéō (pisar, caminar). Andar habitualmente, conducirse en el ritmo cotidiano de la vida.",
+      "significado_exegetico": "En Gálatas 5:16 («Andad [peripatéō] en el Espíritu, y no satisfagáis los deseos de la carne»), Pablo emplea el presente imperativo para señalar un hábito continuo, paso a paso. El ego y las obras de la carne no se vencen con arrebatos aislados, sino caminando diariamente en dependencia activa del Espíritu.",
+      "cita": "Gálatas 5:16",
+      "versiculo": "«Digo, pues: Andad (peripatéō) en el Espíritu, y no satisfagáis los deseos de la carne.»",
+      "cristologia": "El creyente camina en la vida nueva porque está unido vitalmente a Cristo, la Vid verdadera, de quien fluye la savia que hace menguar al ego y madurar el fruto.",
+      "estudio_relacionado": {
+        "id": "introduccion-anatomia",
+        "titulo": "Un Solo Fruto, No Nueve Medallas: Por Qué Cristo Debe Crecer y el Ego Menguar"
+      }
+    },
+    {
+      "id": "kaine-ktisis-gr",
+      "termino": "Kainḗ Ktísis",
+      "original": "καινὴ κτίσις",
+      "transliteracion": "kainḗ ktísis",
+      "strong": "G2537 / G2937",
+      "idioma": "Griego",
+      "raiz": "De kainós (nuevo en naturaleza y calidad, no mero retoque) + ktísis (creación). Nueva creación, nueva criatura.",
+      "significado_exegetico": "Expresión clave de Pablo en 2 Corintios 5:17 y Gálatas 6:15. El Evangelio no ofrece una reforma superficial de la carne caída ni fruta artificial atada a un árbol seco, sino un acto creador soberano de Dios que implanta una naturaleza radicalmente nueva en Cristo.",
+      "cita": "2 Corintios 5:17",
+      "versiculo": "«De modo que si alguno está en Cristo, nueva criatura (kainḗ ktísis) es; las cosas viejas pasaron; he aquí todas son hechas nuevas.»",
+      "cristologia": "Solo por la unión con el Cristo resucitado nacemos como kainḗ ktísis, con la capacidad orgánica de producir el fruto indivisible del Espíritu para gloria de Dios.",
+      "estudio_relacionado": {
+        "id": "introduccion-anatomia",
+        "titulo": "Un Solo Fruto, No Nueve Medallas: Por Qué Cristo Debe Crecer y el Ego Menguar"
+      }
+    },
+    {
       "id": "gehena-gr",
       "termino": "Gehena",
       "original": "γέεννα",
