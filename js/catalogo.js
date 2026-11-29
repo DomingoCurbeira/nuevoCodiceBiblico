@@ -42,34 +42,50 @@ document.addEventListener('DOMContentLoaded', async () => {
   const RUTAS_DOCTRINALES = [
     {
       roman: 'Ruta I',
-      serie: 'La Esperanza Bienaventurada: El Regreso del Rey y la Eternidad',
-      enfoque: 'Escatología Bíblica Sobria',
+      serie: 'Teología del Sufrimiento: Cuando Dios No Quita la Espina',
+      enfoque: 'Teología Pastoral y Consolación',
       etiqueta: '✦ Nueva',
       estado: 'Serie Completa',
       destacada: true,
       descripcion:
-        'Una escatología pastoral sin sensacionalismo ni fechas falsas: el estado intermedio y el paraíso al morir, discernimiento en los postreros días, la Segunda Venida visible (parousía) y la resurrección corporal, el Tribunal de Cristo sin condenación, Cielos Nuevos y Tierra Nueva y cómo vivir hoy en ¡Maranatha!.'
+        'Consuelo bíblico profundo frente al dolor, la enfermedad y la injusticia: contra el karma religioso y el azar ciego (Job y Juan 9), el lenguaje del lamento (Salmos), la espina en la carne (2 Cor. 12), la providencia en el mal ajeno (Gén. 50:20), el Varón de dolores con cicatrices y el crisol hacia la gloria eterna.'
     },
     {
       roman: 'Ruta II',
+      serie: 'Teología de los Pactos: El Hilo Dorado de la Redención',
+      enfoque: 'Teología Bíblica y Reformada',
+      etiqueta: '✦ Nueva',
+      estado: 'Serie Completa',
+      descripcion:
+        'La columna vertebral que une los 66 libros de la Biblia en un solo plan de gracia: del Pacto en el Edén y Génesis 3:15 hasta Noé (qéshet), Abraham (Dios pasando solo entre las mitades), el Sinaí (la Ley como ayo), el trono eterno de David y el Nuevo Pacto en la sangre de Cristo.'
+    },
+    {
+      roman: 'Ruta III',
+      serie: 'La Esperanza Bienaventurada: El Regreso del Rey y la Eternidad',
+      enfoque: 'Escatología Bíblica Sobria',
+      etiqueta: '✦ Nueva',
+      estado: 'Serie Completa',
+      descripcion:
+        'Una escatología pastoral sin sensacionalismo ni fechas falsas: el estado intermedio y el paraíso al morir, discernimiento en los postreros días, la Segunda Venida visible (parousía) y la resurrección corporal, el Tribunal de Cristo sin condenación, Cielos Nuevos y Tierra Nueva y cómo vivir hoy en ¡Maranatha!.'
+    },
+    {
+      roman: 'Ruta IV',
       serie: 'La Iglesia del Dios Vivo: Cuerpo, Mesa y Misión',
       enfoque: 'Eclesiología Bíblica Práctica',
-      etiqueta: '✦ Nueva',
       estado: 'Serie Completa',
       descripcion:
         'Recupera el diseño de Cristo para Su pueblo (ekklēsía): el Cuerpo vivo frente al individualismo, la Cena del Señor sin superstición ni miedo legalista, liderazgo plural de pastores siervos frente al caudillismo, culto centrado en la Palabra, disciplina restauradora y la Gran Comisión invencible.'
     },
     {
-      roman: 'Ruta III',
+      roman: 'Ruta V',
       serie: 'Sola Scriptura: La Voz Escrita de Dios',
       enfoque: 'Bibliología y Hermenéutica Práctica',
-      etiqueta: '✦ Nueva',
       estado: 'Serie Completa',
       descripcion:
         'El cimiento de nuestra fe: inspiración e inerrancia (theópneustos), suficiencia frente a nuevas revelaciones, el Canon de los 66 libros, claridad e iluminación del Espíritu, 5 reglas para interpretar la Biblia sin torcerla y la obediencia que tiembla ante la Palabra.'
     },
     {
-      roman: 'Ruta IV',
+      roman: 'Ruta VI',
       serie: 'La Anatomía de la Nueva Criatura',
       enfoque: 'Gálatas 5: El Fruto del Espíritu vs. El Ego',
       estado: 'Serie Completa',
@@ -77,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         'Un análisis quirúrgico de Gálatas 5:16–26 que desenmascara las nueve falsificaciones piadosas del ego —falsa empatía, euforia emocional, control, victimismo, buenismo, moralismo, fe mágica, falsa modestia y represión— para formar el fruto indivisible de Cristo.'
     },
     {
-      roman: 'Ruta V',
+      roman: 'Ruta VII',
       serie: 'Conociendo al Dios Trino',
       enfoque: 'Doctrina Bíblica de la Trinidad',
       estado: 'Serie Completa',
@@ -85,7 +101,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         'Un recorrido bíblico, claro y reverente para contemplar al único Dios verdadero en tres Personas eternas —Padre, Hijo y Espíritu Santo—, desarmando los errores comunes y descansando en la obra unida del Dios Trino.'
     },
     {
-      roman: 'Ruta VI',
+      roman: 'Ruta VIII',
       serie: 'Conoce el Corazón de tu Padre',
       enfoque: 'Los 24 Nombres de Dios',
       estado: 'Serie Completa',
@@ -93,7 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         'De El-Shaddai, El-Roi y YHWH-Shalom hasta El-Gibbor, Ha-Tsur, Emanuel, Abba Padre y el Alfa y la Omega: corre a la torre fuerte del Nombre de Dios.'
     },
     {
-      roman: 'Ruta VII',
+      roman: 'Ruta IX',
       serie: 'Cristo en las Sombras',
       enfoque: 'Tipología y Cristofanías del AT',
       estado: 'Serie Completa',
@@ -101,7 +117,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         'Contempla a Jesucristo revelado en el Antiguo Testamento: del Camino a Emaús, Moriah, la Pascua y Booz hasta Isaías 53, Zacarías 3 y el Cuerpo consumado.'
     },
     {
-      roman: 'Ruta VIII',
+      roman: 'Ruta X',
       serie: 'El Sermón del Monte',
       enfoque: 'Exégesis de Mateo 5 al 7',
       estado: 'Serie Completa',
@@ -109,21 +125,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         'Del Nuevo Sinaí y las Bienaventuranzas hasta la puerta estrecha, los frutos del corazón y el gran final de la casa edificada sobre la Roca.'
     },
     {
-      roman: 'Ruta IX',
+      roman: 'Ruta XI',
       serie: 'Trilogía de la Salvación',
       enfoque: 'El Orden de la Redención',
       descripcion:
         'Comprende la obra trinitaria desde el veredicto legal de la cruz y el reflector de la santificación hasta las dos resurrecciones.'
     },
     {
-      roman: 'Ruta X',
+      roman: 'Ruta XII',
       serie: 'La Gracia Soberana',
       enfoque: 'Monergismo Bíblico',
       descripcion:
         'La iniciativa unilateral de Dios que resucita al muerto en su «cuarto día», abraza nuestra fe herida y nos escolta a la gloria.'
     },
     {
-      roman: 'Ruta XI',
+      roman: 'Ruta XIII',
       serie: 'Teología Reformada',
       enfoque: 'Desmontando la Religión',
       descripcion:
@@ -144,6 +160,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const leidosSet = obtenerEstudiosLeidos();
 
   const ORDEN_SERIES = [
+    'Teología del Sufrimiento: Cuando Dios No Quita la Espina',
+    'Teología de los Pactos: El Hilo Dorado de la Redención',
     'La Esperanza Bienaventurada: El Regreso del Rey y la Eternidad',
     'La Iglesia del Dios Vivo: Cuerpo, Mesa y Misión',
     'Sola Scriptura: La Voz Escrita de Dios',
