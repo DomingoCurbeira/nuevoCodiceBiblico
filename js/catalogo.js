@@ -30,11 +30,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
-  const esHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+  const esEntornoLocal =
+    window.location.protocol === 'file:' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname === 'localhost';
   const urlEstudio = (id) =>
-    esHttp
-      ? `estudios/${encodeURIComponent(id)}/`
-      : `estudio.html?id=${encodeURIComponent(id)}`;
+    esEntornoLocal
+      ? `estudio.html?id=${encodeURIComponent(id)}`
+      : `estudios/${encodeURIComponent(id)}/`;
 
   const RUTAS_DOCTRINALES = [
     {

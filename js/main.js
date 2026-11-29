@@ -207,3 +207,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 })();
+
+
+// ==========================================================================
+// ATRIBUCIÓN AUTOMÁTICA DE FUENTE AL COPIAR FRAGMENTOS DE TEXTO
+// ==========================================================================
+document.addEventListener('copy', (e) => {
+  if (e.defaultPrevented || !e.clipboardData) return;
+
+  const target = e.target;
+  if (
+    target &&
+    (target.tagName === 'INPUT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.isContentEditable)
+  ) {
+    return;
+  }
+
+  const selection = window.getSelection ? window.getSelection() : null;
+  const selectedText = selection ? selection.toString().trim() : '';
+  if (selectedText.length < 35 || /codicebiblico\.netlify\.app/i.test(selectedText)) {
+    return;
+  }
+
+  const attribution = '\n\n— Tomado de Códice Bíblico (https://codicebiblico.netlify.app)';
+  e.clipboardData.setData('text/plain', selectedText + attribution);
+  e.preventDefault();
+});

@@ -16,10 +16,23 @@ function obtenerStudyIdActual() {
 }
 
 function obtenerUrlEstudio(id) {
-  const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-  return isHttp
-    ? `estudios/${encodeURIComponent(id)}/`
-    : `estudio.html?id=${encodeURIComponent(id)}`;
+  const esEntornoLocal =
+    window.location.protocol === 'file:' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname === 'localhost';
+  return esEntornoLocal
+    ? `estudio.html?id=${encodeURIComponent(id)}`
+    : `estudios/${encodeURIComponent(id)}/`;
+}
+
+function resolverUrlRecurso(ruta) {
+  if (!ruta) return ruta;
+  if (/^https?:\/\//i.test(ruta)) return ruta;
+  try {
+    return new URL(ruta, document.baseURI).href;
+  } catch {
+    return ruta;
+  }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -526,8 +539,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const progressDetailEl = document.getElementById('pdf-progress-detail');
 
     try {
+      const pdfResolvedUrl = resolverUrlRecurso(estudio.pdfUrl);
       const loadingTask = window.pdfjsLib.getDocument({
-        url: estudio.pdfUrl,
+        url: pdfResolvedUrl,
         disableAutoFetch: false,
         disableStream: false
       });
@@ -584,6 +598,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       await renderizarTodasLasPaginas();
     } catch (err) {
       console.error('Error al renderizar el PDF:', err);
+      pdfIniciado = false;
       stageEl.innerHTML = `
         <div style="color:#E4E2DD; text-align:center; padding:3rem; max-width:460px;">
           <p style="font-family:var(--font-serif); font-size:1.4rem; margin-bottom:0.5rem;">No se pudo abrir el documento</p>
@@ -1192,9 +1207,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     btnDownload.innerHTML = '⏳ Preparando PDF + Infografía...';
     btnDownload.disabled = true;
 
+    const pdfResolvedUrl = resolverUrlRecurso(estudioActual.pdfUrl);
+
     try {
       if (window.PDFLib && estudioActual.infografia) {
-        const pdfBytes = await fetch(estudioActual.pdfUrl).then(r => r.arrayBuffer());
+        const pdfBytes = await fetch(pdfResolvedUrl).then(r => r.arrayBuffer());
         const pdfDoc = await window.PDFLib.PDFDocument.load(pdfBytes);
 
         // Generar la lámina de infografía y añadirla como última página del PDF
@@ -1228,7 +1245,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       } else {
         const a = document.createElement('a');
-        a.href = estudioActual.pdfUrl;
+        a.href = pdfResolvedUrl;
         a.download = `Codice-Biblico-${estudioActual.id}.pdf`;
         document.body.appendChild(a);
         a.click();
@@ -1237,7 +1254,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (err) {
       console.error('Error fusionando PDF e infografía:', err);
       const a = document.createElement('a');
-      a.href = estudioActual.pdfUrl;
+      a.href = pdfResolvedUrl;
       a.download = `Codice-Biblico-${estudioActual.id}.pdf`;
       document.body.appendChild(a);
       a.click();
