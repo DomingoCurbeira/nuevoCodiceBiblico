@@ -25,6 +25,14 @@ function obtenerUrlEstudio(id) {
     : `estudios/${encodeURIComponent(id)}/`;
 }
 
+function obtenerUrlInicio() {
+  const esEntornoLocal =
+    window.location.protocol === 'file:' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname === 'localhost';
+  return esEntornoLocal ? 'index.html' : '/';
+}
+
 function resolverUrlRecurso(ruta) {
   if (!ruta) return ruta;
   if (/^https?:\/\//i.test(ruta)) return ruta;
@@ -304,7 +312,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                   <span class="episode-nav-dir">Siguiente Episodio · ${escapeHtml(nextEstudio.edicion || 'Estudio')} →</span>
                   <span class="episode-nav-title">${checkLeido(nextEstudio)}${escapeHtml(acortarTitulo(nextEstudio.titulo))}</span>
                 </a>`
-              : `<a href="index.html" class="episode-nav-card next">
+              : `<a href="${obtenerUrlInicio()}" class="episode-nav-card next">
                   <span class="episode-nav-dir">Fin de esta serie →</span>
                   <span class="episode-nav-title">Explorar todo el catálogo de estudios</span>
                 </a>`

@@ -330,6 +330,15 @@ function buildPrerenderedStudyPage(estudio, estudioTemplate, textoData) {
     );
   }
 
+  // 6. Blindar enlaces raíz contra reescritura de Netlify Pretty URLs
+  // (Netlify reescribe href="index.html" dentro de /estudios/<id>/index.html hacia /estudios/<id>/)
+  html = html
+    .replace(/href="index\.html"/g, 'href="/"')
+    .replace(/href="panorama\.html"/g, 'href="/panorama.html"')
+    .replace(/href="genealogia\.html"/g, 'href="/genealogia.html"')
+    .replace(/href="etymos\.html/g, 'href="/etymos.html')
+    .replace(/href="nosotros\.html"/g, 'href="/nosotros.html"');
+
   return html;
 }
 
