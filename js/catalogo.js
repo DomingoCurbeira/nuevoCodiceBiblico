@@ -210,7 +210,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!res.ok) throw new Error('No se pudo cargar el catálogo de estudios');
     estudios = await res.json();
     inicializarFiltros();
-    renderizarCatalogo();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const serieParam = urlParams.get('serie');
+    if (serieParam && estudios.some(e => e.serie === serieParam)) {
+      seleccionarSerieYDesplazar(serieParam);
+    } else {
+      renderizarCatalogo();
+    }
   } catch (err) {
     console.error(err);
     gridEl.innerHTML = `
