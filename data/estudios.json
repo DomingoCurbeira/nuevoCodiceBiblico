@@ -1,5 +1,63 @@
 [
   {
+    "id": "exaltacion-del-yo",
+    "slug": "exaltacion-del-yo-o-manifestacion-de-cristo",
+    "titulo": "¿Exaltación del Yo o Manifestación de Cristo?",
+    "subtitulo": "2 Corintios 4:5–10; Juan 3:30; Hebreos 12:2 — Desenmascarar la sutil idolatría del ego disfrazada de predicación motivacional, mostrando cómo un «Dios» genérico sin la cruz roba el descanso del Evangelio y llamándonos a fijar la mirada en Cristo (aphoráō), en quien ya somos aceptos en el Amado.",
+    "categoria": "TEOLOGÍA REFORMADA",
+    "serie": "Teología Reformada",
+    "referencia": "2 Corintios 4:5–10, 17; Romanos 8:28–29; Jeremías 9:23–24; 1 Corintios 4:7; Romanos 7:18; Juan 15:5; Juan 3:30; Filipenses 2:8–13; Hebreos 12:2; Efesios 1:6; Mateo 11:28–30",
+    "autor": "Códice Bíblico",
+    "edicion": "Episodio 8",
+    "fecha": "1 de diciembre de 2026",
+    "portada": "assets/covers/exaltacion-del-yo.webp",
+    "pdfUrl": "assets/pdfs/exaltacion-del-yo.pdf",
+    "palabras": 1754,
+    "apoyoUrl": "https://ko-fi.com/codicebiblico",
+    "infografia": {
+      "tema_central": "Ostrákinos, Aphoráō y Charitóō: Salir de la Cárcel del Ego Para Que Solo Cristo Crezca",
+      "contraste": {
+        "error_titulo": "Un «Dios» Genérico Sin Cruz y el Yugo del «Tú Puedes»",
+        "error_puntos": [
+          "Recorta Romanos 8:28 y 2 Corintios 4:17 para prometer prestigio personal y vindicación, borrando la cruz y el carácter de Cristo.",
+          "Roba gloria al Dueño soberano apropiándose del crédito por dones, sabiduría o éxito que solo recibimos por gracia (1 Cor. 4:7).",
+          "Impone de nuevo el yugo agotador de la carne («tú puedes») donde no mora el fruto espiritual (Rom. 7:18; Juan 15:5)."
+        ],
+        "verdad_titulo": "Vasos de Barro Mirando a Jesús (2 Cor. 4:5–10; Heb. 12:2; Ef. 1:6)",
+        "verdad_puntos": [
+          "Todo bien espiritual y material viene del Dueño soberano que incluso traza límites exactos a Satanás (Job 1–2; Sant. 1:17).",
+          "Somos vasijas de barro (ostrákinos) felices de menguar para que el poder y la vida de Jesús se manifiesten en nuestra debilidad.",
+          "Apartamos la mirada de nosotros mismos hacia Cristo (aphoráō), amados sin mérito (Rom. 5:8) y ya aceptos (charitóō) en el Amado."
+        ]
+      },
+      "flujo": [
+        {
+          "paso": "1. Desenmascarar el Ego",
+          "detalle": "Un mensaje que repite «Dios» pero saca a Cristo y Su cruz del centro no es Evangelio, sino autoayuda bautizada."
+        },
+        {
+          "paso": "2. Vasos de Barro (Ostrákinos)",
+          "detalle": "2 Corintios 4:7 y Juan 3:30: toda buena dádiva viene de arriba; el Padre exalta a Su Hijo, no los trofeos de la carne."
+        },
+        {
+          "paso": "3. Ojos en Jesús (Aphoráō)",
+          "detalle": "Hebreos 12:2 y Mateo 11:28–30: salimos de mirarnos el ombligo para descansar aceptos (charitóō) bajo Su yugo ligero."
+        }
+      ],
+      "axiomas": [
+        "«Un \"Dios\" genérico sin la cruz de Cristo es apenas un mayordomo cósmico puesto al servicio de nuestro orgullo.»",
+        "«¿Qué tienes que no hayas recibido? Ni la prueba ni el talento existen fuera del permiso del Dueño soberano de todo.»",
+        "«No corremos para ganar la aprobación del Padre; corremos desde la aprobación irrevocable que ya tenemos en el Amado (Efesios 1:6).»"
+      ],
+      "terminos_etymos": [
+        "Ostrákinos",
+        "Aphoráō",
+        "Charitóō",
+        "Sarx"
+      ]
+    }
+  },
+  {
     "id": "sufrimiento-1",
     "slug": "sufrimiento-por-que-sufren-los-hijos-de-dios-contra-el-karma-religioso",
     "titulo": "¿Por Qué Sufren los Hijos de Dios?: Contra el Karma Religioso y el Azar Ciego",
