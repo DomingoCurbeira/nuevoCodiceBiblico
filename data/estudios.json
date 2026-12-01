@@ -1,5 +1,63 @@
 [
   {
+    "id": "soberania-absoluta",
+    "slug": "la-soberania-absoluta-de-dios",
+    "titulo": "La Soberanía Absoluta de Dios",
+    "subtitulo": "Romanos 11:33–36; Job 1–2; Lucas 22:31–32 — Cómo el gobierno total de Dios sobre los dones, las pruebas y los límites exactos del enemigo (exaitéomai) destruye la arrogancia humana, purifica la fe interesada y produce descanso real en el creyente.",
+    "categoria": "TEOLOGÍA REFORMADA",
+    "serie": "Teología Reformada",
+    "referencia": "Romanos 11:33–36; Job 1–2; Lucas 22:31–32; Hebreos 7:25; 1 Pedro 1:6–7; Mateo 11:28–30",
+    "autor": "Códice Bíblico",
+    "edicion": "Episodio 9",
+    "fecha": "1 de diciembre de 2026",
+    "portada": "assets/covers/soberania-absoluta.webp",
+    "pdfUrl": "assets/pdfs/soberania-absoluta.pdf",
+    "palabras": 2585,
+    "apoyoUrl": "https://ko-fi.com/codicebiblico",
+    "infografia": {
+      "tema_central": "Exaitéomai, Siniázō y Chinnām: Cuando el Trono Soberano Demuele el Orgullo y Produce Descanso Real",
+      "contraste": {
+        "error_titulo": "Dualismo Angustioso, Religión Interesada y Heroísmo Carnal",
+        "error_puntos": [
+          "Imagina un enemigo autónomo o un azar ciego fuera del control de Dios, condenando el alma a ansiedad perpetua.",
+          "Trata la fe como una transacción comercial: adora mientras hay prosperidad y reclama a Dios cuando retira Sus dones.",
+          "Presume de autosuficiencia en la abundancia o de fuerza estoica «inquebrantable» en la prueba, negándose a quebrantarse."
+        ],
+        "verdad_titulo": "Gobierno Absoluto de Dios e Intercesión de Cristo (Rom. 11:36; Job 1–2; Lc. 22:31–32)",
+        "verdad_puntos": [
+          "Todas las cosas son de Él, por Él y para Él: todo bien es administrado por gracia y nada es autogenerado (Job 1:21).",
+          "Satanás actúa con correa y debe pedir permiso (exaitéomai); Dios usa el zarandeo (siniázō) para purificar la fe sin destruirla.",
+          "La cruz (Hech. 2:23) y la intercesión perpetua de Cristo (Heb. 7:25) garantizan descanso real sin necesitar el control."
+        ]
+      },
+      "flujo": [
+        {
+          "paso": "1. Dueño de Todo Don",
+          "detalle": "Romanos 11:36 y Job 1:21: origen, sustento y destino pertenecen a Dios; nada bueno poseemos que no hayamos recibido."
+        },
+        {
+          "paso": "2. El Enemigo Con Correa",
+          "detalle": "Job 1–2 y Lucas 22:31–32: Satanás pide permiso (exaitéomai), pero Cristo ruega personalmente por ti e intercede (entynchánō) siempre."
+        },
+        {
+          "paso": "3. Fe Genuina y Descanso",
+          "detalle": "Job 1:9 y Mateo 11:28–30: la prueba quema la devoción interesada (chinnām) y nos enseña a descansar en Quién gobierna."
+        }
+      ],
+      "axiomas": [
+        "«Satanás no es un rival autónomo ante el trono: incluso para zarandear a Pedro tuvo que pedir autorización formal (exaitéomai).»",
+        "«Job atravesó la tragedia sin haber leído jamás Job 1–2: la fe genuina ama al Dador de balde (chinnām), por encima de Sus dádivas.»",
+        "«El descanso cristiano no exige entender todos los \"por qué\" del presente, sino confiar en Quién gobierna el pasado, el hoy y el mañana.»"
+      ],
+      "terminos_etymos": [
+        "Exaitéomai",
+        "Siniázō",
+        "Chinnām",
+        "Entynchánō"
+      ]
+    }
+  },
+  {
     "id": "exaltacion-del-yo",
     "slug": "exaltacion-del-yo-o-manifestacion-de-cristo",
     "titulo": "¿Exaltación del Yo o Manifestación de Cristo?",
