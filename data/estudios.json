@@ -1,5 +1,63 @@
 [
   {
+    "id": "ayuno-nuevo-pacto",
+    "slug": "el-ayuno-bajo-el-nuevo-pacto",
+    "titulo": "El Ayuno Bajo el Nuevo Pacto: Por Qué Sí y Por Qué No Ayuna el Cristiano",
+    "subtitulo": "Mateo 9:14–15; Colosenses 2:20–23; Hechos 13:2–3 — Qué es verdaderamente el ayuno bíblico (nēsteúō), cómo evitar tanto el legalismo mágico (afeidía) como la hipergracia pasiva, y por qué causas sí o no ayuna un hijo de Dios que espera al Esposo (nymphíos).",
+    "categoria": "TEOLOGÍA REFORMADA",
+    "serie": "Teología Reformada",
+    "referencia": "Mateo 4:2–4; Mateo 9:14–15; Colosenses 2:20–23; Hechos 13:2–3; Isaías 58:6–7; Zacarías 7:5–10",
+    "autor": "Códice Bíblico",
+    "edicion": "Episodio 10",
+    "fecha": "2 de diciembre de 2026",
+    "portada": "assets/covers/ayuno-nuevo-pacto.webp",
+    "pdfUrl": "assets/pdfs/ayuno-nuevo-pacto.pdf",
+    "palabras": 2506,
+    "apoyoUrl": "https://ko-fi.com/codicebiblico",
+    "infografia": {
+      "tema_central": "Nēsteúō, Afeidía y Nymphíos: Qué Es el Ayuno Bíblico y Por Qué Causas Sí o No Ayuna el Creyente",
+      "contraste": {
+        "error_titulo": "Ayuno Mágico-Legalista o Hipergracia Pasiva",
+        "error_puntos": [
+          "Confía en el duro trato del cuerpo (afeidía) para comprar favor, ganar liberación o matar la carne sin Cristo (Col. 2:23).",
+          "O cae en el extremo opuesto descartando toda disciplina corporal alegando que la gracia anula el esfuerzo espiritual.",
+          "Convierte el ayuno en calendario obligatorio de culpa sobre otros o encubre con ritos la falta de misericordia (Zac. 7:5–10)."
+        ],
+        "verdad_titulo": "Ayuno Evangélico en Dependencia de Cristo (Mt. 9:15; Hch. 13:2–3; Is. 58:6–7)",
+        "verdad_puntos": [
+          "Se abstiene voluntariamente de alimento (nēsteúō / tsûm) unido a la oración para declarar que Cristo vale más que el pan.",
+          "Ayuna en libertad por anhelo del Esposo (nymphíos), arrepentimiento sincero, dirección en decisiones, crisis o templanza.",
+          "Se traduce siempre en obediencia práctica, justicia, libertad cristiana (Rom. 14:5–6) y misericordia hacia el necesitado."
+        ]
+      },
+      "flujo": [
+        {
+          "paso": "1. Definición Bíblica",
+          "detalle": "Tsûm y nēsteúō: abstención voluntaria de alimento unida a la oración; las pausas digitales ayudan, pero no reemplazan el concepto bíblico."
+        },
+        {
+          "paso": "2. Superar los Dos Extremos",
+          "detalle": "Rechazamos tanto el ascetismo mágico (afeidía, Col. 2:23) como la hipergracia pasiva que ignora Mateo 9:15 y 1 Corintios 9:27."
+        },
+        {
+          "paso": "3. Motivos Que Honran al Esposo",
+          "detalle": "Ayunamos en libertad por hambre de Cristo (nymphíos), dirección (Hch. 13:2–3) y súplica, unidos a la misericordia (Is. 58:6–7)."
+        }
+      ],
+      "axiomas": [
+        "«Sin oración y búsqueda sincera de Dios, dejar de comer no es ayuno bíblico: es simplemente hacer dieta con vocabulario piadoso.»",
+        "«La gracia de Cristo se opone rotundamente al mérito humano, pero jamás se opone a la disciplina espiritual guiada por el Espíritu.»",
+        "«El ayuno bajo el Nuevo Pacto no es una cadena para comprar a Dios, sino el suspiro libre de la novia que anhela el regreso del Esposo.»"
+      ],
+      "terminos_etymos": [
+        "Nēsteúō",
+        "Tsûm",
+        "Afeidía",
+        "Nymphíos"
+      ]
+    }
+  },
+  {
     "id": "soberania-absoluta",
     "slug": "la-soberania-absoluta-de-dios",
     "titulo": "La Soberanía Absoluta de Dios",
