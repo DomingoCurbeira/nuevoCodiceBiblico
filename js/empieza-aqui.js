@@ -161,6 +161,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           etiqueta: 'Desmontando supersticiones y clichés religiosos'
         },
         {
+          serie: 'La Armadura de Dios: Vestidos de Cristo Frente al Engaño',
+          etiqueta: 'Guerra espiritual bíblica (Efesios 6) sin rituales mágicos'
+        },
+        {
           serie: 'La Iglesia del Dios Vivo: Cuerpo, Mesa y Misión',
           etiqueta: 'Comunión, Cena del Señor, liderazgo y misión'
         }
