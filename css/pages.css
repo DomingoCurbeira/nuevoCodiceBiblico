@@ -4467,3 +4467,226 @@
     justify-content: center;
   }
 }
+
+
+/* ==========================================================================
+   INFOGRAFÍA MAESTRA: LOS 3 TIEMPOS DE LA SALVACIÓN
+   ========================================================================== */
+.salvation-triptych-section {
+  padding-top: 2.25rem;
+  max-width: 1080px;
+}
+
+.salvation-triptych-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-bronze);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.salvation-triptych-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.85rem 2.15rem 1.45rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF8 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.salvation-triptych-header h2 {
+  font-size: clamp(1.65rem, 2.6vw, 2.1rem);
+  margin-bottom: 0.45rem;
+}
+
+.salvation-triptych-lead {
+  font-family: var(--font-reading);
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+  line-height: 1.62;
+}
+
+.salvation-triptych-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.salvation-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 1.65rem 2.15rem;
+}
+
+.salvation-stage-card {
+  background-color: #FCFBF8;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.salvation-stage-card--accent {
+  background: linear-gradient(180deg, #FCF8EF 0%, #F7F2E7 100%);
+  border-color: var(--accent-bronze-border);
+}
+
+.salvation-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.salvation-stage-num {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-bronze);
+}
+
+.salvation-stage-time {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-bronze-dark);
+  background-color: var(--accent-bronze-light);
+  border: 1px solid var(--accent-bronze-border);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.salvation-stage-name {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.12;
+}
+
+.salvation-stage-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-bronze-dark);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.salvation-stage-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.salvation-stage-block--soft {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 2.5px solid var(--accent-bronze);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.8rem;
+}
+
+.salvation-mini-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--text-muted);
+}
+
+.salvation-stage-block p {
+  font-family: var(--font-reading);
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.salvation-stage-block--soft p {
+  color: var(--text-primary);
+}
+
+.salvation-stage-link {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-bronze-dark);
+}
+
+.salvation-stage-link:hover {
+  color: var(--accent-bronze);
+  text-decoration: underline;
+}
+
+.salvation-triptych-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 2.15rem 1.15rem;
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.salvation-anchor-verse {
+  font-family: var(--font-reading);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.salvation-anchor-verse strong {
+  color: var(--text-primary);
+}
+
+.salvation-jump-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-bronze-dark);
+  white-space: nowrap;
+}
+
+.salvation-jump-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .salvation-stages-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .salvation-triptych-section {
+    padding-top: 1.5rem;
+  }
+
+  .salvation-triptych-header {
+    padding: 1.35rem 1.25rem 1.15rem;
+  }
+
+  .salvation-triptych-actions {
+    width: 100%;
+  }
+
+  .salvation-stages-grid {
+    padding: 1.25rem;
+  }
+
+  .salvation-triptych-footer {
+    padding: 0.95rem 1.25rem 1.1rem;
+  }
+}

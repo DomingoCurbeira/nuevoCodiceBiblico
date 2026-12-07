@@ -515,6 +515,293 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
+  // =========================================================================
+  // INFOGRAFÍA MAESTRA: LOS 3 TIEMPOS DE LA SALVACIÓN
+  // =========================================================================
+  const SALVATION_STAGES = [
+    {
+      num: '01',
+      nombre: 'Justificación',
+      tiempo: 'Pasado · En un instante',
+      libraDe: 'Libres de la PENA del pecado',
+      queSignifica:
+        'Dios te declara completamente inocente delante de Su tribunal por lo que Cristo hizo en la cruz, no por tus méritos.',
+      clave:
+        'No sube ni baja según tu desempeño de hoy: tu perdón ya quedó sellado una vez para siempre (Romanos 5:1; 8:1).',
+      estudioId: 'deuda',
+      estudioLabel: 'Leer estudio: La Justificación →'
+    },
+    {
+      num: '02',
+      nombre: 'Santificación',
+      tiempo: 'Presente · Todo el camino',
+      libraDe: 'Libres del PODER del pecado',
+      queSignifica:
+        'El Espíritu Santo va moldeando poco a poco tu corazón y tus hábitos para parecerte cada día más a Jesús.',
+      clave:
+        'Es un proceso real con luchas y crecimiento; tropezar en el camino jamás borra tu justificación (Filipenses 2:13).',
+      estudioId: 'santidad',
+      estudioLabel: 'Leer estudio: La Santificación →'
+    },
+    {
+      num: '03',
+      nombre: 'Glorificación',
+      tiempo: 'Futuro · Ya asegurado',
+      libraDe: 'Libres de la PRESENCIA del pecado',
+      queSignifica:
+        'El día en que Cristo regrese y nos transforme por completo, sin pecado, lágrimas ni dolor jamás.',
+      clave:
+        'Es tan segura que Romanos 8:30 ya la escribe en pasado («glorificó»): ninguna oveja justificada se pierde.',
+      estudioId: 'gloria',
+      estudioLabel: 'Leer estudio: La Glorificación →'
+    }
+  ];
+
+  const stagesGridEl = document.getElementById('salvation-stages-grid');
+  const salvationWaBtn = document.getElementById('btn-share-salvation-wa');
+  const salvationPngBtn = document.getElementById('btn-download-salvation-png');
+
+  if (stagesGridEl) {
+    stagesGridEl.innerHTML = SALVATION_STAGES.map(
+      (s, idx) => `
+        <div class="salvation-stage-card${idx === 2 ? ' salvation-stage-card--accent' : ''}">
+          <div class="salvation-stage-top">
+            <span class="salvation-stage-num">${s.num}</span>
+            <span class="salvation-stage-time">${escapeHtml(s.tiempo)}</span>
+          </div>
+          <h3 class="salvation-stage-name">${escapeHtml(s.nombre)}</h3>
+          <div class="salvation-stage-pill">${escapeHtml(s.libraDe)}</div>
+          <div class="salvation-stage-block">
+            <span class="salvation-mini-label">¿Qué significa?</span>
+            <p>${escapeHtml(s.queSignifica)}</p>
+          </div>
+          <div class="salvation-stage-block salvation-stage-block--soft">
+            <span class="salvation-mini-label">Para descansar hoy</span>
+            <p>${escapeHtml(s.clave)}</p>
+          </div>
+          <a href="${urlEstudio(s.estudioId)}" class="salvation-stage-link">
+            ${ICON_BOOK}
+            <span>${escapeHtml(s.estudioLabel)}</span>
+          </a>
+        </div>`
+    ).join('');
+  }
+
+  if (salvationWaBtn) {
+    const waText = [
+      `✦ *Los 3 Tiempos de la Salvación* — Códice Bíblico`,
+      `_(Para entenderlos en 30 segundos y descansar en Cristo)_`,
+      ``,
+      `1️⃣ *JUSTIFICACIÓN* (Pasado · En un instante)`,
+      `Libres de la *pena* del pecado: Dios te declara inocente por la cruz de Cristo, no por tus méritos (Rom. 8:1).`,
+      ``,
+      `2️⃣ *SANTIFICACIÓN* (Presente · Todo el camino)`,
+      `Libres del *poder* del pecado: El Espíritu transforma tu carácter día a día. Tropezar en el proceso no borra tu justificación (Fil. 2:13).`,
+      ``,
+      `3️⃣ *GLORIFICACIÓN* (Futuro ya asegurado en pasado)`,
+      `Libres de la *presencia* del pecado: Es tan segura que Romanos 8:30 ya la escribe en pasado («a los que justificó, a éstos también *glorificó*»).`,
+      ``,
+      `Ver infografía y 21 fichas más en:`,
+      `${PAGE_PUBLIC_URL}#tres-tiempos-salvacion`
+    ].join('\n');
+    salvationWaBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+  }
+
+  async function descargarInfografiaSalvacionPng(btn) {
+    const originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span>Generando...</span>`;
+
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const W = 1080;
+      const H = 1350;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#FCFBF8');
+      bgGrad.addColorStop(1, '#F5F0E6');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#DECBA4';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 34, 34, W - 68, H - 68, 18);
+      ctx.stroke();
+
+      ctx.fillStyle = '#9A7B3E';
+      ctx.fillRect(34, 34, W - 68, 8);
+
+      const sello = await loadImage('assets/sello.png');
+      if (sello) ctx.drawImage(sello, 74, 68, 54, 54);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#161618';
+      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('CÓDICE BÍBLICO', sello ? 142 : 74, 92);
+
+      ctx.fillStyle = '#9A7B3E';
+      ctx.font = '600 13px "Inter", sans-serif';
+      ctx.fillText('A LA LUZ DE LA GRACIA · INFOGRAFÍA DOCTRINAL', sello ? 142 : 74, 114);
+
+      // Título central
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#161618';
+      ctx.font = '700 50px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Los 3 Tiempos de la Salvación', W / 2, 198);
+
+      ctx.fillStyle = '#5A5A62';
+      ctx.font = 'italic 400 23px "Lora", Georgia, serif';
+      ctx.fillText('Justificación · Santificación · Glorificación en lenguaje sencillo', W / 2, 236);
+
+      // 3 tarjetas horizontales apiladas (clarísimas en móvil y estados de WhatsApp)
+      let cardY = 274;
+      const cardX = 72;
+      const cardW = W - 144;
+      const cardH = 264;
+      const cardGap = 24;
+
+      for (let i = 0; i < SALVATION_STAGES.length; i++) {
+        const s = SALVATION_STAGES[i];
+        const isLast = i === 2;
+
+        roundRect(ctx, cardX, cardY, cardW, cardH, 16);
+        if (isLast) {
+          const g = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
+          g.addColorStop(0, '#FCF8EF');
+          g.addColorStop(1, '#F6EEDF');
+          ctx.fillStyle = g;
+        } else {
+          ctx.fillStyle = '#FFFFFF';
+        }
+        ctx.fill();
+        ctx.strokeStyle = isLast ? '#DECBA4' : '#E6E1D8';
+        ctx.lineWidth = isLast ? 2 : 1.5;
+        ctx.stroke();
+
+        // Acento lateral bronce
+        roundRect(ctx, cardX, cardY, 9, cardH, 4);
+        ctx.fillStyle = isLast ? '#7A5F2B' : '#9A7B3E';
+        ctx.fill();
+
+        // Fila superior: número + título + badge de tiempo
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#9A7B3E';
+        ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(s.num, cardX + 34, cardY + 46);
+
+        ctx.fillStyle = '#161618';
+        ctx.font = '700 36px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(s.nombre, cardX + 74, cardY + 48);
+
+        ctx.font = '600 15px "Inter", sans-serif';
+        const pillText = s.tiempo.toUpperCase();
+        const pillW = ctx.measureText(pillText).width + 32;
+        roundRect(ctx, cardX + cardW - pillW - 28, cardY + 20, pillW, 34, 17);
+        ctx.fillStyle = isLast ? '#EFE2C5' : '#F3EFEA';
+        ctx.fill();
+        ctx.fillStyle = '#7A5F2B';
+        ctx.textAlign = 'center';
+        ctx.fillText(pillText, cardX + cardW - pillW / 2 - 28, cardY + 42);
+
+        // Subtítulo clave (pena / poder / presencia)
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#7A5F2B';
+        ctx.font = '700 17px "Inter", sans-serif';
+        ctx.fillText(`✦  ${s.libraDe}`, cardX + 34, cardY + 86);
+
+        // Explicación sencilla
+        ctx.fillStyle = '#1F1F23';
+        ctx.font = '400 21px "Lora", Georgia, serif';
+        const lines1 = wrapLines(ctx, s.queSignifica, cardW - 68);
+        let ty = cardY + 122;
+        for (const l of lines1) {
+          ctx.fillText(l, cardX + 34, ty);
+          ty += 31;
+        }
+
+        // Clave pastoral inferior
+        ctx.fillStyle = '#52525A';
+        ctx.font = 'italic 400 19px "Lora", Georgia, serif';
+        const lines2 = wrapLines(ctx, s.clave, cardW - 68);
+        let cy = ty + 8;
+        for (const l of lines2) {
+          if (cy > cardY + cardH - 16) break;
+          ctx.fillText(l, cardX + 34, cy);
+          cy += 27;
+        }
+
+        cardY += cardH + cardGap;
+      }
+
+      // Franja de cierre con Romanos 8:30
+      const bannerY = cardY + 4;
+      roundRect(ctx, cardX, bannerY, cardW, 92, 12);
+      ctx.fillStyle = '#F7F2E7';
+      ctx.fill();
+      ctx.strokeStyle = '#DECBA4';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#7A5F2B';
+      ctx.font = '700 15px "Inter", sans-serif';
+      ctx.fillText('ROMANOS 8:30 · LA CADENA INQUEBRANTABLE DE LA GRACIA', W / 2, bannerY + 34);
+
+      ctx.fillStyle = '#161618';
+      ctx.font = 'italic 600 24px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('«A los que justificó, a éstos también glorificó» — en pasado, porque en Cristo ya está sellado.', W / 2, bannerY + 69);
+
+      // Pie de página
+      ctx.strokeStyle = '#E6E1D8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(74, H - 96);
+      ctx.lineTo(W - 74, H - 96);
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#7A5F2B';
+      ctx.font = '600 18px "Inter", sans-serif';
+      ctx.fillText('codicebiblico.netlify.app', 74, H - 58);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#76767E';
+      ctx.font = 'italic 600 22px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Soli Deo Gloria · Biblioteca Teológica Gratuita', W - 74, H - 58);
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'codice-biblico-3-tiempos-salvacion.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      btn.innerHTML = `<span>✓ Guardada</span>`;
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+      }, 1800);
+    } catch (err) {
+      console.error('Error generando infografía de salvación:', err);
+      btn.innerHTML = originalHtml;
+      btn.disabled = false;
+    }
+  }
+
+  if (salvationPngBtn) {
+    salvationPngBtn.addEventListener('click', () => descargarInfografiaSalvacionPng(salvationPngBtn));
+  }
+
   // Inicializar vista
   renderFilters();
   renderCards();
