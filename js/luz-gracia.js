@@ -255,6 +255,102 @@ document.addEventListener('DOMContentLoaded', async () => {
           estudioLabel: 'Leer estudio: Dios el Espíritu Santo →'
         }
       ]
+    },
+    armadura: {
+      key: 'armadura',
+      layout: 'six',
+      hashAnchor: 'armadura-de-dios',
+      fileName: 'codice-biblico-armadura-de-dios.png',
+      eyebrow: 'Infografía Esencial · Efesios 6:10–18 a la Luz de Cristo',
+      titulo: 'La Armadura de Dios',
+      lead: 'Vestir la armadura no es repetir un ritual mágico cada mañana, sino vestirnos de Jesucristo y del Evangelio para estar firmes frente al engaño y la acusación:',
+      pngSubtitle: 'Efesios 6:10–18 · Vestidos de Cristo y del Evangelio, no de rituales mágicos',
+      bannerEyebrow: 'EFESIOS 6:18 · EL OXÍGENO DE TODA LA ARMADURA',
+      bannerQuote: '«Orando en todo tiempo con toda oración y súplica en el Espíritu» — la victoria es de Cristo.',
+      footerHtml:
+        '<strong>Efesios 6:18:</strong> Cada pieza de la armadura apunta a Jesucristo y se sostiene en <strong>oración constante en el Espíritu</strong> (Romanos 13:14).',
+      jumpFichaId: 'efesios-6-14-cinturon',
+      jumpLabel: 'Ver las 6 fichas de la Armadura ↓',
+      stages: [
+        {
+          num: '01',
+          nombre: 'Cinturón de la Verdad',
+          tiempo: 'Efesios 6:14a',
+          libraDe: 'Sostiene toda tu vida en Cristo',
+          label1: 'A la luz del Evangelio',
+          queSignifica:
+            'Afirmarnos en la verdad de la Escritura y rechazar la doble vida y las mentiras del enemigo.',
+          label2: 'No es ritual',
+          clave: 'No es un cinto invisible, sino integridad y claridad bíblica.',
+          fichaId: 'efesios-6-14-cinturon',
+          estudioLabel: 'Ver ficha del Cinturón →'
+        },
+        {
+          num: '02',
+          nombre: 'Coraza de Justicia',
+          tiempo: 'Efesios 6:14b',
+          libraDe: 'Guarda el corazón de la culpa',
+          label1: 'A la luz del Evangelio',
+          queSignifica:
+            'La justicia perfecta de Cristo acreditada a tu favor (2 Cor. 5:21), que silencia toda acusación.',
+          label2: 'No es mérito propio',
+          clave: 'Tu defensa no es tu récord moral, sino la obediencia de Jesús.',
+          fichaId: 'efesios-6-14-coraza',
+          estudioLabel: 'Ver ficha de la Coraza →'
+        },
+        {
+          num: '03',
+          nombre: 'Calzado de la Paz',
+          tiempo: 'Efesios 6:15',
+          libraDe: 'Pies firmes en la tormenta',
+          label1: 'A la luz del Evangelio',
+          queSignifica:
+            'Estabilidad que nace de tener paz definitiva con Dios por medio de la cruz (Rom. 5:1).',
+          label2: 'Sin pánico',
+          clave: 'No peleas para ganar paz con Dios, sino desde Su paz.',
+          fichaId: 'efesios-6-15-calzado',
+          estudioLabel: 'Ver ficha del Calzado →'
+        },
+        {
+          num: '04',
+          nombre: 'Escudo de la Fe',
+          tiempo: 'Efesios 6:16',
+          libraDe: 'Apaga los dardos de duda',
+          label1: 'A la luz del Evangelio',
+          queSignifica:
+            'Interponer las promesas fieles de Dios frente a los pensamientos de temor y condenación.',
+          label2: 'No es optimismo',
+          clave: 'Es creerle al carácter de Dios por encima de tus emociones.',
+          fichaId: 'efesios-6-16-escudo',
+          estudioLabel: 'Ver ficha del Escudo →'
+        },
+        {
+          num: '05',
+          nombre: 'Yelmo de la Salvación',
+          tiempo: 'Efesios 6:17a',
+          libraDe: 'Protege la mente con certeza',
+          label1: 'A la luz del Evangelio',
+          queSignifica:
+            'La seguridad irrevocable de tu salvación consumada en Cristo (1 Tes. 5:8; Rom. 8:30).',
+          label2: 'Mente guardada',
+          clave: 'Saber que eres salvo para siempre vence el desánimo.',
+          fichaId: 'efesios-6-17-yelmo',
+          estudioLabel: 'Ver ficha del Yelmo →'
+        },
+        {
+          num: '06',
+          nombre: 'Espada del Espíritu',
+          tiempo: 'Efesios 6:17b–18',
+          libraDe: 'La Palabra aplicada en oración',
+          label1: 'A la luz del Evangelio',
+          queSignifica:
+            'La Escritura bien comprendida y aplicada con precisión (rhēma), como Jesús en Mateo 4.',
+          label2: 'No es decreto mágico',
+          clave: 'Funciona unida al contexto bíblico y a la oración humilde.',
+          fichaId: 'efesios-6-17-espada',
+          estudioLabel: 'Ver ficha de la Espada →'
+        }
+      ]
     }
   };
 
@@ -271,19 +367,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   const salvationPngBtn = document.getElementById('btn-download-salvation-png');
 
   function buildTriptychWaUrl(t) {
-    const emojiNums = ['1️⃣', '2️⃣', '3️⃣'];
+    const emojiNums = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣'];
     const bloques = t.stages.flatMap((s, i) => [
-      `${emojiNums[i]} *${s.nombre.toUpperCase()}* (${s.tiempo})`,
+      `${emojiNums[i] || '✦'} *${s.nombre.toUpperCase()}* (${s.tiempo})`,
       `✦ ${s.libraDe}: ${s.queSignifica}`,
       `${s.clave}`,
       ``
     ]);
+    const totalFichas = Array.isArray(fichas) && fichas.length ? fichas.length : 27;
     const waText = [
       `✦ *${t.titulo}* — Códice Bíblico`,
       `_(${t.pngSubtitle})_`,
       ``,
       ...bloques,
-      `Ver infografía y 21 fichas más en:`,
+      `Ver infografía y ${totalFichas} fichas más en:`,
       `${PAGE_PUBLIC_URL}#${t.hashAnchor}`
     ].join('\n');
     return `https://wa.me/?text=${encodeURIComponent(waText)}`;
@@ -291,6 +388,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function renderTriptych() {
     const t = TRIPTYCHS[triptychActivo] || TRIPTYCHS.salvacion;
+    const isSix = t.layout === 'six';
 
     if (triptychTabsEl) {
       triptychTabsEl.querySelectorAll('.triptych-tab-btn').forEach((btn) => {
@@ -312,10 +410,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (salvationWaBtn) salvationWaBtn.href = buildTriptychWaUrl(t);
 
     if (stagesGridEl) {
+      stagesGridEl.classList.toggle('salvation-stages-grid--six', isSix);
       stagesGridEl.innerHTML = t.stages
-        .map(
-          (s, idx) => `
-          <div class="salvation-stage-card${idx === 2 ? ' salvation-stage-card--accent' : ''}">
+        .map((s, idx) => {
+          const isAccent = idx === t.stages.length - 1;
+          const linkHtml = s.fichaId
+            ? `<a href="#${escapeHtml(s.fichaId)}" class="salvation-stage-link" data-jump-ficha="${escapeHtml(s.fichaId)}">
+                 ${ICON_KEY}
+                 <span>${escapeHtml(s.estudioLabel)}</span>
+               </a>`
+            : `<a href="${urlEstudio(s.estudioId)}" class="salvation-stage-link">
+                 ${ICON_BOOK}
+                 <span>${escapeHtml(s.estudioLabel)}</span>
+               </a>`;
+          return `
+          <div class="salvation-stage-card${isAccent ? ' salvation-stage-card--accent' : ''}">
             <div class="salvation-stage-top">
               <span class="salvation-stage-num">${s.num}</span>
               <span class="salvation-stage-time">${escapeHtml(s.tiempo)}</span>
@@ -330,13 +439,20 @@ document.addEventListener('DOMContentLoaded', async () => {
               <span class="salvation-mini-label">${escapeHtml(s.label2)}</span>
               <p>${escapeHtml(s.clave)}</p>
             </div>
-            <a href="${urlEstudio(s.estudioId)}" class="salvation-stage-link">
-              ${ICON_BOOK}
-              <span>${escapeHtml(s.estudioLabel)}</span>
-            </a>
-          </div>`
-        )
+            ${linkHtml}
+          </div>`;
+        })
         .join('');
+
+      stagesGridEl.querySelectorAll('[data-jump-ficha]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const fid = a.getAttribute('data-jump-ficha');
+          if (fid && fichasPorId.has(fid)) {
+            e.preventDefault();
+            navegarAFicha(fid);
+          }
+        });
+      });
     }
   }
 
@@ -395,75 +511,149 @@ document.addEventListener('DOMContentLoaded', async () => {
       let cardY = 274;
       const cardX = 72;
       const cardW = W - 144;
-      const cardH = 264;
-      const cardGap = 24;
 
-      for (let i = 0; i < t.stages.length; i++) {
-        const s = t.stages[i];
-        const isLast = i === 2;
+      if (t.layout === 'six') {
+        const gapX = 22;
+        const gapY = 20;
+        const colW = (cardW - gapX) / 2;
+        const boxH = 266;
 
-        roundRect(ctx, cardX, cardY, cardW, cardH, 16);
-        if (isLast) {
-          const g = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-          g.addColorStop(0, '#FCF8EF');
-          g.addColorStop(1, '#F6EEDF');
-          ctx.fillStyle = g;
-        } else {
-          ctx.fillStyle = '#FFFFFF';
+        for (let i = 0; i < t.stages.length; i++) {
+          const s = t.stages[i];
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          const bx = cardX + col * (colW + gapX);
+          const by = cardY + row * (boxH + gapY);
+          const isLast = i === t.stages.length - 1;
+
+          roundRect(ctx, bx, by, colW, boxH, 14);
+          if (isLast) {
+            const g = ctx.createLinearGradient(bx, by, bx, by + boxH);
+            g.addColorStop(0, '#FCF8EF');
+            g.addColorStop(1, '#F6EEDF');
+            ctx.fillStyle = g;
+          } else {
+            ctx.fillStyle = '#FFFFFF';
+          }
+          ctx.fill();
+          ctx.strokeStyle = isLast ? '#DECBA4' : '#E6E1D8';
+          ctx.lineWidth = isLast ? 2 : 1.5;
+          ctx.stroke();
+
+          roundRect(ctx, bx, by, 7, boxH, 3);
+          ctx.fillStyle = isLast ? '#7A5F2B' : '#9A7B3E';
+          ctx.fill();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#9A7B3E';
+          ctx.font = '700 18px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText(s.num, bx + 24, by + 36);
+
+          ctx.fillStyle = '#7A5F2B';
+          ctx.font = '700 13px "Inter", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(s.tiempo.toUpperCase(), bx + colW - 22, by + 35);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#161618';
+          ctx.font = '700 28px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText(s.nombre, bx + 24, by + 72);
+
+          ctx.fillStyle = '#7A5F2B';
+          ctx.font = '700 14px "Inter", sans-serif';
+          ctx.fillText(`✦ ${s.libraDe}`, bx + 24, by + 100);
+
+          ctx.fillStyle = '#1F1F23';
+          ctx.font = '400 17.5px "Lora", Georgia, serif';
+          const l1 = wrapLines(ctx, s.queSignifica, colW - 46);
+          let ty = by + 132;
+          for (const line of l1) {
+            ctx.fillText(line, bx + 24, ty);
+            ty += 25;
+          }
+
+          ctx.fillStyle = '#55555E';
+          ctx.font = 'italic 400 16px "Lora", Georgia, serif';
+          const l2 = wrapLines(ctx, s.clave, colW - 46);
+          let cy = ty + 6;
+          for (const line of l2) {
+            if (cy > by + boxH - 12) break;
+            ctx.fillText(line, bx + 24, cy);
+            cy += 22;
+          }
         }
-        ctx.fill();
-        ctx.strokeStyle = isLast ? '#DECBA4' : '#E6E1D8';
-        ctx.lineWidth = isLast ? 2 : 1.5;
-        ctx.stroke();
+        cardY = cardY + 3 * (boxH + gapY);
+      } else {
+        const cardH = 264;
+        const cardGap = 24;
 
-        roundRect(ctx, cardX, cardY, 9, cardH, 4);
-        ctx.fillStyle = isLast ? '#7A5F2B' : '#9A7B3E';
-        ctx.fill();
+        for (let i = 0; i < t.stages.length; i++) {
+          const s = t.stages[i];
+          const isLast = i === 2;
 
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#9A7B3E';
-        ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(s.num, cardX + 34, cardY + 46);
+          roundRect(ctx, cardX, cardY, cardW, cardH, 16);
+          if (isLast) {
+            const g = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
+            g.addColorStop(0, '#FCF8EF');
+            g.addColorStop(1, '#F6EEDF');
+            ctx.fillStyle = g;
+          } else {
+            ctx.fillStyle = '#FFFFFF';
+          }
+          ctx.fill();
+          ctx.strokeStyle = isLast ? '#DECBA4' : '#E6E1D8';
+          ctx.lineWidth = isLast ? 2 : 1.5;
+          ctx.stroke();
 
-        ctx.fillStyle = '#161618';
-        ctx.font = '700 34px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(s.nombre, cardX + 74, cardY + 48);
+          roundRect(ctx, cardX, cardY, 9, cardH, 4);
+          ctx.fillStyle = isLast ? '#7A5F2B' : '#9A7B3E';
+          ctx.fill();
 
-        ctx.font = '600 14px "Inter", sans-serif';
-        const pillText = s.tiempo.toUpperCase();
-        const pillW = ctx.measureText(pillText).width + 30;
-        roundRect(ctx, cardX + cardW - pillW - 28, cardY + 20, pillW, 34, 17);
-        ctx.fillStyle = isLast ? '#EFE2C5' : '#F3EFEA';
-        ctx.fill();
-        ctx.fillStyle = '#7A5F2B';
-        ctx.textAlign = 'center';
-        ctx.fillText(pillText, cardX + cardW - pillW / 2 - 28, cardY + 42);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#9A7B3E';
+          ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText(s.num, cardX + 34, cardY + 46);
 
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#7A5F2B';
-        ctx.font = '700 16px "Inter", sans-serif';
-        ctx.fillText(`✦  ${s.libraDe}`, cardX + 34, cardY + 84);
+          ctx.fillStyle = '#161618';
+          ctx.font = '700 34px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText(s.nombre, cardX + 74, cardY + 48);
 
-        ctx.fillStyle = '#1F1F23';
-        ctx.font = '400 20px "Lora", Georgia, serif';
-        const lines1 = wrapLines(ctx, s.queSignifica, cardW - 68);
-        let ty = cardY + 118;
-        for (const l of lines1) {
-          ctx.fillText(l, cardX + 34, ty);
-          ty += 29;
+          ctx.font = '600 14px "Inter", sans-serif';
+          const pillText = s.tiempo.toUpperCase();
+          const pillW = ctx.measureText(pillText).width + 30;
+          roundRect(ctx, cardX + cardW - pillW - 28, cardY + 20, pillW, 34, 17);
+          ctx.fillStyle = isLast ? '#EFE2C5' : '#F3EFEA';
+          ctx.fill();
+          ctx.fillStyle = '#7A5F2B';
+          ctx.textAlign = 'center';
+          ctx.fillText(pillText, cardX + cardW - pillW / 2 - 28, cardY + 42);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#7A5F2B';
+          ctx.font = '700 16px "Inter", sans-serif';
+          ctx.fillText(`✦  ${s.libraDe}`, cardX + 34, cardY + 84);
+
+          ctx.fillStyle = '#1F1F23';
+          ctx.font = '400 20px "Lora", Georgia, serif';
+          const lines1 = wrapLines(ctx, s.queSignifica, cardW - 68);
+          let ty = cardY + 118;
+          for (const l of lines1) {
+            ctx.fillText(l, cardX + 34, ty);
+            ty += 29;
+          }
+
+          ctx.fillStyle = '#52525A';
+          ctx.font = 'italic 400 18.5px "Lora", Georgia, serif';
+          const lines2 = wrapLines(ctx, s.clave, cardW - 68);
+          let cy = ty + 8;
+          for (const l of lines2) {
+            if (cy > cardY + cardH - 14) break;
+            ctx.fillText(l, cardX + 34, cy);
+            cy += 26;
+          }
+
+          cardY += cardH + cardGap;
         }
-
-        ctx.fillStyle = '#52525A';
-        ctx.font = 'italic 400 18.5px "Lora", Georgia, serif';
-        const lines2 = wrapLines(ctx, s.clave, cardW - 68);
-        let cy = ty + 8;
-        for (const l of lines2) {
-          if (cy > cardY + cardH - 14) break;
-          ctx.fillText(l, cardX + 34, cy);
-          cy += 26;
-        }
-
-        cardY += cardH + cardGap;
       }
 
       const bannerY = cardY + 4;
@@ -1089,6 +1279,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
     if (hashId === 'dios-trino') {
       triptychActivo = 'trinidad';
+      renderTriptych();
+      if (esCargaInicial) {
+        renderFilters();
+        renderCards();
+      }
+      return;
+    }
+    if (hashId === 'armadura-de-dios') {
+      triptychActivo = 'armadura';
       renderTriptych();
       if (esCargaInicial) {
         renderFilters();

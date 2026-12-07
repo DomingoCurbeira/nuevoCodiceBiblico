@@ -581,4 +581,46 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     renderizarPaginador(total);
   }
+
+  // Píldora del Día · A la Luz de la Gracia (Franja Compacta en Portada)
+  async function cargarPildoraDelDia() {
+    const sectionEl = document.getElementById('daily-grace-section');
+    const bannerEl = document.getElementById('daily-grace-banner');
+    if (!sectionEl || !bannerEl) return;
+
+    try {
+      const res = await fetch('data/luz-gracia.json');
+      if (!res.ok) return;
+      const fichas = await res.json();
+      if (!Array.isArray(fichas) || fichas.length === 0) return;
+
+      const hoy = new Date();
+      const inicioAnio = new Date(hoy.getFullYear(), 0, 0);
+      const diaDelAnio = Math.floor((hoy - inicioAnio) / 86400000);
+      const indice = (diaDelAnio + hoy.getFullYear() * 31) % fichas.length;
+      const ficha = fichas[indice];
+
+      const enlaceFicha = `a-la-luz-de-la-gracia.html#${encodeURIComponent(ficha.id)}`;
+
+      bannerEl.innerHTML = `
+        <div class="daily-grace-content">
+          <div class="daily-grace-meta">
+            <span class="daily-grace-kicker">✦ Píldora del Día · A la Luz de la Gracia</span>
+            <span class="daily-grace-ref">${escapeHtml(ficha.referencia)}</span>
+          </div>
+          <p class="daily-grace-quote">${escapeHtml(ficha.versiculo)}</p>
+          <p class="daily-grace-truth">${escapeHtml(ficha.diosQuiereQueSepamos)}</p>
+        </div>
+        <div class="daily-grace-actions">
+          <a href="${enlaceFicha}" class="daily-grace-cta">Ver «La clave» y compartir →</a>
+          <a href="a-la-luz-de-la-gracia.html" class="daily-grace-all">Explorar las ${fichas.length} fichas</a>
+        </div>
+      `;
+      sectionEl.hidden = false;
+    } catch (err) {
+      console.error('No se pudo cargar la píldora del día:', err);
+    }
+  }
+
+  cargarPildoraDelDia();
 });
