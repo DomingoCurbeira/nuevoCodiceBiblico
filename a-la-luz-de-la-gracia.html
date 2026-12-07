@@ -122,14 +122,25 @@
       </div>
     </section>
 
-    <!-- Infografía Maestra: Los 3 Tiempos de la Salvación -->
+    <!-- Infografías Esenciales con Selector de Pestañas (3 Tiempos de la Salvación · Dios Trino) -->
     <section class="container salvation-triptych-section" id="tres-tiempos-salvacion" aria-labelledby="salvation-triptych-title">
-      <div class="salvation-triptych-card">
+      <div class="triptych-tabs-bar" id="triptych-tabs" role="tablist" aria-label="Infografías doctrinales esenciales">
+        <button type="button" class="triptych-tab-btn active" data-triptych="salvacion" role="tab" aria-selected="true">
+          <span class="triptych-tab-dot" aria-hidden="true">✦</span>
+          <span>Los 3 Tiempos de la Salvación</span>
+        </button>
+        <button type="button" class="triptych-tab-btn" data-triptych="trinidad" role="tab" aria-selected="false">
+          <span class="triptych-tab-dot" aria-hidden="true">✦</span>
+          <span>Conociendo al Dios Trino</span>
+        </button>
+      </div>
+
+      <div class="salvation-triptych-card" id="dios-trino">
         <header class="salvation-triptych-header">
           <div>
-            <span class="eyebrow" style="margin-bottom: 0.35rem;">Infografía Esencial · En Lenguaje Sencillo</span>
+            <span class="eyebrow" id="triptych-eyebrow" style="margin-bottom: 0.35rem;">Infografía Esencial · En Lenguaje Sencillo</span>
             <h2 id="salvation-triptych-title">Los 3 Tiempos de la Salvación</h2>
-            <p class="salvation-triptych-lead">
+            <p class="salvation-triptych-lead" id="triptych-lead">
               Muchas dudas sobre si la salvación se pierde nacen de mezclar estas tres palabras. Aquí las ves juntas con claridad en 30 segundos:
             </p>
           </div>
@@ -156,26 +167,48 @@
         </div>
 
         <footer class="salvation-triptych-footer">
-          <span class="salvation-anchor-verse">
-            <strong>Romanos 8:30:</strong> «Y a los que justificó, a éstos también <em>glorificó</em>» — escrito en <strong>pasado</strong> porque en Cristo tu llegada a casa ya está sellada.
+          <span class="salvation-anchor-verse" id="triptych-anchor-verse">
+            <!-- Renderizado dinámico por js/luz-gracia.js -->
           </span>
-          <a href="#romanos-8-30" class="salvation-jump-link">Ver ficha de Romanos 8:30 ↓</a>
+          <a href="#romanos-8-30" class="salvation-jump-link" id="triptych-jump-link">Ver ficha de Romanos 8:30 ↓</a>
         </footer>
       </div>
     </section>
 
     <!-- Galería de Fichas Infográficas -->
-    <section class="container grace-gallery-section" aria-label="Fichas visuales de versículos en contexto">
-      <div class="grace-toolbar" id="grace-toolbar" hidden>
+    <section class="container grace-gallery-section" id="galeria-fichas" aria-label="Fichas visuales de versículos en contexto">
+      <div class="grace-controls-bar" id="grace-toolbar" hidden>
+        <div class="grace-search-row">
+          <div class="grace-search-wrap">
+            <svg class="grace-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="grace-search-input"
+              class="grace-search-input"
+              placeholder="Buscar versículo, cita o tema (ej. Romanos 8, Salmo 91, celoso, disciplina…)"
+              aria-label="Buscar fichas en A la Luz de la Gracia"
+              autocomplete="off"
+            >
+            <button type="button" id="grace-search-clear" class="grace-search-clear" aria-label="Limpiar búsqueda" hidden>&times;</button>
+          </div>
+          <span class="grace-count" id="grace-count" aria-live="polite"></span>
+        </div>
+
         <div class="grace-filter-pills" id="grace-filter-pills" role="tablist" aria-label="Filtrar fichas por tema">
           <!-- Renderizado dinámico por js/luz-gracia.js -->
         </div>
-        <span class="grace-count" id="grace-count" aria-live="polite"></span>
       </div>
 
       <div class="grace-cards-stack" id="grace-cards-list">
         <!-- Renderizado dinámico por js/luz-gracia.js -->
       </div>
+
+      <nav class="grace-pagination" id="grace-pagination" aria-label="Paginación de fichas" hidden>
+        <!-- Renderizado dinámico por js/luz-gracia.js -->
+      </nav>
     </section>
   </main>
 

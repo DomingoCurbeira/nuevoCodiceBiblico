@@ -1,20 +1,26 @@
 /**
  * Códice Bíblico — A la Luz de la Gracia
- * Galería de fichas infográficas de lectura en 30 segundos,
- * con filtros por tema, enlace a estudios relacionados,
- * compartir por WhatsApp y descarga en imagen PNG HD (1080×1350).
+ * - Bloque de Infografías Esenciales con pestañas (Los 3 Tiempos de la Salvación · Conociendo al Dios Trino)
+ * - Galería de fichas infográficas de lectura en 30 segundos
+ * - Buscador instantáneo, filtros por tema y paginación limpia (6 por página)
+ * - Compartir por WhatsApp con ancla directa + descarga en PNG HD (1080×1350)
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
   const listEl = document.getElementById('grace-cards-list');
+  const gallerySectionEl = document.getElementById('galeria-fichas');
   const toolbarEl = document.getElementById('grace-toolbar');
   const pillsEl = document.getElementById('grace-filter-pills');
   const countEl = document.getElementById('grace-count');
+  const searchInputEl = document.getElementById('grace-search-input');
+  const searchClearEl = document.getElementById('grace-search-clear');
+  const paginationEl = document.getElementById('grace-pagination');
 
   if (!listEl) return;
 
   const SITE_URL = 'https://codicebiblico.netlify.app';
   const PAGE_PUBLIC_URL = `${SITE_URL}/a-la-luz-de-la-gracia.html`;
+  const FICHAS_POR_PAGINA = 6;
 
   const esEntornoLocal =
     window.location.protocol === 'file:' ||
@@ -33,7 +39,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
-  // SVGs sutiles inline (coherentes con el estilo editorial minimalista)
+  const normalizar = (str) =>
+    String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+
+  // SVGs sutiles inline
   const ICON_CLOUD = `
     <svg class="grace-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
@@ -77,7 +90,460 @@ document.addEventListener('DOMContentLoaded', async () => {
       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path>
     </svg>`;
 
-  // Cargar fichas desde el archivo de datos desacoplado
+  // =========================================================================
+  // UTILIDADES DE CANVAS PNG HD (1080×1350)
+  // =========================================================================
+  function wrapLines(ctx, text, maxWidth) {
+    const words = String(text || '').split(/\s+/);
+    const lines = [];
+    let current = '';
+    for (const w of words) {
+      const test = current ? `${current} ${w}` : w;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function loadImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  // =========================================================================
+  // INFOGRAFÍAS ESENCIALES CON PESTAÑAS (SALVACIÓN · DIOS TRINO)
+  // =========================================================================
+  const TRIPTYCHS = {
+    salvacion: {
+      key: 'salvacion',
+      hashAnchor: 'tres-tiempos-salvacion',
+      fileName: 'codice-biblico-3-tiempos-salvacion.png',
+      eyebrow: 'Infografía Esencial · En Lenguaje Sencillo',
+      titulo: 'Los 3 Tiempos de la Salvación',
+      lead: 'Muchas dudas sobre si la salvación se pierde nacen de mezclar estas tres palabras. Aquí las ves juntas con claridad en 30 segundos:',
+      pngSubtitle: 'Justificación · Santificación · Glorificación en lenguaje sencillo',
+      bannerEyebrow: 'ROMANOS 8:30 · LA CADENA INQUEBRANTABLE DE LA GRACIA',
+      bannerQuote: '«A los que justificó, a éstos también glorificó» — en pasado, porque en Cristo ya está sellado.',
+      footerHtml:
+        '<strong>Romanos 8:30:</strong> «Y a los que justificó, a éstos también <em>glorificó</em>» — escrito en <strong>pasado</strong> porque en Cristo tu llegada a casa ya está sellada.',
+      jumpFichaId: 'romanos-8-30',
+      jumpLabel: 'Ver ficha de Romanos 8:30 ↓',
+      stages: [
+        {
+          num: '01',
+          nombre: 'Justificación',
+          tiempo: 'Pasado · En un instante',
+          libraDe: 'Libres de la PENA del pecado',
+          label1: '¿Qué significa?',
+          queSignifica:
+            'Dios te declara completamente inocente delante de Su tribunal por lo que Cristo hizo en la cruz, no por tus méritos.',
+          label2: 'Para descansar hoy',
+          clave:
+            'No sube ni baja según tu desempeño de hoy: tu perdón ya quedó sellado una vez para siempre (Romanos 5:1; 8:1).',
+          estudioId: 'deuda',
+          estudioLabel: 'Leer estudio: La Justificación →'
+        },
+        {
+          num: '02',
+          nombre: 'Santificación',
+          tiempo: 'Presente · Todo el camino',
+          libraDe: 'Libres del PODER del pecado',
+          label1: '¿Qué significa?',
+          queSignifica:
+            'El Espíritu Santo va moldeando poco a poco tu corazón y tus hábitos para parecerte cada día más a Jesús.',
+          label2: 'Para descansar hoy',
+          clave:
+            'Es un proceso real con luchas y crecimiento; tropezar en el camino jamás borra tu justificación (Filipenses 2:13).',
+          estudioId: 'santidad',
+          estudioLabel: 'Leer estudio: La Santificación →'
+        },
+        {
+          num: '03',
+          nombre: 'Glorificación',
+          tiempo: 'Futuro · Ya asegurado',
+          libraDe: 'Libres de la PRESENCIA del pecado',
+          label1: '¿Qué significa?',
+          queSignifica:
+            'El día en que Cristo regrese y nos transforme por completo, sin pecado, lágrimas ni dolor jamás.',
+          label2: 'Para descansar hoy',
+          clave:
+            'Es tan segura que Romanos 8:30 ya la escribe en pasado («glorificó»): ninguna oveja justificada se pierde.',
+          estudioId: 'gloria',
+          estudioLabel: 'Leer estudio: La Glorificación →'
+        }
+      ]
+    },
+    trinidad: {
+      key: 'trinidad',
+      hashAnchor: 'dios-trino',
+      fileName: 'codice-biblico-dios-trino.png',
+      eyebrow: 'Infografía Esencial · Un Solo Dios en Tres Personas',
+      titulo: 'Conociendo al Dios Trino',
+      lead: 'La Trinidad no es un acertijo matemático frío, sino la armonía perfecta de amor con la que el Padre, el Hijo y el Espíritu Santo obran juntos por ti:',
+      pngSubtitle: 'Dios Padre · Dios Hijo · Dios Espíritu Santo en un mismo amor',
+      bannerEyebrow: '2 CORINTIOS 13:14 · UN SOLO DIOS EN PERFECTA ARMONÍA DE AMOR',
+      bannerQuote: 'Un solo Dios verdadero en tres Personas distintas, iguales en gloria y unidas para redimirte.',
+      footerHtml:
+        '<strong>2 Corintios 13:14:</strong> Un solo Dios verdadero en tres Personas distintas, iguales en gloria y unidas en un mismo amor (Efesios 1:3–14).',
+      jumpFichaId: '2-corintios-13-14',
+      jumpLabel: 'Ver ficha de 2 Corintios 13:14 ↓',
+      stages: [
+        {
+          num: '01',
+          nombre: 'Dios el Padre',
+          tiempo: 'Fuente del Amor y Adopción',
+          libraDe: 'Planifica tu salvación y te adopta',
+          label1: 'Quién es y qué hace',
+          queSignifica:
+            'Creador soberano que nos amó desde antes de la fundación del mundo y nos adopta como hijos suyos por pura gracia (Efesios 1:3–6).',
+          label2: 'Lo que desarma',
+          clave:
+            'No es un juez enojado al que Jesús tuvo que convencer de amarnos: el Padre mismo envió a Su Hijo porque ya nos amaba (Juan 3:16).',
+          estudioId: 'dios-trino-2',
+          estudioLabel: 'Leer estudio: Dios el Padre →'
+        },
+        {
+          num: '02',
+          nombre: 'Dios el Hijo',
+          tiempo: 'Redentor y Único Mediador',
+          libraDe: 'Cumple tu salvación en la cruz',
+          label1: 'Quién es y qué hace',
+          queSignifica:
+            'El Verbo eterno hecho carne que vivió la vida perfecta que nosotros no pudimos vivir, pagó nuestra deuda y resucitó (Juan 1:1, 14).',
+          label2: 'Lo que desarma',
+          clave:
+            'No es un ángel ni un ser inferior al Padre: es plenamente Dios y vive siempre para interceder personalmente por ti (Hebreos 7:25).',
+          estudioId: 'dios-trino-3',
+          estudioLabel: 'Leer estudio: Dios el Hijo →'
+        },
+        {
+          num: '03',
+          nombre: 'Dios el Espíritu Santo',
+          tiempo: 'Consolador que Mora',
+          libraDe: 'Aplica la salvación en tu corazón',
+          label1: 'Quién es y qué hace',
+          queSignifica:
+            'El Consolador prometido que da nueva vida, ilumina las Escrituras, forma el carácter de Cristo en ti y te sella para siempre (Efesios 1:13–14).',
+          label2: 'Lo que desarma',
+          clave:
+            'No es una energía impersonal ni una emoción pasajera: es Dios mismo habitando en el creyente como garantía de nuestra herencia (Juan 14:16–17).',
+          estudioId: 'dios-trino-4',
+          estudioLabel: 'Leer estudio: Dios el Espíritu Santo →'
+        }
+      ]
+    }
+  };
+
+  let triptychActivo = 'salvacion';
+
+  const triptychTabsEl = document.getElementById('triptych-tabs');
+  const triptychEyebrowEl = document.getElementById('triptych-eyebrow');
+  const triptychTitleEl = document.getElementById('salvation-triptych-title');
+  const triptychLeadEl = document.getElementById('triptych-lead');
+  const stagesGridEl = document.getElementById('salvation-stages-grid');
+  const triptychAnchorVerseEl = document.getElementById('triptych-anchor-verse');
+  const triptychJumpLinkEl = document.getElementById('triptych-jump-link');
+  const salvationWaBtn = document.getElementById('btn-share-salvation-wa');
+  const salvationPngBtn = document.getElementById('btn-download-salvation-png');
+
+  function buildTriptychWaUrl(t) {
+    const emojiNums = ['1️⃣', '2️⃣', '3️⃣'];
+    const bloques = t.stages.flatMap((s, i) => [
+      `${emojiNums[i]} *${s.nombre.toUpperCase()}* (${s.tiempo})`,
+      `✦ ${s.libraDe}: ${s.queSignifica}`,
+      `${s.clave}`,
+      ``
+    ]);
+    const waText = [
+      `✦ *${t.titulo}* — Códice Bíblico`,
+      `_(${t.pngSubtitle})_`,
+      ``,
+      ...bloques,
+      `Ver infografía y 21 fichas más en:`,
+      `${PAGE_PUBLIC_URL}#${t.hashAnchor}`
+    ].join('\n');
+    return `https://wa.me/?text=${encodeURIComponent(waText)}`;
+  }
+
+  function renderTriptych() {
+    const t = TRIPTYCHS[triptychActivo] || TRIPTYCHS.salvacion;
+
+    if (triptychTabsEl) {
+      triptychTabsEl.querySelectorAll('.triptych-tab-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-triptych') === triptychActivo;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+    }
+
+    if (triptychEyebrowEl) triptychEyebrowEl.textContent = t.eyebrow;
+    if (triptychTitleEl) triptychTitleEl.textContent = t.titulo;
+    if (triptychLeadEl) triptychLeadEl.textContent = t.lead;
+    if (triptychAnchorVerseEl) triptychAnchorVerseEl.innerHTML = t.footerHtml;
+    if (triptychJumpLinkEl) {
+      triptychJumpLinkEl.href = `#${t.jumpFichaId}`;
+      triptychJumpLinkEl.textContent = t.jumpLabel;
+      triptychJumpLinkEl.setAttribute('data-jump-ficha', t.jumpFichaId);
+    }
+    if (salvationWaBtn) salvationWaBtn.href = buildTriptychWaUrl(t);
+
+    if (stagesGridEl) {
+      stagesGridEl.innerHTML = t.stages
+        .map(
+          (s, idx) => `
+          <div class="salvation-stage-card${idx === 2 ? ' salvation-stage-card--accent' : ''}">
+            <div class="salvation-stage-top">
+              <span class="salvation-stage-num">${s.num}</span>
+              <span class="salvation-stage-time">${escapeHtml(s.tiempo)}</span>
+            </div>
+            <h3 class="salvation-stage-name">${escapeHtml(s.nombre)}</h3>
+            <div class="salvation-stage-pill">${escapeHtml(s.libraDe)}</div>
+            <div class="salvation-stage-block">
+              <span class="salvation-mini-label">${escapeHtml(s.label1)}</span>
+              <p>${escapeHtml(s.queSignifica)}</p>
+            </div>
+            <div class="salvation-stage-block salvation-stage-block--soft">
+              <span class="salvation-mini-label">${escapeHtml(s.label2)}</span>
+              <p>${escapeHtml(s.clave)}</p>
+            </div>
+            <a href="${urlEstudio(s.estudioId)}" class="salvation-stage-link">
+              ${ICON_BOOK}
+              <span>${escapeHtml(s.estudioLabel)}</span>
+            </a>
+          </div>`
+        )
+        .join('');
+    }
+  }
+
+  async function descargarInfografiaTripticoPng(t, btn) {
+    const originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span>Generando...</span>`;
+
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const W = 1080;
+      const H = 1350;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#FCFBF8');
+      bgGrad.addColorStop(1, '#F5F0E6');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#DECBA4';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 34, 34, W - 68, H - 68, 18);
+      ctx.stroke();
+
+      ctx.fillStyle = '#9A7B3E';
+      ctx.fillRect(34, 34, W - 68, 8);
+
+      const sello = await loadImage('assets/sello.png');
+      if (sello) ctx.drawImage(sello, 74, 68, 54, 54);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#161618';
+      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('CÓDICE BÍBLICO', sello ? 142 : 74, 92);
+
+      ctx.fillStyle = '#9A7B3E';
+      ctx.font = '600 13px "Inter", sans-serif';
+      ctx.fillText('A LA LUZ DE LA GRACIA · INFOGRAFÍA DOCTRINAL', sello ? 142 : 74, 114);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#161618';
+      ctx.font = '700 50px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(t.titulo, W / 2, 198);
+
+      ctx.fillStyle = '#5A5A62';
+      ctx.font = 'italic 400 23px "Lora", Georgia, serif';
+      ctx.fillText(t.pngSubtitle, W / 2, 236);
+
+      let cardY = 274;
+      const cardX = 72;
+      const cardW = W - 144;
+      const cardH = 264;
+      const cardGap = 24;
+
+      for (let i = 0; i < t.stages.length; i++) {
+        const s = t.stages[i];
+        const isLast = i === 2;
+
+        roundRect(ctx, cardX, cardY, cardW, cardH, 16);
+        if (isLast) {
+          const g = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
+          g.addColorStop(0, '#FCF8EF');
+          g.addColorStop(1, '#F6EEDF');
+          ctx.fillStyle = g;
+        } else {
+          ctx.fillStyle = '#FFFFFF';
+        }
+        ctx.fill();
+        ctx.strokeStyle = isLast ? '#DECBA4' : '#E6E1D8';
+        ctx.lineWidth = isLast ? 2 : 1.5;
+        ctx.stroke();
+
+        roundRect(ctx, cardX, cardY, 9, cardH, 4);
+        ctx.fillStyle = isLast ? '#7A5F2B' : '#9A7B3E';
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#9A7B3E';
+        ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(s.num, cardX + 34, cardY + 46);
+
+        ctx.fillStyle = '#161618';
+        ctx.font = '700 34px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(s.nombre, cardX + 74, cardY + 48);
+
+        ctx.font = '600 14px "Inter", sans-serif';
+        const pillText = s.tiempo.toUpperCase();
+        const pillW = ctx.measureText(pillText).width + 30;
+        roundRect(ctx, cardX + cardW - pillW - 28, cardY + 20, pillW, 34, 17);
+        ctx.fillStyle = isLast ? '#EFE2C5' : '#F3EFEA';
+        ctx.fill();
+        ctx.fillStyle = '#7A5F2B';
+        ctx.textAlign = 'center';
+        ctx.fillText(pillText, cardX + cardW - pillW / 2 - 28, cardY + 42);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#7A5F2B';
+        ctx.font = '700 16px "Inter", sans-serif';
+        ctx.fillText(`✦  ${s.libraDe}`, cardX + 34, cardY + 84);
+
+        ctx.fillStyle = '#1F1F23';
+        ctx.font = '400 20px "Lora", Georgia, serif';
+        const lines1 = wrapLines(ctx, s.queSignifica, cardW - 68);
+        let ty = cardY + 118;
+        for (const l of lines1) {
+          ctx.fillText(l, cardX + 34, ty);
+          ty += 29;
+        }
+
+        ctx.fillStyle = '#52525A';
+        ctx.font = 'italic 400 18.5px "Lora", Georgia, serif';
+        const lines2 = wrapLines(ctx, s.clave, cardW - 68);
+        let cy = ty + 8;
+        for (const l of lines2) {
+          if (cy > cardY + cardH - 14) break;
+          ctx.fillText(l, cardX + 34, cy);
+          cy += 26;
+        }
+
+        cardY += cardH + cardGap;
+      }
+
+      const bannerY = cardY + 4;
+      roundRect(ctx, cardX, bannerY, cardW, 92, 12);
+      ctx.fillStyle = '#F7F2E7';
+      ctx.fill();
+      ctx.strokeStyle = '#DECBA4';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#7A5F2B';
+      ctx.font = '700 15px "Inter", sans-serif';
+      ctx.fillText(t.bannerEyebrow, W / 2, bannerY + 34);
+
+      ctx.fillStyle = '#161618';
+      ctx.font = 'italic 600 23px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(t.bannerQuote, W / 2, bannerY + 69);
+
+      ctx.strokeStyle = '#E6E1D8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(74, H - 96);
+      ctx.lineTo(W - 74, H - 96);
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#7A5F2B';
+      ctx.font = '600 18px "Inter", sans-serif';
+      ctx.fillText('codicebiblico.netlify.app', 74, H - 58);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#76767E';
+      ctx.font = 'italic 600 22px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Soli Deo Gloria · Biblioteca Teológica Gratuita', W - 74, H - 58);
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = t.fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      btn.innerHTML = `<span>✓ Guardada</span>`;
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+      }, 1800);
+    } catch (err) {
+      console.error('Error generando infografía esencial:', err);
+      btn.innerHTML = originalHtml;
+      btn.disabled = false;
+    }
+  }
+
+  if (triptychTabsEl) {
+    triptychTabsEl.querySelectorAll('.triptych-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-triptych');
+        if (key && TRIPTYCHS[key]) {
+          triptychActivo = key;
+          renderTriptych();
+        }
+      });
+    });
+  }
+
+  if (salvationPngBtn) {
+    salvationPngBtn.addEventListener('click', () => {
+      const t = TRIPTYCHS[triptychActivo] || TRIPTYCHS.salvacion;
+      descargarInfografiaTripticoPng(t, salvationPngBtn);
+    });
+  }
+
+  // =========================================================================
+  // GALERÍA DE FICHAS: DATOS, BUSCADOR, FILTROS Y PAGINACIÓN
+  // =========================================================================
   let fichas = [];
   try {
     const res = await fetch('data/luz-gracia.json');
@@ -89,13 +555,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="grace-empty-state">
         <p>No se pudieron cargar las fichas en este momento. Intenta recargar la página.</p>
       </div>`;
+    renderTriptych();
     return;
   }
 
   let temaActivo = 'Todas';
+  let consultaBusqueda = '';
+  let paginaActual = 1;
   const fichasPorId = new Map(fichas.map((f) => [f.id, f]));
 
-  // Construir enlace de WhatsApp formateado y directo a la ficha
   function buildWhatsAppUrl(ficha) {
     const link = `${PAGE_PUBLIC_URL}#${encodeURIComponent(ficha.id)}`;
     const texto = [
@@ -120,17 +588,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `https://wa.me/?text=${encodeURIComponent(texto)}`;
   }
 
-  // Renderizar barra de filtros temáticos
+  function obtenerFichasFiltradas() {
+    const q = normalizar(consultaBusqueda);
+    return fichas.filter((f) => {
+      if (temaActivo !== 'Todas' && f.tema !== temaActivo) return false;
+      if (!q) return true;
+      const haystack = normalizar(
+        `${f.referencia} ${f.versiculo} ${f.tema} ${f.solemosPensar} ${f.diosQuiereQueSepamos} ${f.laClave}`
+      );
+      return haystack.includes(q);
+    });
+  }
+
   function renderFilters() {
     const temas = [...new Set(fichas.map((f) => f.tema).filter(Boolean))];
-    if (!toolbarEl || !pillsEl || temas.length < 2) return;
+    if (!toolbarEl || !pillsEl) return;
 
     toolbarEl.hidden = false;
     const opciones = ['Todas', ...temas];
 
     pillsEl.innerHTML = opciones
       .map((tema) => {
-        const count = tema === 'Todas' ? fichas.length : fichas.filter((f) => f.tema === tema).length;
+        const count =
+          tema === 'Todas' ? fichas.length : fichas.filter((f) => f.tema === tema).length;
         const active = tema === temaActivo;
         return `
           <button
@@ -149,19 +629,103 @@ document.addEventListener('DOMContentLoaded', async () => {
     pillsEl.querySelectorAll('.grace-filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         temaActivo = btn.getAttribute('data-tema') || 'Todas';
+        paginaActual = 1;
         renderFilters();
         renderCards();
       });
     });
   }
 
-  // Renderizar galería de fichas
+  function renderPagination(totalItems, totalPages) {
+    if (!paginationEl) return;
+    if (totalPages <= 1) {
+      paginationEl.hidden = true;
+      paginationEl.innerHTML = '';
+      return;
+    }
+
+    paginationEl.hidden = false;
+    const pageButtons = [];
+    for (let p = 1; p <= totalPages; p++) {
+      pageButtons.push(`
+        <button
+          type="button"
+          class="grace-page-btn${p === paginaActual ? ' active' : ''}"
+          data-page="${p}"
+          aria-label="Página ${p}"
+          ${p === paginaActual ? 'aria-current="page"' : ''}
+        >${p}</button>`);
+    }
+
+    paginationEl.innerHTML = `
+      <button
+        type="button"
+        class="grace-page-btn grace-page-nav"
+        data-page="${paginaActual - 1}"
+        ${paginaActual <= 1 ? 'disabled' : ''}
+      >← Anterior</button>
+      <div class="grace-page-numbers">${pageButtons.join('')}</div>
+      <button
+        type="button"
+        class="grace-page-btn grace-page-nav"
+        data-page="${paginaActual + 1}"
+        ${paginaActual >= totalPages ? 'disabled' : ''}
+      >Siguiente →</button>
+      <span class="grace-page-summary">Página ${paginaActual} de ${totalPages}</span>`;
+
+    paginationEl.querySelectorAll('[data-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = Number(btn.getAttribute('data-page'));
+        if (!Number.isNaN(next) && next >= 1 && next <= totalPages && next !== paginaActual) {
+          paginaActual = next;
+          renderCards();
+          if (gallerySectionEl) {
+            gallerySectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  }
+
   function renderCards() {
-    const visibles =
-      temaActivo === 'Todas' ? fichas : fichas.filter((f) => f.tema === temaActivo);
+    const filtradas = obtenerFichasFiltradas();
+    const total = filtradas.length;
+    const totalPages = Math.max(1, Math.ceil(total / FICHAS_POR_PAGINA));
+    if (paginaActual > totalPages) paginaActual = totalPages;
+
+    const inicio = (paginaActual - 1) * FICHAS_POR_PAGINA;
+    const visibles = filtradas.slice(inicio, inicio + FICHAS_POR_PAGINA);
 
     if (countEl) {
-      countEl.textContent = `${visibles.length} ${visibles.length === 1 ? 'ficha' : 'fichas'}`;
+      if (total === 0) {
+        countEl.textContent = '0 resultados';
+      } else if (totalPages > 1) {
+        countEl.textContent = `Mostrando ${inicio + 1}–${inicio + visibles.length} de ${total} fichas`;
+      } else {
+        countEl.textContent = `${total} ${total === 1 ? 'ficha' : 'fichas'}`;
+      }
+    }
+
+    if (total === 0) {
+      listEl.innerHTML = `
+        <div class="grace-empty-state">
+          <p>No encontramos fichas que coincidan con <strong>«${escapeHtml(consultaBusqueda)}»</strong>.</p>
+          <button type="button" class="grace-reset-btn" id="grace-reset-filters">Mostrar todas las fichas</button>
+        </div>`;
+      const resetBtn = document.getElementById('grace-reset-filters');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          temaActivo = 'Todas';
+          consultaBusqueda = '';
+          paginaActual = 1;
+          if (searchInputEl) searchInputEl.value = '';
+          if (searchClearEl) searchClearEl.hidden = true;
+          renderFilters();
+          renderCards();
+        });
+      }
+      renderPagination(0, 0);
+      return;
     }
 
     listEl.innerHTML = visibles
@@ -256,52 +820,70 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (ficha) descargarFichaPng(ficha, btn);
       });
     });
+
+    renderPagination(total, totalPages);
   }
 
-  // =========================================================================
-  // GENERADOR DE IMAGEN PNG HD (1080×1350) EN CANVAS PARA WHATSAPP / REDES
-  // =========================================================================
-  function wrapLines(ctx, text, maxWidth) {
-    const words = String(text || '').split(/\s+/);
-    const lines = [];
-    let current = '';
-    for (const w of words) {
-      const test = current ? `${current} ${w}` : w;
-      if (ctx.measureText(test).width > maxWidth && current) {
-        lines.push(current);
-        current = w;
-      } else {
-        current = test;
-      }
+  // Navegar inteligentemente a cualquier ficha aunque esté en otra página del paginador
+  function navegarAFicha(fichaId) {
+    if (!fichasPorId.has(fichaId)) return false;
+
+    temaActivo = 'Todas';
+    consultaBusqueda = '';
+    if (searchInputEl) searchInputEl.value = '';
+    if (searchClearEl) searchClearEl.hidden = true;
+
+    const idx = fichas.findIndex((f) => f.id === fichaId);
+    paginaActual = Math.floor(idx / FICHAS_POR_PAGINA) + 1;
+    renderFilters();
+    renderCards();
+
+    const targetCard = document.getElementById(fichaId);
+    if (targetCard) {
+      setTimeout(() => {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCard.classList.add('is-highlighted');
+        setTimeout(() => targetCard.classList.remove('is-highlighted'), 2600);
+      }, 120);
     }
-    if (current) lines.push(current);
-    return lines;
+    return true;
   }
 
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
-    ctx.closePath();
-  }
-
-  function loadImage(src) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = src;
+  // Enlace «Ver ficha... ↓» en el pie de las infografías esenciales
+  if (triptychJumpLinkEl) {
+    triptychJumpLinkEl.addEventListener('click', (e) => {
+      const fichaId = triptychJumpLinkEl.getAttribute('data-jump-ficha');
+      if (fichaId && fichasPorId.has(fichaId)) {
+        e.preventDefault();
+        navegarAFicha(fichaId);
+      }
     });
   }
 
+  // Eventos del buscador
+  if (searchInputEl) {
+    searchInputEl.addEventListener('input', () => {
+      consultaBusqueda = searchInputEl.value;
+      paginaActual = 1;
+      if (searchClearEl) searchClearEl.hidden = !consultaBusqueda;
+      renderCards();
+    });
+  }
+
+  if (searchClearEl && searchInputEl) {
+    searchClearEl.addEventListener('click', () => {
+      consultaBusqueda = '';
+      paginaActual = 1;
+      searchInputEl.value = '';
+      searchClearEl.hidden = true;
+      searchInputEl.focus();
+      renderCards();
+    });
+  }
+
+  // =========================================================================
+  // GENERADOR DE IMAGEN PNG HD (1080×1350) PARA FICHAS INDIVIDUALES
+  // =========================================================================
   async function descargarFichaPng(ficha, btn) {
     const originalHtml = btn.innerHTML;
     btn.disabled = true;
@@ -319,14 +901,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // Fondo papel editorial
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
       bgGrad.addColorStop(0, '#FCFBF8');
       bgGrad.addColorStop(1, '#F5F0E6');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Marco editorial doble en bronce
       ctx.strokeStyle = '#DECBA4';
       ctx.lineWidth = 2;
       roundRect(ctx, 34, 34, W - 68, H - 68, 18);
@@ -335,7 +915,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       ctx.fillStyle = '#9A7B3E';
       ctx.fillRect(34, 34, W - 68, 8);
 
-      // Cabecera con sello + marca + etiqueta sección
       const sello = await loadImage('assets/sello.png');
       let y = 78;
       if (sello) {
@@ -351,7 +930,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       ctx.font = '600 14px "Inter", sans-serif';
       ctx.fillText('A LA LUZ DE LA GRACIA · VERSÍCULOS EN CONTEXTO', sello ? 146 : 74, y + 42);
 
-      // Etiqueta de referencia arriba a la derecha
       ctx.font = '700 20px "Cormorant Garamond", Georgia, serif';
       const refW = ctx.measureText(ficha.referencia).width + 38;
       roundRect(ctx, W - 74 - refW, y, refW, 44, 22);
@@ -365,7 +943,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       ctx.textAlign = 'center';
       ctx.fillText(ficha.referencia, W - 74 - refW / 2, y + 29);
 
-      // Línea divisoria superior
       y = 158;
       ctx.strokeStyle = '#E6E1D8';
       ctx.lineWidth = 1.5;
@@ -374,7 +951,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       ctx.lineTo(W - 74, y);
       ctx.stroke();
 
-      // Versículo destacado
       y = 224;
       ctx.textAlign = 'center';
       ctx.fillStyle = '#161618';
@@ -385,7 +961,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         y += 56;
       }
 
-      // Dos cajas de contraste lado a lado
       const contrastY = Math.max(y + 22, 340);
       const colGap = 28;
       const colW = (W - 148 - colGap) / 2;
@@ -398,7 +973,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       const maxContrastLines = Math.max(leftLines.length, rightLines.length);
       const colH = Math.max(260, 118 + maxContrastLines * 36);
 
-      // Columna izquierda (sobria / piedra)
       roundRect(ctx, leftX, contrastY, colW, colH, 14);
       ctx.fillStyle = '#F3EFEA';
       ctx.fill();
@@ -419,7 +993,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         ly += 36;
       }
 
-      // Columna derecha (cálida / bronce luminoso)
       roundRect(ctx, rightX, contrastY, colW, colH, 14);
       const warmGrad = ctx.createLinearGradient(rightX, contrastY, rightX, contrastY + colH);
       warmGrad.addColorStop(0, '#FCF8EF');
@@ -442,7 +1015,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         ry += 36;
       }
 
-      // Bloque inferior: La clave
       const keyY = contrastY + colH + 34;
       ctx.font = '400 24px "Lora", Georgia, serif';
       const keyLines = wrapLines(ctx, ficha.laClave, W - 216);
@@ -455,7 +1027,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Acento lateral bronce
       roundRect(ctx, 74, keyY, 8, keyH, 4);
       ctx.fillStyle = '#9A7B3E';
       ctx.fill();
@@ -474,7 +1045,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         ky += 36;
       }
 
-      // Pie de página editorial
       ctx.strokeStyle = '#E6E1D8';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -492,7 +1062,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       ctx.font = 'italic 600 22px "Cormorant Garamond", Georgia, serif';
       ctx.fillText('Soli Deo Gloria · Biblioteca Teológica Gratuita', W - 74, H - 62);
 
-      // Disparar descarga
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -515,307 +1084,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // =========================================================================
-  // INFOGRAFÍA MAESTRA: LOS 3 TIEMPOS DE LA SALVACIÓN
-  // =========================================================================
-  const SALVATION_STAGES = [
-    {
-      num: '01',
-      nombre: 'Justificación',
-      tiempo: 'Pasado · En un instante',
-      libraDe: 'Libres de la PENA del pecado',
-      queSignifica:
-        'Dios te declara completamente inocente delante de Su tribunal por lo que Cristo hizo en la cruz, no por tus méritos.',
-      clave:
-        'No sube ni baja según tu desempeño de hoy: tu perdón ya quedó sellado una vez para siempre (Romanos 5:1; 8:1).',
-      estudioId: 'deuda',
-      estudioLabel: 'Leer estudio: La Justificación →'
-    },
-    {
-      num: '02',
-      nombre: 'Santificación',
-      tiempo: 'Presente · Todo el camino',
-      libraDe: 'Libres del PODER del pecado',
-      queSignifica:
-        'El Espíritu Santo va moldeando poco a poco tu corazón y tus hábitos para parecerte cada día más a Jesús.',
-      clave:
-        'Es un proceso real con luchas y crecimiento; tropezar en el camino jamás borra tu justificación (Filipenses 2:13).',
-      estudioId: 'santidad',
-      estudioLabel: 'Leer estudio: La Santificación →'
-    },
-    {
-      num: '03',
-      nombre: 'Glorificación',
-      tiempo: 'Futuro · Ya asegurado',
-      libraDe: 'Libres de la PRESENCIA del pecado',
-      queSignifica:
-        'El día en que Cristo regrese y nos transforme por completo, sin pecado, lágrimas ni dolor jamás.',
-      clave:
-        'Es tan segura que Romanos 8:30 ya la escribe en pasado («glorificó»): ninguna oveja justificada se pierde.',
-      estudioId: 'gloria',
-      estudioLabel: 'Leer estudio: La Glorificación →'
-    }
-  ];
-
-  const stagesGridEl = document.getElementById('salvation-stages-grid');
-  const salvationWaBtn = document.getElementById('btn-share-salvation-wa');
-  const salvationPngBtn = document.getElementById('btn-download-salvation-png');
-
-  if (stagesGridEl) {
-    stagesGridEl.innerHTML = SALVATION_STAGES.map(
-      (s, idx) => `
-        <div class="salvation-stage-card${idx === 2 ? ' salvation-stage-card--accent' : ''}">
-          <div class="salvation-stage-top">
-            <span class="salvation-stage-num">${s.num}</span>
-            <span class="salvation-stage-time">${escapeHtml(s.tiempo)}</span>
-          </div>
-          <h3 class="salvation-stage-name">${escapeHtml(s.nombre)}</h3>
-          <div class="salvation-stage-pill">${escapeHtml(s.libraDe)}</div>
-          <div class="salvation-stage-block">
-            <span class="salvation-mini-label">¿Qué significa?</span>
-            <p>${escapeHtml(s.queSignifica)}</p>
-          </div>
-          <div class="salvation-stage-block salvation-stage-block--soft">
-            <span class="salvation-mini-label">Para descansar hoy</span>
-            <p>${escapeHtml(s.clave)}</p>
-          </div>
-          <a href="${urlEstudio(s.estudioId)}" class="salvation-stage-link">
-            ${ICON_BOOK}
-            <span>${escapeHtml(s.estudioLabel)}</span>
-          </a>
-        </div>`
-    ).join('');
-  }
-
-  if (salvationWaBtn) {
-    const waText = [
-      `✦ *Los 3 Tiempos de la Salvación* — Códice Bíblico`,
-      `_(Para entenderlos en 30 segundos y descansar en Cristo)_`,
-      ``,
-      `1️⃣ *JUSTIFICACIÓN* (Pasado · En un instante)`,
-      `Libres de la *pena* del pecado: Dios te declara inocente por la cruz de Cristo, no por tus méritos (Rom. 8:1).`,
-      ``,
-      `2️⃣ *SANTIFICACIÓN* (Presente · Todo el camino)`,
-      `Libres del *poder* del pecado: El Espíritu transforma tu carácter día a día. Tropezar en el proceso no borra tu justificación (Fil. 2:13).`,
-      ``,
-      `3️⃣ *GLORIFICACIÓN* (Futuro ya asegurado en pasado)`,
-      `Libres de la *presencia* del pecado: Es tan segura que Romanos 8:30 ya la escribe en pasado («a los que justificó, a éstos también *glorificó*»).`,
-      ``,
-      `Ver infografía y 21 fichas más en:`,
-      `${PAGE_PUBLIC_URL}#tres-tiempos-salvacion`
-    ].join('\n');
-    salvationWaBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-  }
-
-  async function descargarInfografiaSalvacionPng(btn) {
-    const originalHtml = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = `<span>Generando...</span>`;
-
-    try {
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
+  // Inicializar vista y manejar anclas de URL (#dios-trino, #tres-tiempos-salvacion o cualquier #ficha-id)
+  function aplicarHashActual(esCargaInicial) {
+    const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+    if (hashId === 'dios-trino') {
+      triptychActivo = 'trinidad';
+      renderTriptych();
+      if (esCargaInicial) {
+        renderFilters();
+        renderCards();
       }
-
-      const W = 1080;
-      const H = 1350;
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
-
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, '#FCFBF8');
-      bgGrad.addColorStop(1, '#F5F0E6');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      ctx.strokeStyle = '#DECBA4';
-      ctx.lineWidth = 2;
-      roundRect(ctx, 34, 34, W - 68, H - 68, 18);
-      ctx.stroke();
-
-      ctx.fillStyle = '#9A7B3E';
-      ctx.fillRect(34, 34, W - 68, 8);
-
-      const sello = await loadImage('assets/sello.png');
-      if (sello) ctx.drawImage(sello, 74, 68, 54, 54);
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#161618';
-      ctx.font = '700 26px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText('CÓDICE BÍBLICO', sello ? 142 : 74, 92);
-
-      ctx.fillStyle = '#9A7B3E';
-      ctx.font = '600 13px "Inter", sans-serif';
-      ctx.fillText('A LA LUZ DE LA GRACIA · INFOGRAFÍA DOCTRINAL', sello ? 142 : 74, 114);
-
-      // Título central
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#161618';
-      ctx.font = '700 50px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText('Los 3 Tiempos de la Salvación', W / 2, 198);
-
-      ctx.fillStyle = '#5A5A62';
-      ctx.font = 'italic 400 23px "Lora", Georgia, serif';
-      ctx.fillText('Justificación · Santificación · Glorificación en lenguaje sencillo', W / 2, 236);
-
-      // 3 tarjetas horizontales apiladas (clarísimas en móvil y estados de WhatsApp)
-      let cardY = 274;
-      const cardX = 72;
-      const cardW = W - 144;
-      const cardH = 264;
-      const cardGap = 24;
-
-      for (let i = 0; i < SALVATION_STAGES.length; i++) {
-        const s = SALVATION_STAGES[i];
-        const isLast = i === 2;
-
-        roundRect(ctx, cardX, cardY, cardW, cardH, 16);
-        if (isLast) {
-          const g = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-          g.addColorStop(0, '#FCF8EF');
-          g.addColorStop(1, '#F6EEDF');
-          ctx.fillStyle = g;
-        } else {
-          ctx.fillStyle = '#FFFFFF';
-        }
-        ctx.fill();
-        ctx.strokeStyle = isLast ? '#DECBA4' : '#E6E1D8';
-        ctx.lineWidth = isLast ? 2 : 1.5;
-        ctx.stroke();
-
-        // Acento lateral bronce
-        roundRect(ctx, cardX, cardY, 9, cardH, 4);
-        ctx.fillStyle = isLast ? '#7A5F2B' : '#9A7B3E';
-        ctx.fill();
-
-        // Fila superior: número + título + badge de tiempo
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#9A7B3E';
-        ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(s.num, cardX + 34, cardY + 46);
-
-        ctx.fillStyle = '#161618';
-        ctx.font = '700 36px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(s.nombre, cardX + 74, cardY + 48);
-
-        ctx.font = '600 15px "Inter", sans-serif';
-        const pillText = s.tiempo.toUpperCase();
-        const pillW = ctx.measureText(pillText).width + 32;
-        roundRect(ctx, cardX + cardW - pillW - 28, cardY + 20, pillW, 34, 17);
-        ctx.fillStyle = isLast ? '#EFE2C5' : '#F3EFEA';
-        ctx.fill();
-        ctx.fillStyle = '#7A5F2B';
-        ctx.textAlign = 'center';
-        ctx.fillText(pillText, cardX + cardW - pillW / 2 - 28, cardY + 42);
-
-        // Subtítulo clave (pena / poder / presencia)
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#7A5F2B';
-        ctx.font = '700 17px "Inter", sans-serif';
-        ctx.fillText(`✦  ${s.libraDe}`, cardX + 34, cardY + 86);
-
-        // Explicación sencilla
-        ctx.fillStyle = '#1F1F23';
-        ctx.font = '400 21px "Lora", Georgia, serif';
-        const lines1 = wrapLines(ctx, s.queSignifica, cardW - 68);
-        let ty = cardY + 122;
-        for (const l of lines1) {
-          ctx.fillText(l, cardX + 34, ty);
-          ty += 31;
-        }
-
-        // Clave pastoral inferior
-        ctx.fillStyle = '#52525A';
-        ctx.font = 'italic 400 19px "Lora", Georgia, serif';
-        const lines2 = wrapLines(ctx, s.clave, cardW - 68);
-        let cy = ty + 8;
-        for (const l of lines2) {
-          if (cy > cardY + cardH - 16) break;
-          ctx.fillText(l, cardX + 34, cy);
-          cy += 27;
-        }
-
-        cardY += cardH + cardGap;
+      return;
+    }
+    if (hashId === 'tres-tiempos-salvacion') {
+      triptychActivo = 'salvacion';
+      renderTriptych();
+      if (esCargaInicial) {
+        renderFilters();
+        renderCards();
       }
-
-      // Franja de cierre con Romanos 8:30
-      const bannerY = cardY + 4;
-      roundRect(ctx, cardX, bannerY, cardW, 92, 12);
-      ctx.fillStyle = '#F7F2E7';
-      ctx.fill();
-      ctx.strokeStyle = '#DECBA4';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#7A5F2B';
-      ctx.font = '700 15px "Inter", sans-serif';
-      ctx.fillText('ROMANOS 8:30 · LA CADENA INQUEBRANTABLE DE LA GRACIA', W / 2, bannerY + 34);
-
-      ctx.fillStyle = '#161618';
-      ctx.font = 'italic 600 24px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText('«A los que justificó, a éstos también glorificó» — en pasado, porque en Cristo ya está sellado.', W / 2, bannerY + 69);
-
-      // Pie de página
-      ctx.strokeStyle = '#E6E1D8';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(74, H - 96);
-      ctx.lineTo(W - 74, H - 96);
-      ctx.stroke();
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#7A5F2B';
-      ctx.font = '600 18px "Inter", sans-serif';
-      ctx.fillText('codicebiblico.netlify.app', 74, H - 58);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#76767E';
-      ctx.font = 'italic 600 22px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText('Soli Deo Gloria · Biblioteca Teológica Gratuita', W - 74, H - 58);
-
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'codice-biblico-3-tiempos-salvacion.png';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-      btn.innerHTML = `<span>✓ Guardada</span>`;
-      setTimeout(() => {
-        btn.innerHTML = originalHtml;
-        btn.disabled = false;
-      }, 1800);
-    } catch (err) {
-      console.error('Error generando infografía de salvación:', err);
-      btn.innerHTML = originalHtml;
-      btn.disabled = false;
+      return;
+    }
+    if (esCargaInicial) renderTriptych();
+    if (hashId && fichasPorId.has(hashId)) {
+      navegarAFicha(hashId);
+    } else if (esCargaInicial) {
+      renderFilters();
+      renderCards();
     }
   }
 
-  if (salvationPngBtn) {
-    salvationPngBtn.addEventListener('click', () => descargarInfografiaSalvacionPng(salvationPngBtn));
-  }
-
-  // Inicializar vista
-  renderFilters();
-  renderCards();
-
-  // Si llega con un #hash (ej. desde WhatsApp), desplazar suavemente y resaltar la ficha
-  const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
-  if (hashId) {
-    const targetCard = document.getElementById(hashId);
-    if (targetCard) {
-      setTimeout(() => {
-        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        targetCard.classList.add('is-highlighted');
-        setTimeout(() => targetCard.classList.remove('is-highlighted'), 2600);
-      }, 180);
-    }
-  }
+  aplicarHashActual(true);
+  window.addEventListener('hashchange', () => aplicarHashActual(false));
 });
