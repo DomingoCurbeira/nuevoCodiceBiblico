@@ -7,9 +7,9 @@ const rootDir = __dirname;
 const distPath = path.join(rootDir, 'dist');
 const SITE_URL = (process.env.URL || 'https://codicebiblico.netlify.app').replace(/\/$/, '');
 
-const htmlFiles = ['index.html', 'empieza-aqui.html', 'estudio.html', 'panorama.html', 'genealogia.html', 'etymos.html', 'nosotros.html'];
+const htmlFiles = ['index.html', 'empieza-aqui.html', 'a-la-luz-de-la-gracia.html', 'estudio.html', 'panorama.html', 'genealogia.html', 'etymos.html', 'nosotros.html'];
 const foldersToCopy = ['css', 'js', 'assets'];
-const dataFilesToCopy = ['estudios.json', 'etymos.json', 'libros.json', 'genealogia.json'];
+const dataFilesToCopy = ['estudios.json', 'etymos.json', 'libros.json', 'genealogia.json', 'luz-gracia.json'];
 
 const MESES_ES = {
   enero: '01',
@@ -335,6 +335,7 @@ function buildPrerenderedStudyPage(estudio, estudioTemplate, textoData) {
   html = html
     .replace(/href="index\.html"/g, 'href="/"')
     .replace(/href="empieza-aqui\.html"/g, 'href="/empieza-aqui.html"')
+    .replace(/href="a-la-luz-de-la-gracia\.html"/g, 'href="/a-la-luz-de-la-gracia.html"')
     .replace(/href="panorama\.html"/g, 'href="/panorama.html"')
     .replace(/href="genealogia\.html"/g, 'href="/genealogia.html"')
     .replace(/href="etymos\.html/g, 'href="/etymos.html')
@@ -348,6 +349,7 @@ function buildSitemapXml(estudios) {
   const staticUrls = [
     { loc: `${SITE_URL}/`, lastmod: todayIso, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_URL}/empieza-aqui.html`, lastmod: todayIso, changefreq: 'monthly', priority: '0.95' },
+    { loc: `${SITE_URL}/a-la-luz-de-la-gracia.html`, lastmod: todayIso, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_URL}/etymos.html`, lastmod: todayIso, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_URL}/panorama.html`, lastmod: todayIso, changefreq: 'monthly', priority: '0.9' },
     { loc: `${SITE_URL}/genealogia.html`, lastmod: todayIso, changefreq: 'monthly', priority: '0.8' },
@@ -466,7 +468,7 @@ try {
     // 5. Generar sitemap.xml y robots.txt para Google Search Console
     fs.writeFileSync(path.join(distPath, 'sitemap.xml'), buildSitemapXml(estudios), 'utf8');
     fs.writeFileSync(path.join(distPath, 'robots.txt'), buildRobotsTxt(), 'utf8');
-    console.log(`🗺️  Generados dist/sitemap.xml (${pageCount + 6} URLs) y dist/robots.txt`);
+    console.log(`🗺️  Generados dist/sitemap.xml (${pageCount + 7} URLs) y dist/robots.txt`);
   }
 
   console.log('\n✅ Empaquetado finalizado con éxito en ./dist');

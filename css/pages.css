@@ -4057,3 +4057,413 @@
 .compass-link:hover {
   text-decoration: underline;
 }
+
+
+/* ==========================================================================
+   PÁGINA: A LA LUZ DE LA GRACIA (FICHAS INFOGRÁFICAS DE 30 SEGUNDOS)
+   ========================================================================== */
+.grace-hero {
+  padding-bottom: 3rem;
+}
+
+.grace-gallery-section {
+  padding-top: 2.5rem;
+  padding-bottom: 5rem;
+  max-width: 960px;
+}
+
+.grace-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.grace-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.grace-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  transition: all var(--transition);
+}
+
+.grace-filter-pill:hover {
+  border-color: var(--accent-bronze-border);
+  color: var(--accent-bronze-dark);
+  background-color: var(--accent-bronze-light);
+}
+
+.grace-filter-pill.active {
+  background-color: var(--accent-bronze-light);
+  border-color: var(--accent-bronze);
+  color: var(--accent-bronze-dark);
+  font-weight: 600;
+}
+
+.grace-pill-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+}
+
+.grace-filter-pill.active .grace-pill-count {
+  background-color: rgba(154, 123, 62, 0.16);
+  color: var(--accent-bronze-dark);
+}
+
+.grace-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.grace-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.35rem;
+}
+
+/* Tarjeta-Infografía Editorial */
+.grace-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-bronze);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.grace-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.grace-card.is-highlighted {
+  border-color: var(--accent-bronze);
+  box-shadow: 0 0 0 4px rgba(154, 123, 62, 0.16), var(--shadow-card-hover);
+}
+
+.grace-card-header {
+  padding: 1.85rem 2.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF8 100%);
+}
+
+.grace-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.grace-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.grace-card-num {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-bronze);
+  letter-spacing: 0.04em;
+}
+
+.grace-theme-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.grace-ref-badge {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-bronze-dark);
+  background-color: var(--accent-bronze-light);
+  border: 1px solid var(--accent-bronze-border);
+  padding: 0.24rem 0.85rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.grace-verse-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.7vw, 2.05rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.24;
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+}
+
+/* Bloque de Contraste de 2 Columnas */
+.grace-contrast {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 1.65rem 2.25rem;
+}
+
+.grace-col {
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.grace-col--misconception {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.grace-col--truth {
+  background: linear-gradient(180deg, #FCF8EF 0%, #F7F2E7 100%);
+  border: 1px solid var(--accent-bronze-border);
+}
+
+.grace-col-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.grace-col--misconception .grace-col-label {
+  color: var(--text-muted);
+}
+
+.grace-col--truth .grace-col-label {
+  color: var(--accent-bronze-dark);
+}
+
+.grace-label-icon {
+  flex-shrink: 0;
+}
+
+.grace-col p {
+  font-family: var(--font-reading);
+  font-size: 0.96rem;
+  line-height: 1.68;
+}
+
+.grace-col--misconception p {
+  color: var(--text-secondary);
+}
+
+.grace-col--truth p {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Bloque Inferior de Cierre: La Clave */
+.grace-key-block {
+  margin: 0 2.25rem 1.65rem;
+  padding: 1.25rem 1.45rem 1.3rem 1.55rem;
+  background-color: #FCFBF8;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-bronze);
+  border-radius: var(--radius-md);
+}
+
+.grace-key-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-bronze-dark);
+  margin-bottom: 0.55rem;
+}
+
+.grace-key-block p {
+  font-family: var(--font-reading);
+  font-size: 0.97rem;
+  line-height: 1.74;
+  color: var(--text-primary);
+}
+
+/* Pie de Tarjeta: Puente a Estudio + Botones Compartir */
+.grace-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.95rem 1.25rem;
+  padding: 1rem 2.25rem 1.2rem;
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.grace-card-bridge {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.grace-related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  transition: color var(--transition);
+}
+
+.grace-related-link svg {
+  color: var(--accent-bronze);
+  flex-shrink: 0;
+}
+
+.grace-related-link strong {
+  color: var(--accent-bronze-dark);
+  font-weight: 600;
+}
+
+.grace-related-link:hover,
+.grace-related-link:hover strong {
+  color: var(--accent-bronze);
+  text-decoration: underline;
+}
+
+.grace-reading-time {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.grace-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.grace-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 0.9rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.grace-action-btn:hover {
+  border-color: var(--accent-bronze);
+  color: var(--accent-bronze-dark);
+  background-color: var(--accent-bronze-light);
+}
+
+.grace-action-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.grace-action-btn--wa {
+  border-color: var(--accent-bronze-border);
+  background-color: var(--accent-bronze-light);
+  color: var(--accent-bronze-dark);
+}
+
+.grace-action-btn--wa:hover {
+  background-color: var(--accent-bronze);
+  border-color: var(--accent-bronze);
+  color: #FFFFFF;
+}
+
+.grace-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .grace-gallery-section {
+    padding-top: 1.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .grace-card-header {
+    padding: 1.4rem 1.25rem 1.2rem;
+  }
+
+  .grace-contrast {
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+    padding: 1.25rem;
+  }
+
+  .grace-col {
+    padding: 1.15rem 1.2rem;
+  }
+
+  .grace-key-block {
+    margin: 0 1.25rem 1.25rem;
+    padding: 1.1rem 1.15rem 1.15rem 1.2rem;
+  }
+
+  .grace-card-footer {
+    padding: 1rem 1.25rem 1.15rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grace-card-bridge {
+    flex: none;
+  }
+
+  .grace-card-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .grace-action-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
