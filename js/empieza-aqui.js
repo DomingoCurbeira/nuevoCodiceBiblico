@@ -236,6 +236,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const porId = new Map(estudios.map((e) => [e.id, e]));
+  const totalStudiesEl = document.getElementById('start-total-studies');
+  if (totalStudiesEl && estudios.length > 0) {
+    totalStudiesEl.textContent = String(estudios.length);
+  }
 
   // 1. Renderizar «Tus Primeros 5 Estudios»
   if (starterGridEl) {

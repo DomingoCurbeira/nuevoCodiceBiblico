@@ -7,7 +7,7 @@ const rootDir = __dirname;
 const distPath = path.join(rootDir, 'dist');
 const SITE_URL = (process.env.URL || 'https://codicebiblico.netlify.app').replace(/\/$/, '');
 
-const htmlFiles = ['index.html', 'empieza-aqui.html', 'a-la-luz-de-la-gracia.html', 'estudio.html', 'panorama.html', 'genealogia.html', 'etymos.html', 'nosotros.html'];
+const htmlFiles = ['index.html', 'empieza-aqui.html', 'a-la-luz-de-la-gracia.html', 'estudio.html', 'panorama.html', 'genealogia.html', 'etymos.html', 'nosotros.html', '404.html'];
 const foldersToCopy = ['css', 'js', 'assets'];
 const dataFilesToCopy = ['estudios.json', 'etymos.json', 'libros.json', 'genealogia.json', 'luz-gracia.json'];
 
