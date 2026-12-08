@@ -8596,6 +8596,57 @@
         "id": "armadura-8",
         "titulo": "Orando en Todo Tiempo en el Espíritu (Agrypnéō): El Oxígeno de Toda la Armadura"
       }
+    },
+    {
+      "id": "nepho-gr",
+      "termino": "Nḗphō (Ser Sobrio / Mente Despejada y Sin Pánico)",
+      "original": "νήφω",
+      "transliteracion": "Nḗphō",
+      "strong": "G3525",
+      "idioma": "Griego",
+      "raiz": "Verbo griego que significa abstenerse de embriaguez y mantener la mente clara, serena, alerta y dueña de sí.",
+      "significado_exegetico": "En 1 Pedro 5:8 («Sed sobrios [nḗphō], y velad; porque vuestro adversario el diablo, como león rugiente, anda alrededor…»), Pedro une la sobriedad mental directamente al versículo 7 («echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros»). Ser sobrios no es vivir paralizados por el pánico religioso, sino conservar la calma y claridad para identificar a tiempo el rugido falso de un enemigo vencido.",
+      "cita": "1 Pedro 5:8; 1 Tesalonicenses 5:6, 8; 2 Timoteo 4:5",
+      "versiculo": "Sed sobrios, y velad; porque vuestro adversario el diablo, como león rugiente, anda alrededor buscando a quien devorar.",
+      "cristologia": "La sobriedad del creyente descansa en el cuidado personal del Padre y en la victoria definitiva del único León verdadero: Jesucristo (Apocalipsis 5:5).",
+      "estudio_relacionado": {
+        "id": "rugido-falso-verdadero-leon",
+        "titulo": "El Rugido Falso y el Verdadero León"
+      }
+    },
+    {
+      "id": "kollao-gr",
+      "termino": "Kolláō (Unirse Inseparablemente / Fundirse en Uno)",
+      "original": "κολλάω",
+      "transliteracion": "Kolláō",
+      "strong": "G2853",
+      "idioma": "Griego",
+      "raiz": "De 'kólla' (pegamento, soldadura); significa quedar unido estrecha e inseparablemente con alguien hasta compartir una misma realidad.",
+      "significado_exegetico": "En 1 Corintios 6:17 («Pero el que se une [kolláō] al Señor, un espíritu es con él»), Pablo describe algo infinitamente más profundo que una «relación» a distancia entre dos partes separadas: describe una unión viva en un solo espíritu. Como el sarmiento unido a la vid, el creyente participa de la misma vida de Cristo y entra por el Espíritu en la comunión eterna del Padre y del Hijo.",
+      "cita": "1 Corintios 6:17; Romanos 12:9",
+      "versiculo": "Pero el que se une al Señor, un espíritu es con él.",
+      "cristologia": "El Espíritu Santo no nos mantiene lejos esperando señales; nos hace conscientes de que ya estamos inseparablemente unidos a Cristo en una sola vida.",
+      "estudio_relacionado": {
+        "id": "comunion-una-sola-vida",
+        "titulo": "Más Que Relación: Comunión en Una Sola Vida"
+      }
+    },
+    {
+      "id": "morphoo-gr",
+      "termino": "Morphóō (Ser Formado Desde Adentro)",
+      "original": "μορφόω",
+      "transliteracion": "Morphóō",
+      "strong": "G3445",
+      "idioma": "Griego",
+      "raiz": "De 'morphḗ' (forma esencial e interior); usado una sola vez en el Nuevo Testamento para describir cómo una vida nueva toma forma desde dentro, como un bebé en el vientre.",
+      "significado_exegetico": "En Gálatas 4:19 («hasta que Cristo sea formado [morphóō] en vosotros»), Pablo contrasta radicalmente la vida cristiana con el «maquillaje» externo del legalismo. Las listas de prohibiciones (Colosenses 2:23) solo corrigen hábitos por fuera; en cambio, cuando contemplamos a Cristo en las Escrituras, Dios forma a Su Hijo desde adentro produciendo tanto el querer como el hacer (Filipenses 2:13).",
+      "cita": "Gálatas 4:19",
+      "versiculo": "Hijitos míos, por quienes vuelvo a sufrir dolores de parto, hasta que Cristo sea formado en vosotros.",
+      "cristologia": "La verdadera obediencia no habita en el esfuerzo de nuestra carne, sino en Jesucristo formado dentro de nosotros por obra del Espíritu Santo.",
+      "estudio_relacionado": {
+        "id": "obediencia-en-cristo-no-maquillaje",
+        "titulo": "La Obediencia Habita en Cristo, No en el Maquillaje de la Carne"
+      }
     }
   ],
   "nombres": [
