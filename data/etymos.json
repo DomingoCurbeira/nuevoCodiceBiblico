@@ -1,6 +1,40 @@
 {
   "palabras": [
     {
+      "id": "paideuo-gr",
+      "termino": "Paideúō",
+      "original": "παιδεύω",
+      "transliteracion": "paideúō",
+      "strong": "G3811",
+      "idioma": "Griego",
+      "raiz": "De paîs (niño, hijo). Criar, instruir, educar, entrenar y corregir con amor paternal para conducir hacia la madurez.",
+      "significado_exegetico": "En Hebreos 12:6 («el Señor al que ama, disciplina [paideúō]»), la palabra jamás significa venganza ni castigo penal de un juez enojado, sino la formación cuidadosa con la que un Padre educa y protege a un hijo amado para producir fruto apacible de justicia.",
+      "cita": "Hebreos 12:6–7; Tito 2:12",
+      "versiculo": "«Porque el Señor al que ama, disciplina (paideúō), y azota a todo el que recibe por hijo.»",
+      "cristologia": "Cristo absorbió en la cruz toda la condenación penal (katákrima) por nuestros pecados, abriéndonos las puertas de la casa del Padre donde solo recibimos Su formación amorosa.",
+      "estudio_relacionado": {
+        "id": "disciplina-no-es-castigo",
+        "titulo": "Disciplina No Es Castigo: Por Qué Dios Te Corrige Como Padre y No Como Juez"
+      }
+    },
+    {
+      "id": "katakrima-gr",
+      "termino": "Katákrima",
+      "original": "κατάκριμα",
+      "transliteracion": "katákrima",
+      "strong": "G2631",
+      "idioma": "Griego",
+      "raiz": "De katá (contra, hacia abajo) + krínō (juzgar). Sentencia judicial adversa, fallo condenatorio y ejecución del castigo penal.",
+      "significado_exegetico": "Usado por Pablo en Romanos 8:1 («ninguna condenación [katákrima] hay para los que están en Cristo Jesús»). Declara que el veredicto penal y el castigo por el pecado quedaron definitiva e irrevocablemente cancelados para todo creyente unido a Cristo.",
+      "cita": "Romanos 8:1; Romanos 5:16, 18",
+      "versiculo": "«Ahora, pues, ninguna condenación (katákrima) hay para los que están en Cristo Jesús.»",
+      "cristologia": "Jesús llevó nuestro katákrima en el Calvario hasta el final; por eso Dios nunca nos cobra facturas pendientes ni nos trata como condenados, sino como hijos perdonados.",
+      "estudio_relacionado": {
+        "id": "disciplina-no-es-castigo",
+        "titulo": "Disciplina No Es Castigo: Por Qué Dios Te Corrige Como Padre y No Como Juez"
+      }
+    },
+    {
       "id": "jen-he",
       "termino": "Jen",
       "original": "חֵן",
