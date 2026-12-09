@@ -1501,7 +1501,7 @@
     "fecha": "29 de noviembre de 2026",
     "portada": "assets/covers/pactos-6.webp",
     "pdfUrl": "assets/pdfs/pactos-6.pdf",
-    "palabras": 1361,
+    "palabras": 1178,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "Jeremías 31 y Éngyos: Ley Escrita en el Corazón, Perdón Definitivo y Cristo Como Fiador del Nuevo Pacto",
@@ -1544,6 +1544,10 @@
         "Kainós",
         "Diatheke"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "romanos-8-30",
+      "titulo": "Romanos 8:30 · La cadena inquebrantable de la salvación"
     }
   },
   {
@@ -1899,7 +1903,7 @@
     "fecha": "28 de noviembre de 2026",
     "portada": "assets/covers/eclesiologia-1.webp",
     "pdfUrl": "assets/pdfs/eclesiologia-1.pdf",
-    "palabras": 1507,
+    "palabras": 1075,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "Ekklēsía: Piedras Vivas y Un Solo Cuerpo Comprado por la Sangre de Cristo",
@@ -1941,6 +1945,10 @@
         "Koinōnía",
         "Diakonía"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "apocalipsis-3-20",
+      "titulo": "Apocalipsis 3:20 · Cristo a la puerta de Su Iglesia"
     }
   },
   {
@@ -2471,7 +2479,7 @@
     "fecha": "28 de noviembre de 2026",
     "portada": "assets/covers/sola-scriptura-5.webp",
     "pdfUrl": "assets/pdfs/sola-scriptura-5.pdf",
-    "palabras": 1463,
+    "palabras": 1326,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "Orthotoméō: Las Cinco Reglas de Oro para Trazar Recto la Palabra de Verdad Sin Torcerla",
@@ -2513,6 +2521,10 @@
         "Graphe",
         "Dabár"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "2-timoteo-3-16-17",
+      "titulo": "2 Timoteo 3:16–17 · Toda la Escritura es útil"
     }
   },
   {
@@ -3510,7 +3522,7 @@
     "fecha": "25 de noviembre de 2026",
     "portada": "assets/covers/dios-trino-1.webp",
     "pdfUrl": "assets/pdfs/dios-trino-1.pdf",
-    "palabras": 1676,
+    "palabras": 1239,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "El Fundamento Bíblico de la Trinidad: Una Sola Esencia en Tres Personas Eternas y el Dios que Es Amor",
@@ -3554,6 +3566,10 @@
         "Ónoma",
         "Koinōnía"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "dios-trino",
+      "titulo": "Conociendo al Dios Trino (Infografía Esencial)"
     }
   },
   {
@@ -7047,7 +7063,7 @@
     "fecha": "4 de noviembre de 2026",
     "portada": "assets/covers/deuda.webp",
     "pdfUrl": "assets/pdfs/deuda.pdf",
-    "palabras": 802,
+    "palabras": 1022,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "El Gran Intercambio en la Cruz y la Imputación de la Justicia de Cristo",
@@ -7090,6 +7106,10 @@
         "Redención",
         "Propiciatorio"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "tres-tiempos-salvacion",
+      "titulo": "Los 3 Tiempos de la Salvación (Infografía Esencial)"
     }
   },
   {
