@@ -5791,7 +5791,7 @@
     "fecha": "18 de noviembre de 2026",
     "portada": "assets/covers/resurreccion.webp",
     "pdfUrl": "assets/pdfs/resurreccion.pdf",
-    "palabras": 1013,
+    "palabras": 987,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "Entre las Dos Resurrecciones: Por Qué Luchas contra la Carne si Ya Eres Justo",
@@ -5834,6 +5834,10 @@
         "Sarx",
         "Kabod"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "tres-tiempos-salvacion",
+      "titulo": "Los 3 Tiempos de la Salvación (Infografía Esencial)"
     }
   },
   {
@@ -6545,7 +6549,7 @@
     "fecha": "16 de noviembre de 2026",
     "portada": "assets/covers/reflector.webp",
     "pdfUrl": "assets/pdfs/reflector.pdf",
-    "palabras": 977,
+    "palabras": 888,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "La Metáfora del Reflector Divino y el Colapso de la Auto-Justificación",
@@ -6588,6 +6592,10 @@
         "Opheilétēs",
         "Qadosh"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "tres-tiempos-salvacion",
+      "titulo": "Los 3 Tiempos de la Salvación (Infografía Esencial)"
     }
   },
   {
@@ -6834,7 +6842,7 @@
     "fecha": "6 de noviembre de 2026",
     "portada": "assets/covers/gloria.webp",
     "pdfUrl": "assets/pdfs/gloria.pdf",
-    "palabras": 896,
+    "palabras": 978,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "La Cadena Inquebrantable de Romanos 8:30 y la Seguridad Eterna",
@@ -6877,6 +6885,10 @@
         "Redención",
         "Shalom"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "romanos-8-30",
+      "titulo": "Romanos 8:30 · La cadena inquebrantable de la salvación"
     }
   },
   {
@@ -6949,7 +6961,7 @@
     "fecha": "5 de noviembre de 2026",
     "portada": "assets/covers/santidad.webp",
     "pdfUrl": "assets/pdfs/santidad.pdf",
-    "palabras": 806,
+    "palabras": 887,
     "apoyoUrl": "https://ko-fi.com/codicebiblico",
     "infografia": {
       "tema_central": "Transformados de Gloria en Gloria al Contemplar a Cristo",
@@ -6991,6 +7003,10 @@
         "Kabod",
         "Justificar"
       ]
+    },
+    "fichaLuzGracia": {
+      "hash": "filipenses-2-12-13",
+      "titulo": "Filipenses 2:12–13 · Dios produce el querer y el hacer"
     }
   },
   {
