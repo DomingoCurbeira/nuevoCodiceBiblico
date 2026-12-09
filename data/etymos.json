@@ -1,6 +1,23 @@
 {
   "palabras": [
     {
+      "id": "jen-he",
+      "termino": "Jen",
+      "original": "חֵן",
+      "transliteracion": "chēn / jen",
+      "strong": "H2580",
+      "idioma": "Hebreo",
+      "raiz": "Favor inmerecido, benevolencia inclinada hacia alguien que no tiene mérito para exigirla; dulzura o gracia que desarma la hostilidad.",
+      "significado_exegetico": "En Génesis 33:8, 10 y 15, Jacob repite insistentemente el deseo de «hallar gracia (jen)» ante los ojos de su hermano Esaú tras veinte años de conflicto. La palabra muestra que la reconciliación genuina no brota de saldar cuentas por la fuerza, sino del favor que desarma el deseo de cobrar deudas pendientes.",
+      "cita": "Génesis 33:8, 10, 15; Génesis 6:8",
+      "versiculo": "«Y respondió: Para hallar gracia (jen) en los ojos de mi señor.»",
+      "cristologia": "En el Nuevo Pacto, toda la gracia (cháris) que el Antiguo Testamento anunció en jen se encarna plenamente en Jesucristo (Juan 1:17), quien nos perdonó primero en la cruz para que podamos perdonar sin amargura y caminar en sabiduría.",
+      "estudio_relacionado": {
+        "id": "jacob-y-esau-genesis-33",
+        "titulo": "Jacob y Esaú: Estar en paz sin caminar juntos"
+      }
+    },
+    {
       "id": "hagah-he",
       "termino": "Hagáh",
       "original": "הָגָה",

@@ -1,0 +1,49 @@
+{
+  "slug": "perdon-confianza-cercania",
+  "etiqueta": "A la Luz de la Gracia · Relaciones y Perdón",
+  "titulo": "Perdón, Confianza y Cercanía",
+  "subtitulo": "Jacob y Esaú se abrazaron en paz, pero tomaron caminos distintos.",
+  "referencia": "Génesis 33:4, 12–17 · Efesios 4:32",
+  "bajada": "Durante años se nos hizo sentir culpa al poner límites sanos, confundiéndolos con rencor. La Biblia muestra que perdonar es un acto de gracia, pero no te obliga a devolverle a todos el mismo lugar en tu vida.",
+  "niveles": [
+    {
+      "numero": "01",
+      "titulo": "Perdón",
+      "motor": "Se da por gracia",
+      "texto": "Sueltas la deuda, el rencor y el deseo de venganza porque Cristo ya te perdonó primero (Efesios 4:32). Es gratuito y libera tu corazón."
+    },
+    {
+      "numero": "02",
+      "titulo": "Confianza",
+      "motor": "Se reconstruye con frutos",
+      "texto": "La confianza no se exige por obligación religiosa: se sana con tiempo, verdad, responsabilidad y hechos consistentes."
+    },
+    {
+      "numero": "03",
+      "titulo": "Cercanía",
+      "motor": "Se discierne con sabiduría",
+      "texto": "Convivir o caminar juntos depende de si hay paz, respeto y un mismo rumbo. A veces la distancia prudente es lo que protege la paz (Romanos 12:18)."
+    }
+  ],
+  "contraste": {
+    "culpa": {
+      "etiqueta": "Lo que la religión culpable te dice",
+      "subetiqueta": "Culpa religiosa",
+      "texto": "«Si ya perdonaste, todo tiene que volver a ser exactamente igual que antes»."
+    },
+    "biblia": {
+      "etiqueta": "Lo que enseña Génesis 33",
+      "subetiqueta": "Sabiduría bíblica",
+      "texto": "Jacob y Esaú se abrazaron y lloraron juntos (Génesis 33:4); luego Esaú volvió a Seir y Jacob siguió hacia Sucot (Génesis 33:16–17). Años después volvieron a reunirse en paz para sepultar a su padre (Génesis 35:29)."
+    }
+  },
+  "cierreGracia": {
+    "etiqueta": "A la Luz de la Gracia",
+    "resaltado": "El perdón nace de la cruz; los límites nacen de la sabiduría.",
+    "texto": "Puedes desearle sinceramente el bien a quien te hirió, soltar toda amargura delante de Dios y, al mismo tiempo, guardar tu corazón con prudencia (Proverbios 4:23)."
+  },
+  "estudioRelacionado": {
+    "id": "jacob-y-esau-genesis-33",
+    "titulo": "Jacob y Esaú: Estar en paz sin caminar juntos"
+  }
+}

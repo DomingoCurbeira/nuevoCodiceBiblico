@@ -9,7 +9,7 @@ const SITE_URL = (process.env.URL || 'https://codicebiblico.netlify.app').replac
 
 const htmlFiles = ['index.html', 'empieza-aqui.html', 'a-la-luz-de-la-gracia.html', 'estudio.html', 'panorama.html', 'genealogia.html', 'etymos.html', 'nosotros.html', '404.html'];
 const foldersToCopy = ['css', 'js', 'assets'];
-const dataFilesToCopy = ['estudios.json', 'etymos.json', 'libros.json', 'genealogia.json', 'luz-gracia.json', 'galatas-5.json'];
+const dataFilesToCopy = ['estudios.json', 'etymos.json', 'libros.json', 'genealogia.json', 'luz-gracia.json', 'galatas-5.json', 'perdon-genesis-33.json'];
 
 const MESES_ES = {
   enero: '01',

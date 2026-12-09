@@ -145,6 +145,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     downloadBtnEl.href = estudio.apoyoUrl;
   }
 
+  const sidebarGraceLinkEl = document.getElementById('sidebar-grace-link');
+  const sidebarGraceTitleEl = document.getElementById('sidebar-grace-title');
+  if (sidebarGraceLinkEl && estudio.fichaLuzGracia && estudio.fichaLuzGracia.hash) {
+    sidebarGraceLinkEl.href = `a-la-luz-de-la-gracia.html#${encodeURIComponent(estudio.fichaLuzGracia.hash)}`;
+    if (sidebarGraceTitleEl) {
+      sidebarGraceTitleEl.textContent = `Ver ficha visual: ${estudio.fichaLuzGracia.titulo || 'A la Luz de la Gracia'} →`;
+    }
+    sidebarGraceLinkEl.hidden = false;
+  }
+
   // 2a. Progreso local de lectura («✓ Leído» en localStorage)
   const READ_STORAGE_KEY = 'codice_estudios_leidos';
   let usuarioDesmarcoManual = false;

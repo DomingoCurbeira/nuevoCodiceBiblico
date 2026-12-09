@@ -1,5 +1,66 @@
 [
   {
+    "id": "jacob-y-esau-genesis-33",
+    "slug": "jacob-y-esau-estar-en-paz-sin-caminar-juntos",
+    "titulo": "Jacob y Esaú: Estar en paz sin caminar juntos",
+    "subtitulo": "Lo que Génesis 33 nos enseña sobre el perdón, la confianza y los límites saludables a la luz de la gracia.",
+    "categoria": "RELACIONES · ANTIGUO TESTAMENTO",
+    "serie": "Teología Reformada",
+    "referencia": "Génesis 33:1–17; 35:29 · Efesios 4:32 · Romanos 12:18",
+    "autor": "Códice Bíblico",
+    "edicion": "Episodio 14",
+    "fecha": "9 de diciembre de 2026",
+    "portada": "assets/covers/jacob-y-esau-genesis-33.webp",
+    "pdfUrl": "assets/pdfs/jacob-y-esau-genesis-33.pdf",
+    "palabras": 690,
+    "apoyoUrl": "https://ko-fi.com/codicebiblico",
+    "fichaLuzGracia": {
+      "hash": "perdon-confianza-cercania",
+      "titulo": "Perdón, Confianza y Cercanía (Génesis 33)"
+    },
+    "infografia": {
+      "tema_central": "Jen (חֵן): El Perdón Nace de la Cruz; la Confianza y la Cercanía Se Disciernen Con Sabiduría",
+      "contraste": {
+        "error_titulo": "Culpa Religiosa: «Si Ya Perdonaste, Todo Debe Volver a Ser Igual»",
+        "error_puntos": [
+          "Confunde poner límites sanos con guardar rencor o falta de perdón verdadero.",
+          "Exige confianza instantánea usando versículos como presión, sin esperar frutos reales.",
+          "Obliga a mantener cercanía o convivencia aunque no haya paz ni un mismo rumbo."
+        ],
+        "verdad_titulo": "Sabiduría Bíblica: Perdón Gratuito y Límites Prudentes (Gén. 33; Ef. 4:32)",
+        "verdad_puntos": [
+          "Perdón (se da por gracia): sueltas la deuda y el deseo de venganza porque Cristo te perdonó primero.",
+          "Confianza (se reconstruye con frutos): sana con tiempo, verdad, arrepentimiento y coherencia.",
+          "Cercanía (se discierne con sabiduría): Jacob y Esaú se abrazaron en paz y luego siguieron hacia Seir y Sucot."
+        ]
+      },
+      "flujo": [
+        {
+          "paso": "1. Perdón (Gracia)",
+          "detalle": "Efesios 4:32: soltar la deuda y la amargura delante de Dios, libre de venganza."
+        },
+        {
+          "paso": "2. Confianza (Frutos)",
+          "detalle": "No se impone por culpa; se reconstruye despacio con verdad y hechos consistentes."
+        },
+        {
+          "paso": "3. Cercanía (Sabiduría)",
+          "detalle": "Romanos 12:18 y Génesis 33:16–17: a veces la distancia prudente protege la paz."
+        }
+      ],
+      "axiomas": [
+        "«El perdón nace de la cruz; los límites nacen de la sabiduría (Efesios 4:32; Proverbios 4:23).»",
+        "«Puedes desearle sinceramente el bien a quien te hirió, soltar toda amargura y, al mismo tiempo, no devolverle el mismo lugar en tu vida.»",
+        "«En Génesis 33, la gracia (jen) desarmó la venganza; la sabiduría trazó caminos distintos en paz.»"
+      ],
+      "terminos_etymos": [
+        "Jen",
+        "Charízomai",
+        "Shalóm"
+      ]
+    }
+  },
+  {
     "id": "obediencia-en-cristo-no-maquillaje",
     "slug": "la-obediencia-habita-en-cristo-no-en-el-maquillaje-de-la-carne",
     "titulo": "La Obediencia Habita en Cristo, No en el Maquillaje de la Carne",
