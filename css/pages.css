@@ -5461,7 +5461,66 @@
   font-family: inherit;
 }
 
+/* Navegación secuencial Anterior / Siguiente entre las 9 fichas */
+.gal5-stepper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  padding-top: 0.35rem;
+}
+
+.gal5-step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.85rem 1.1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.gal5-step-btn--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.gal5-step-btn:hover {
+  border-color: var(--accent-bronze);
+  background-color: var(--accent-bronze-light);
+  transform: translateY(-1px);
+}
+
+.gal5-step-dir {
+  font-family: var(--font-sans);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-bronze-dark);
+}
+
+.gal5-step-btn strong {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
 @media (max-width: 768px) {
+  .gal5-stepper {
+    grid-template-columns: 1fr;
+  }
+
+  .gal5-step-btn--next {
+    align-items: flex-start;
+    text-align: left;
+  }
   .gal5-subnav {
     padding: 0.85rem 1.15rem;
   }

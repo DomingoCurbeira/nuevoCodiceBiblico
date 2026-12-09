@@ -16,9 +16,9 @@
         "frutoGriego": "agápē",
         "badge": null,
         "obraCarne": "Enemistades",
-        "obraGriego": null,
+        "obraGriego": "échthrai",
         "claveRapida": "Entrega que busca el bien vs. hostilidad y cierre del corazón.",
-        "detailSlug": null
+        "detailSlug": "amor-vs-enemistades"
       },
       {
         "numero": "02",
@@ -26,9 +26,9 @@
         "frutoGriego": "chará",
         "badge": null,
         "obraCarne": "Envidias y celos",
-        "obraGriego": null,
+        "obraGriego": "phthónoi · zēlos",
         "claveRapida": "Alegría en Dios vs. amargura por lo que otro tiene o recibe.",
-        "detailSlug": null
+        "detailSlug": "gozo-vs-envidias-y-celos"
       },
       {
         "numero": "03",
@@ -36,9 +36,9 @@
         "frutoGriego": "eirēnē",
         "badge": null,
         "obraCarne": "Pleitos y disensiones",
-        "obraGriego": null,
+        "obraGriego": "éris · dichostasíai",
         "claveRapida": "Serenidad que une vs. choque verbal y división constante.",
-        "detailSlug": null
+        "detailSlug": "paz-vs-pleitos-y-disensiones"
       },
       {
         "numero": "04",
@@ -56,9 +56,9 @@
         "frutoGriego": "chrēstótēs",
         "badge": null,
         "obraCarne": "Contiendas",
-        "obraGriego": null,
+        "obraGriego": "eritheíai",
         "claveRapida": "Trato amable y suave vs. rivalidad dura por salirse con la suya.",
-        "detailSlug": null
+        "detailSlug": "benignidad-vs-contiendas"
       },
       {
         "numero": "06",
@@ -66,9 +66,9 @@
         "frutoGriego": "agathōsýnē",
         "badge": null,
         "obraCarne": "Inmundicia",
-        "obraGriego": null,
+        "obraGriego": "akatharsía",
         "claveRapida": "Rectitud generosa vs. corrupción interior que termina dañando.",
-        "detailSlug": null
+        "detailSlug": "bondad-vs-inmundicia"
       },
       {
         "numero": "07",
@@ -76,9 +76,9 @@
         "frutoGriego": "pístis",
         "badge": null,
         "obraCarne": "Idolatría y adulterio",
-        "obraGriego": null,
+        "obraGriego": "eidōlolatría · moicheía",
         "claveRapida": "Lealtad firme a Dios y al pacto vs. corazón dividido e infiel.",
-        "detailSlug": null
+        "detailSlug": "fe-vs-idolatria-y-adulterio"
       },
       {
         "numero": "08",
@@ -86,9 +86,9 @@
         "frutoGriego": "praýtēs",
         "badge": null,
         "obraCarne": "Herejías (bandos/facciones)",
-        "obraGriego": null,
+        "obraGriego": "hairéseis",
         "claveRapida": "Fuerza bajo control que escucha vs. orgullo rígido que divide.",
-        "detailSlug": null
+        "detailSlug": "mansedumbre-vs-herejias"
       },
       {
         "numero": "09",
@@ -96,9 +96,9 @@
         "frutoGriego": "enkráteia",
         "badge": null,
         "obraCarne": "Lascivia, fornicación, borracheras y orgías",
-        "obraGriego": null,
+        "obraGriego": "asélgeia · porneía",
         "claveRapida": "Dominio propio guiado por el Espíritu vs. apetitos sin freno.",
-        "detailSlug": null
+        "detailSlug": "templanza-vs-lascivia-y-excesos"
       }
     ],
     "cierreGracia": {
@@ -109,8 +109,173 @@
   },
   "fichas": [
     {
-      "slug": "paciencia-vs-iras",
+      "slug": "amor-vs-enemistades",
       "etiqueta": "Serie Gálatas 5 · Ficha 1 de 9",
+      "titulo": "Amor vs. Enemistades",
+      "subtitulo": "Entregarse por el bien del otro frente a cerrar el corazón desde la herida.",
+      "referencia": "Gálatas 5:20, 22",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En el Nuevo Testamento, agápē no es un impulso emocional pasajero, sino el amor que busca el bien real del otro; frente a échthrai (en plural), que describe hostilidades y muros de rechazo.",
+        "terminoDestacado": "agápē"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Amor",
+        "terminoGriego": "agápē",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Amor de entrega que busca el bien del prójimo, incluso cuando no coincide contigo ni puede devolverte el favor."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "Falsa empatía para caer bien ni un sentimiento frágil que se apaga en cuanto alguien te decepciona."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "El amor de Cristo derramado en tu corazón por el Espíritu (Romanos 5:5), que ama primero sin exigir méritos previos."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Enemistades",
+        "terminoGriego": "échthrai, en plural",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Actitud hostil, rencor guardado y cierre interior que convierte al prójimo en adversario."
+          },
+          {
+            "etiqueta": "Raíz del problema",
+            "texto": "Brota cuando el orgullo herido levanta defensas y mide a las personas según cuánto le convienen o cuánto le fallaron."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "No puedes amar con agápē desde un corazón vacío.",
+        "texto": "Cuando descubras frialdad o rechazo hacia alguien, no finjas una sonrisa religiosa ni te condenes: vuelve a mirar cómo Cristo te amó cuando aún eras enemigo, y deja que Su amor te ablande desde adentro."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-1",
+        "titulo": "Amor: La Falsa Empatía vs. El Amor de Cruz"
+      }
+    },
+    {
+      "slug": "gozo-vs-envidias-y-celos",
+      "etiqueta": "Serie Gálatas 5 · Ficha 2 de 9",
+      "titulo": "Gozo vs. Envidias y celos",
+      "subtitulo": "Alegrarse por gracia frente a amargarse comparando vidas.",
+      "referencia": "Gálatas 5:20–22",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En el griego bíblico, chará (gozo) comparte la misma raíz que cháris (gracia): la alegría genuina brota de saberse amado por gracia, no de compararse con nadie.",
+        "terminoDestacado": "chará"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Gozo",
+        "terminoGriego": "chará",
+        "puntos": [
+          {
+            "etiqueta": "Conexión en griego",
+            "texto": "Emparentada con cháris (gracia): alegría honda que nace de lo que Cristo ya hizo, no de lo que hoy te falta."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "Euforia permanente, optimismo forzado ni fingir que las pérdidas o el cansancio no duelen."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "Un ancla tranquila en el alma que puede celebrar el bien ajeno porque en Cristo ya lo tiene todo."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Envidias y celos",
+        "terminoGriego": "phthónoi y zēlos",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Amargura porque otro tenga algo bueno (phthónos) y ardor competitivo por no quedarse atrás (zēlos)."
+          },
+          {
+            "etiqueta": "Trampa invisible",
+            "texto": "Convierte la bendición de tu hermano en una amenaza para tu valor personal, robándote la gratitud por lo que Dios ya te dio."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "La comparación siempre apaga el gozo; la gracia siempre lo enciende.",
+        "texto": "Cuando te sorprendas midiendo tu vida con la de otro, recuerda que el Padre no reparte Su amor por cuotas escasas: en Cristo ya eres plenamente aceptado, visto y sostenido."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-2",
+        "titulo": "Gozo: La Euforia Emocional vs. El Ancla de Salvación"
+      }
+    },
+    {
+      "slug": "paz-vs-pleitos-y-disensiones",
+      "etiqueta": "Serie Gálatas 5 · Ficha 3 de 9",
+      "titulo": "Paz vs. Pleitos y disensiones",
+      "subtitulo": "Serenidad que reconcilia frente a la necesidad de ganar cada discusión.",
+      "referencia": "Gálatas 5:20, 22",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En griego, dichostasía (disensión) se forma de dícha («partido en dos») y stásis («postura fija»): lo opuesto a eirēnē (paz), que une y restaura la armonía.",
+        "terminoDestacado": "eirēnē"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Paz",
+        "terminoGriego": "eirēnē",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Quietud interior y armonía reconciliadora que brotan de estar en paz con Dios por medio de Cristo (Romanos 5:1)."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "Controlar cada detalle para evitar roces ni callar por miedo cuando hace falta hablar con verdad."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "Serenidad confiada que puede escuchar sin sentirse amenazada y ceder el ego sin perder su identidad."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Pleitos y disensiones",
+        "terminoGriego": "éris y dichostasíai",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Choque verbal constante por tener la última palabra (éris) y fractura que parte vínculos en dos bandos (dichostasíai)."
+          },
+          {
+            "etiqueta": "Señal de alerta",
+            "texto": "Cuando el ego necesita ganar cada debate para sentirse seguro, conversar deja de buscar luz y se vuelve campo de batalla."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "Quien ya fue reconciliado en la cruz no necesita ganar cada pelea.",
+        "texto": "Cuando sientas el impulso de responder para imponerte o demostrar que tienes razón, detente y recuerda que tu valor no está en juego: descansa en la paz que Cristo compró para ti."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-3",
+        "titulo": "Paz: La Paz del Control vs. La Paz de la Rendición"
+      }
+    },
+    {
+      "slug": "paciencia-vs-iras",
+      "etiqueta": "Serie Gálatas 5 · Ficha 4 de 9",
       "titulo": "Paciencia vs. Iras",
       "subtitulo": "Dos palabras con la misma raíz en el griego, pero con motores opuestos.",
       "referencia": "Gálatas 5:20, 22",
@@ -165,6 +330,281 @@
       "estudioRelacionado": {
         "id": "anatomia-4",
         "titulo": "Paciencia: El Victimismo Religioso vs. La Espera Soberana"
+      }
+    },
+    {
+      "slug": "benignidad-vs-contiendas",
+      "etiqueta": "Serie Gálatas 5 · Ficha 5 de 9",
+      "titulo": "Benignidad vs. Contiendas",
+      "subtitulo": "La suavidad que sirve frente a la rivalidad que busca salirse con la suya.",
+      "referencia": "Gálatas 5:20, 22",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En griego, chrēstótēs (benignidad) viene de chrēstós («suave, útil, amable») —la misma palabra que usa Jesús en Mateo 11:30 para describir Su yugo suave—, frente a eritheíai (rivalidad egoísta).",
+        "terminoDestacado": "chrēstótēs"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Benignidad",
+        "terminoGriego": "chrēstótēs",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Trato amable, tierno y servicial que aligera la carga de quien camina a tu lado, reflejando la dulzura de Jesús."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "«Buenismo» calculado para caer bien, comprar favores o evitar poner límites sanos por cobardía."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "La gracia de Dios haciéndose visible en gestos cotidianos, palabras que sanan y una disposición sincera a bendecir sin cobrar factura."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Contiendas",
+        "terminoGriego": "eritheíai, en plural",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Ambición egoísta, pulseo duro y rivalidad por imponer el propio interés pasando por encima de los demás."
+          },
+          {
+            "etiqueta": "Origen de la palabra",
+            "texto": "En el mundo antiguo describía a quien solo se mueve por paga o hace campaña por interés propio, convirtiendo los vínculos en competencia."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "La dureza suele ser miedo disfrazado de firmeza.",
+        "texto": "Quien ha probado la suavidad del yugo de Cristo no necesita pisotear a otros para hacerse notar. Cuando te sorprendas compitiendo o tratando con aspereza, recuerda la bondad con que el Señor te trata cada día."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-5",
+        "titulo": "Benignidad: El «Buenismo» Transaccional vs. La Gracia Hacia Otros"
+      }
+    },
+    {
+      "slug": "bondad-vs-inmundicia",
+      "etiqueta": "Serie Gálatas 5 · Ficha 6 de 9",
+      "titulo": "Bondad vs. Inmundicia",
+      "subtitulo": "Rectitud generosa que edifica frente a la impureza oculta que daña.",
+      "referencia": "Gálatas 5:19, 22",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En griego, agathōsýnē (bondad) es un término propiamente bíblico que une integridad y generosidad activa; su opuesto, akatharsía (inmundicia), señala lo impuro que mancha el corazón.",
+        "terminoDestacado": "agathōsýnē"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Bondad",
+        "terminoGriego": "agathōsýnē",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Rectitud luminosa y generosa: amar lo bueno y practicarlo con transparencia tanto en público como cuando nadie te ve."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "Moralismo frío para acumular puntos ante Dios ni superioridad espiritual frente a quienes todavía tropiezan."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "La naturaleza limpia de Cristo renovando tus deseos desde la raíz para que el bien brote con verdad y libertad."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Inmundicia",
+        "terminoGriego": "akatharsía",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Impureza moral, pensamientos contaminados y doble intención que ensucian el interior aunque por fuera todo parezca correcto."
+          },
+          {
+            "etiqueta": "Efecto silencioso",
+            "texto": "Lo que se tolera en lo oculto termina enturbiando la conciencia y lastimando tanto a quien lo practica como a quienes le rodean."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "Dios no limpia tu vida pidiéndote que te frotes más fuerte, sino lavándote en Cristo.",
+        "texto": "Cuando notes suciedad en tus deseos o pensamientos, no te escondas con vergüenza ni te resignes: tráelo a la luz de la cruz, donde hay perdón real y una naturaleza nueva."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-6",
+        "titulo": "Bondad: El Moralismo de Méritos vs. La Naturaleza Transformada"
+      }
+    },
+    {
+      "slug": "fe-vs-idolatria-y-adulterio",
+      "etiqueta": "Serie Gálatas 5 · Ficha 7 de 9",
+      "titulo": "Fe / Fidelidad vs. Idolatría y adulterio",
+      "subtitulo": "Un corazón leal al pacto frente a buscar vida en otros altares.",
+      "referencia": "Gálatas 5:19–20, 22",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En Gálatas 5:22, pístis no se limita a creer ideas con la mente, sino a fidelidad confiable; en contraste con eidōlolatría (entregar el alma a sustitutos) y moicheía (romper el pacto).",
+        "terminoDestacado": "pístis"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Fe / Fidelidad",
+        "terminoGriego": "pístis",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Lealtad constante hacia Dios y hacia las personas: ser alguien digno de confianza porque su corazón está anclado en Cristo."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "«Fe mágica» para exigirle resultados a Dios ni jurar constancia apoyado solo en tu propia fuerza de voluntad."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "La estabilidad serena de quien descansa en un Dios que siempre cumple Su palabra y permanece fiel (2 Timoteo 2:13)."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Idolatría y adulterio",
+        "terminoGriego": "eidōlolatría y moicheía",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Buscar identidad o refugio fuera de Dios (idolatría) y traicionar la lealtad del pacto por un deseo inmediato (adulterio)."
+          },
+          {
+            "etiqueta": "Raíz común",
+            "texto": "Ambos nacen de un corazón dividido que duda de que Dios sea suficiente y sale a pedirle a otros altares lo que solo Él puede dar."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "Tu fidelidad descansa en la fidelidad de Cristo, no al revés.",
+        "texto": "Cuando notes que tu corazón empieza a dividirse detrás de falsas seguridades o promesas vacías, no te hundas en culpa: vuelve al Esposo fiel que jamás te abandona ni te reemplaza."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-7",
+        "titulo": "Fe (Fidelidad): La Fe Mágica vs. La Lealtad Inquebrantable"
+      }
+    },
+    {
+      "slug": "mansedumbre-vs-herejias",
+      "etiqueta": "Serie Gálatas 5 · Ficha 8 de 9",
+      "titulo": "Mansedumbre vs. Herejías (bandos/facciones)",
+      "subtitulo": "Fuerza rendida que escucha frente al orgullo rígido que divide.",
+      "referencia": "Gálatas 5:20, 23",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En griego, praýtēs (mansedumbre) describía la fuerza domada y dócil a la rienda; mientras hairéseis (bandos/facciones) viene de hairéō («escoger para sí»), un ego excluyente que fractura el cuerpo.",
+        "terminoDestacado": "praýtēs"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Mansedumbre",
+        "terminoGriego": "praýtēs",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Fuerza real bajo el gobierno de Dios: capacidad de escuchar, corregir con ternura y recibir corrección sin ponerse a la defensiva."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "Debilidad de carácter, timidez paralizante ni falsa modestia que busca aplausos por parecer humilde."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "El corazón de Jesús —«manso y humilde» (Mateo 11:29)—, tan seguro en el Padre que no necesita imponerse ni despreciar a nadie."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Herejías (bandos)",
+        "terminoGriego": "hairéseis, facciones",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Espíritu sectario que arma bandos exclusivos alrededor de preferencias, egos o «grupos de los más espirituales»."
+          },
+          {
+            "etiqueta": "Señal de alerta",
+            "texto": "Cuando tener la razón te importa más que amar a tu hermano y empiezas a etiquetar y excluir a todo el que no piensa igual."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "La verdad del Evangelio jamás produce soberbia.",
+        "texto": "Cuando el Espíritu gobierna tu carácter, te hace firme en Cristo y a la vez suave con las personas: libre para escuchar sin miedo y para construir unidad donde la carne levanta bandos."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-8",
+        "titulo": "Mansedumbre: La Falsa Modestia vs. El Poder Sometido"
+      }
+    },
+    {
+      "slug": "templanza-vs-lascivia-y-excesos",
+      "etiqueta": "Serie Gálatas 5 · Ficha 9 de 9",
+      "titulo": "Templanza vs. Lascivia y excesos",
+      "subtitulo": "Dominio interior del Espíritu frente a los apetitos sin freno.",
+      "referencia": "Gálatas 5:19, 21, 23",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En griego, enkráteia (templanza o dominio propio) une en («dentro») + krátos («fuerza/gobierno»): no es represión externa, sino gobierno interior del Espíritu frente a asélgeia (desenfreno sin límites).",
+        "terminoDestacado": "enkráteia"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Templanza",
+        "terminoGriego": "enkráteia",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Libertad interior para decir «sí» a lo que edifica y «no» a los impulsos que esclavizan, guiado desde adentro por el Espíritu."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "Represión legalista basada en culpa, listas rígidas de prohibiciones o apretar los dientes contando días sin caer."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "La gracia de Dios enseñándonos a vivir con sobriedad (Tito 2:11–12), porque un corazón saciado en Cristo deja de mendigar placeres que lo destruyen."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Lascivia, fornicación, borracheras y orgías",
+        "terminoGriego": "asélgeia · porneía · méthai · kōmoi",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "Apetitos desbocados que toman el volante —en lo sexual, el consumo o los excesos— buscando anestesiar el vacío del alma."
+          },
+          {
+            "etiqueta": "Promesa engañosa",
+            "texto": "Prometen libertad inmediata y alivio rápido, pero siempre terminan cobrando en esclavitud, agotamiento interior y culpa."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "El dominio propio no nace de temer al castigo, sino de conocer un gozo mayor.",
+        "texto": "Cuando un impulso quiera gobernar tu vida, no pelees solo a fuerza de voluntad: vuelve tus ojos a Cristo, quien ya rompió el poder del pecado y te sostiene desde adentro con Su Espíritu."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-9",
+        "titulo": "Templanza: La Represión Legalista vs. El Dominio Propio"
       }
     }
   ]

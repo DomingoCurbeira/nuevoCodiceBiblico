@@ -272,7 +272,14 @@
 
         ctx.fillStyle = '#3F3F46';
         ctx.font = '600 17.5px "Lora", Georgia, serif';
-        const obraTxt = c.obraGriego ? `${c.obraCarne} (${c.obraGriego})` : c.obraCarne;
+        let obraTxt = c.obraGriego ? `${c.obraCarne} (${c.obraGriego})` : c.obraCarne;
+        const maxObraW = rowW - 384;
+        if (ctx.measureText(obraTxt).width > maxObraW) {
+          ctx.font = '600 15px "Lora", Georgia, serif';
+          if (ctx.measureText(obraTxt).width > maxObraW) {
+            obraTxt = c.obraCarne;
+          }
+        }
         ctx.fillText(obraTxt, splitX + 16, y + 48);
 
         // Clave rápida inferior
@@ -407,18 +414,30 @@
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#161618';
-      ctx.font = '700 50px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(ficha.titulo, W / 2, 186);
+      let titleSize = 50;
+      ctx.font = `700 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
+      while (ctx.measureText(ficha.titulo).width > W - 150 && titleSize > 34) {
+        titleSize -= 2;
+        ctx.font = `700 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
+      }
+      ctx.fillText(ficha.titulo, W / 2, 184);
 
       ctx.fillStyle = '#52525A';
-      ctx.font = 'italic 400 22px "Lora", Georgia, serif';
-      ctx.fillText(ficha.subtitulo, W / 2, 224);
+      ctx.font = 'italic 400 21px "Lora", Georgia, serif';
+      const subLines = wrapLines(ctx, ficha.subtitulo, W - 150);
+      let subY = 220;
+      for (const sl of subLines.slice(0, 2)) {
+        ctx.fillText(sl, W / 2, subY);
+        subY += 27;
+      }
 
-      // Bloque dato griego
+      // Bloque dato griego (altura dinámica para 2 o 3 líneas sin recorte)
       const gx = 74;
       const gw = W - 148;
-      const gy = 252;
-      const gh = 112;
+      const gy = subY + 6;
+      ctx.font = '400 19px "Lora", Georgia, serif';
+      const gLines = wrapLines(ctx, ficha.datoGriego.texto, gw - 52);
+      const gh = Math.max(104, 58 + gLines.length * 26);
       roundRect(ctx, gx, gy, gw, gh, 12);
       ctx.fillStyle = '#F7F2E7';
       ctx.fill();
@@ -429,22 +448,22 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#7A5F2B';
       ctx.font = '700 13px "Inter", sans-serif';
-      ctx.fillText(`✦  ${ficha.datoGriego.etiqueta.toUpperCase()}`, gx + 26, gy + 34);
+      ctx.fillText(`✦  ${ficha.datoGriego.etiqueta.toUpperCase()}`, gx + 26, gy + 32);
 
       ctx.fillStyle = '#161618';
-      ctx.font = '400 20px "Lora", Georgia, serif';
-      const gLines = wrapLines(ctx, ficha.datoGriego.texto, gw - 52);
-      let gty = gy + 66;
+      ctx.font = '400 19px "Lora", Georgia, serif';
+      let gty = gy + 62;
       for (const l of gLines) {
         ctx.fillText(l, gx + 26, gty);
-        gty += 28;
+        gty += 26;
       }
 
       // Dos columnas comparativas (Fruto izq cálido | Carne der neutro)
-      const colY = gy + gh + 24;
+      const colY = gy + gh + 20;
       const colGap = 24;
       const colW = (gw - colGap) / 2;
-      const colH = 540;
+      const closeReserve = 246;
+      const colH = Math.min(545, H - colY - closeReserve - 110);
 
       // Columna Fruto del Espíritu (izquierda)
       roundRect(ctx, gx, colY, colW, colH, 14);
@@ -459,31 +478,34 @@
 
       ctx.fillStyle = '#7A5F2B';
       ctx.font = '700 13px "Inter", sans-serif';
-      ctx.fillText(`☀️  ${ficha.fruto.etiqueta.toUpperCase()}`, gx + 26, colY + 38);
+      ctx.fillText(`☀️  ${ficha.fruto.etiqueta.toUpperCase()}`, gx + 26, colY + 36);
 
       ctx.fillStyle = '#161618';
-      ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(ficha.fruto.titulo, gx + 26, colY + 76);
+      ctx.font = '700 31px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(ficha.fruto.titulo, gx + 26, colY + 72);
 
       ctx.fillStyle = '#7A5F2B';
-      ctx.font = 'italic 600 19px "Lora", Georgia, serif';
-      ctx.fillText(`(${ficha.fruto.terminoGriego})`, gx + 26, colY + 104);
+      ctx.font = 'italic 600 18.5px "Lora", Georgia, serif';
+      ctx.fillText(`(${ficha.fruto.terminoGriego})`, gx + 26, colY + 99);
 
-      let fy = colY + 140;
+      let fy = colY + 134;
+      const fruitPtGap = ficha.fruto.puntos.length >= 4 ? 10 : 16;
+      const fruitLineH = ficha.fruto.puntos.length >= 4 ? 23.5 : 25;
       for (const p of ficha.fruto.puntos) {
+        if (fy > colY + colH - 36) break;
         ctx.fillStyle = '#7A5F2B';
-        ctx.font = '700 13px "Inter", sans-serif';
+        ctx.font = '700 12.5px "Inter", sans-serif';
         ctx.fillText(p.etiqueta.toUpperCase(), gx + 26, fy);
-        fy += 24;
+        fy += 22;
         ctx.fillStyle = '#1F1F23';
-        ctx.font = '400 18.5px "Lora", Georgia, serif';
+        ctx.font = '400 18px "Lora", Georgia, serif';
         const lines = wrapLines(ctx, p.texto, colW - 52);
         for (const l of lines) {
-          if (fy > colY + colH - 16) break;
+          if (fy > colY + colH - 14) break;
           ctx.fillText(l, gx + 26, fy);
-          fy += 25;
+          fy += fruitLineH;
         }
-        fy += 12;
+        fy += fruitPtGap;
       }
 
       // Columna Obra de la carne (derecha)
@@ -497,36 +519,47 @@
 
       ctx.fillStyle = '#6D6D74';
       ctx.font = '700 13px "Inter", sans-serif';
-      ctx.fillText(`☁️  ${ficha.carne.etiqueta.toUpperCase()}`, rx + 26, colY + 38);
+      ctx.fillText(`☁️  ${ficha.carne.etiqueta.toUpperCase()}`, rx + 26, colY + 36);
 
       ctx.fillStyle = '#2B2B30';
-      ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(ficha.carne.titulo, rx + 26, colY + 76);
+      const carneTitleFont = ficha.carne.titulo.length > 26 ? '700 25px "Cormorant Garamond", Georgia, serif' : '700 31px "Cormorant Garamond", Georgia, serif';
+      ctx.font = carneTitleFont;
+      const carneTitleLines = wrapLines(ctx, ficha.carne.titulo, colW - 52);
+      let cHeadY = colY + 70;
+      for (const cl of carneTitleLines.slice(0, 2)) {
+        ctx.fillText(cl, rx + 26, cHeadY);
+        cHeadY += ficha.carne.titulo.length > 26 ? 28 : 34;
+      }
 
       ctx.fillStyle = '#6D6D74';
-      ctx.font = 'italic 600 19px "Lora", Georgia, serif';
-      ctx.fillText(`(${ficha.carne.terminoGriego})`, rx + 26, colY + 104);
+      ctx.font = 'italic 600 17.5px "Lora", Georgia, serif';
+      const carneGreekLines = wrapLines(ctx, `(${ficha.carne.terminoGriego})`, colW - 52);
+      for (const cgl of carneGreekLines.slice(0, 2)) {
+        ctx.fillText(cgl, rx + 26, cHeadY);
+        cHeadY += 24;
+      }
 
-      let cy = colY + 140;
+      let cy = Math.max(colY + 134, cHeadY + 14);
       for (const p of ficha.carne.puntos) {
+        if (cy > colY + colH - 36) break;
         ctx.fillStyle = '#6D6D74';
-        ctx.font = '700 13px "Inter", sans-serif';
+        ctx.font = '700 12.5px "Inter", sans-serif';
         ctx.fillText(p.etiqueta.toUpperCase(), rx + 26, cy);
-        cy += 24;
+        cy += 22;
         ctx.fillStyle = '#44444A';
-        ctx.font = '400 19px "Lora", Georgia, serif';
+        ctx.font = '400 18.5px "Lora", Georgia, serif';
         const lines = wrapLines(ctx, p.texto, colW - 52);
         for (const l of lines) {
-          if (cy > colY + colH - 16) break;
+          if (cy > colY + colH - 14) break;
           ctx.fillText(l, rx + 26, cy);
-          cy += 27;
+          cy += 26;
         }
-        cy += 20;
+        cy += 18;
       }
 
       // Recuadro de cierre A la Luz de la Gracia
-      const keyY = colY + colH + 24;
-      const keyH = H - keyY - 110;
+      const keyY = colY + colH + 20;
+      const keyH = H - keyY - 108;
       roundRect(ctx, gx, keyY, gw, keyH, 14);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
@@ -737,6 +770,34 @@
          </a>`
       : '';
 
+    const allFichas = (dataCache && Array.isArray(dataCache.fichas)) ? dataCache.fichas : [];
+    const idx = allFichas.findIndex((item) => item.slug === ficha.slug);
+    const prevFicha = idx > 0 ? allFichas[idx - 1] : null;
+    const nextFicha = idx >= 0 && idx < allFichas.length - 1 ? allFichas[idx + 1] : null;
+
+    const stepperHtml = allFichas.length > 1
+      ? `<nav class="gal5-stepper" aria-label="Navegación entre fichas de Gálatas 5">
+          ${prevFicha
+            ? `<a href="#galatas-5/${escapeHtml(prevFicha.slug)}" class="gal5-step-btn" data-gal5-slug="${escapeHtml(prevFicha.slug)}">
+                 <span class="gal5-step-dir">← Anterior</span>
+                 <strong>${escapeHtml(prevFicha.titulo)}</strong>
+               </a>`
+            : `<button type="button" class="gal5-step-btn gal5-step-btn--map" id="btn-gal5-step-map-prev">
+                 <span class="gal5-step-dir">← Serie completa</span>
+                 <strong>Mapa General (9 contrastes)</strong>
+               </button>`}
+          ${nextFicha
+            ? `<a href="#galatas-5/${escapeHtml(nextFicha.slug)}" class="gal5-step-btn gal5-step-btn--next" data-gal5-slug="${escapeHtml(nextFicha.slug)}">
+                 <span class="gal5-step-dir">Siguiente →</span>
+                 <strong>${escapeHtml(nextFicha.titulo)}</strong>
+               </a>`
+            : `<button type="button" class="gal5-step-btn gal5-step-btn--next gal5-step-btn--map" id="btn-gal5-step-map-next">
+                 <span class="gal5-step-dir">Fin de la serie</span>
+                 <strong>Volver al Mapa General →</strong>
+               </button>`}
+        </nav>`
+      : '';
+
     container.innerHTML = `
       <div class="gal5-subnav">
         <button type="button" class="gal5-back-btn" id="btn-gal5-back-map">
@@ -794,6 +855,8 @@
           <div class="gal5-grace-label">${ICON_SPARK} <span>${escapeHtml(ficha.cierreGracia.etiqueta)}</span></div>
           <p><strong>${escapeHtml(ficha.cierreGracia.resaltado)}</strong> ${escapeHtml(ficha.cierreGracia.texto)}</p>
         </aside>
+
+        ${stepperHtml}
       </div>
 
       <footer class="salvation-triptych-footer">
@@ -804,6 +867,16 @@
     const backHandler = () => openMapa(container, true);
     document.getElementById('btn-gal5-back-map')?.addEventListener('click', backHandler);
     document.getElementById('btn-gal5-back-map-bottom')?.addEventListener('click', backHandler);
+    document.getElementById('btn-gal5-step-map-prev')?.addEventListener('click', backHandler);
+    document.getElementById('btn-gal5-step-map-next')?.addEventListener('click', backHandler);
+
+    container.querySelectorAll('[data-gal5-slug]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const slug = el.getAttribute('data-gal5-slug');
+        if (slug) openFicha(container, slug, true);
+      });
+    });
 
     const dlBtn = document.getElementById('btn-gal5-download-ficha');
     if (dlBtn) {
