@@ -357,6 +357,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   let triptychActivo = 'salvacion';
 
   const triptychTabsEl = document.getElementById('triptych-tabs');
+  const standardPanelEl = document.getElementById('triptych-standard-panel');
+  const gal5PanelEl = document.getElementById('galatas5-panel');
   const triptychEyebrowEl = document.getElementById('triptych-eyebrow');
   const triptychTitleEl = document.getElementById('salvation-triptych-title');
   const triptychLeadEl = document.getElementById('triptych-lead');
@@ -386,10 +388,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `https://wa.me/?text=${encodeURIComponent(waText)}`;
   }
 
-  function renderTriptych() {
-    const t = TRIPTYCHS[triptychActivo] || TRIPTYCHS.salvacion;
-    const isSix = t.layout === 'six';
-
+  function renderTriptych(gal5Slug) {
     if (triptychTabsEl) {
       triptychTabsEl.querySelectorAll('.triptych-tab-btn').forEach((btn) => {
         const isActive = btn.getAttribute('data-triptych') === triptychActivo;
@@ -397,6 +396,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
     }
+
+    if (triptychActivo === 'galatas5') {
+      if (standardPanelEl) standardPanelEl.hidden = true;
+      if (gal5PanelEl) {
+        gal5PanelEl.hidden = false;
+        if (window.Galatas5Panel && typeof window.Galatas5Panel.render === 'function') {
+          window.Galatas5Panel.render(gal5PanelEl, gal5Slug || null);
+        }
+      }
+      return;
+    }
+
+    if (standardPanelEl) standardPanelEl.hidden = false;
+    if (gal5PanelEl) gal5PanelEl.hidden = true;
+
+    const t = TRIPTYCHS[triptychActivo] || TRIPTYCHS.salvacion;
+    const isSix = t.layout === 'six';
 
     if (triptychEyebrowEl) triptychEyebrowEl.textContent = t.eyebrow;
     if (triptychTitleEl) triptychTitleEl.textContent = t.titulo;
@@ -716,9 +732,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     triptychTabsEl.querySelectorAll('.triptych-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-triptych');
-        if (key && TRIPTYCHS[key]) {
+        if (key && (key === 'galatas5' || TRIPTYCHS[key])) {
           triptychActivo = key;
-          renderTriptych();
+          renderTriptych(null);
+          if (key === 'galatas5') {
+            history.replaceState(null, '', '#galatas-5');
+          } else if (TRIPTYCHS[key]?.hashAnchor) {
+            history.replaceState(null, '', `#${TRIPTYCHS[key].hashAnchor}`);
+          }
         }
       });
     });
@@ -1274,9 +1295,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // Inicializar vista y manejar anclas de URL (#dios-trino, #tres-tiempos-salvacion o cualquier #ficha-id)
+  // Inicializar vista y manejar anclas de URL (#dios-trino, #armadura-de-dios, #galatas-5, #galatas-5/<slug>, #tres-tiempos-salvacion o cualquier #ficha-id)
   function aplicarHashActual(esCargaInicial) {
     const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+    if (hashId === 'galatas-5' || hashId.startsWith('galatas-5/')) {
+      const slug = hashId.startsWith('galatas-5/') ? hashId.slice('galatas-5/'.length) : null;
+      triptychActivo = 'galatas5';
+      renderTriptych(slug);
+      if (esCargaInicial) {
+        renderFilters();
+        renderCards();
+      }
+      return;
+    }
     if (hashId === 'dios-trino') {
       triptychActivo = 'trinidad';
       renderTriptych();
@@ -1315,4 +1346,5 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   aplicarHashActual(true);
   window.addEventListener('hashchange', () => aplicarHashActual(false));
+  window.addEventListener('popstate', () => aplicarHashActual(false));
 });

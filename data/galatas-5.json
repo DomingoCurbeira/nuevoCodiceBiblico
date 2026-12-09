@@ -1,0 +1,171 @@
+{
+  "mapaGeneral": {
+    "slug": "galatas-5",
+    "etiqueta": "Serie Gálatas 5 · Mapa General",
+    "titulo": "Fruto del Espíritu vs. Obras de la Carne",
+    "referencia": "Gálatas 5:19–23",
+    "bajada": "Pablo menciona diecisiete obras de la carne (en plural) frente a un solo fruto del Espíritu (en singular). Este mapa no es una tabla matemática exacta del texto ni una lista de tareas para esforzarte más: es un contraste práctico agrupado desde Gálatas 5 para discernir qué motor está operando en tu corazón.",
+    "estudioRelacionado": {
+      "id": "introduccion-anatomia",
+      "titulo": "Un Solo Fruto, No Nueve Medallas: Por Qué Cristo Debe Crecer"
+    },
+    "contrastes": [
+      {
+        "numero": "01",
+        "fruto": "Amor",
+        "frutoGriego": "agápē",
+        "badge": null,
+        "obraCarne": "Enemistades",
+        "obraGriego": null,
+        "claveRapida": "Entrega que busca el bien vs. hostilidad y cierre del corazón.",
+        "detailSlug": null
+      },
+      {
+        "numero": "02",
+        "fruto": "Gozo",
+        "frutoGriego": "chará",
+        "badge": null,
+        "obraCarne": "Envidias y celos",
+        "obraGriego": null,
+        "claveRapida": "Alegría en Dios vs. amargura por lo que otro tiene o recibe.",
+        "detailSlug": null
+      },
+      {
+        "numero": "03",
+        "fruto": "Paz",
+        "frutoGriego": "eirēnē",
+        "badge": null,
+        "obraCarne": "Pleitos y disensiones",
+        "obraGriego": null,
+        "claveRapida": "Serenidad que une vs. choque verbal y división constante.",
+        "detailSlug": null
+      },
+      {
+        "numero": "04",
+        "fruto": "Paciencia",
+        "frutoGriego": "makrothymía",
+        "badge": "Contraste exacto en griego",
+        "obraCarne": "Iras",
+        "obraGriego": "thymoí",
+        "claveRapida": "«Ánimo largo» que resiste vs. «mecha corta» que estalla.",
+        "detailSlug": "paciencia-vs-iras"
+      },
+      {
+        "numero": "05",
+        "fruto": "Benignidad",
+        "frutoGriego": "chrēstótēs",
+        "badge": null,
+        "obraCarne": "Contiendas",
+        "obraGriego": null,
+        "claveRapida": "Trato amable y suave vs. rivalidad dura por salirse con la suya.",
+        "detailSlug": null
+      },
+      {
+        "numero": "06",
+        "fruto": "Bondad",
+        "frutoGriego": "agathōsýnē",
+        "badge": null,
+        "obraCarne": "Inmundicia",
+        "obraGriego": null,
+        "claveRapida": "Rectitud generosa vs. corrupción interior que termina dañando.",
+        "detailSlug": null
+      },
+      {
+        "numero": "07",
+        "fruto": "Fe / Fidelidad",
+        "frutoGriego": "pístis",
+        "badge": null,
+        "obraCarne": "Idolatría y adulterio",
+        "obraGriego": null,
+        "claveRapida": "Lealtad firme a Dios y al pacto vs. corazón dividido e infiel.",
+        "detailSlug": null
+      },
+      {
+        "numero": "08",
+        "fruto": "Mansedumbre",
+        "frutoGriego": "praýtēs",
+        "badge": null,
+        "obraCarne": "Herejías (bandos/facciones)",
+        "obraGriego": null,
+        "claveRapida": "Fuerza bajo control que escucha vs. orgullo rígido que divide.",
+        "detailSlug": null
+      },
+      {
+        "numero": "09",
+        "fruto": "Templanza",
+        "frutoGriego": "enkráteia",
+        "badge": null,
+        "obraCarne": "Lascivia, fornicación, borracheras y orgías",
+        "obraGriego": null,
+        "claveRapida": "Dominio propio guiado por el Espíritu vs. apetitos sin freno.",
+        "detailSlug": null
+      }
+    ],
+    "cierreGracia": {
+      "etiqueta": "A la Luz de la Gracia",
+      "resaltado": "No es una lista para esforzarte más; es un espejo para discernir quién lleva el volante.",
+      "texto": "La carne produce obras (plural) por reacción automática; el Espíritu produce un solo fruto (singular) cuando permaneces unido a Cristo (Juan 15:5). Cuando notes la columna de la carne en ti, no te condenes ni aprietes los dientes: vuelve a descansar en Él."
+    }
+  },
+  "fichas": [
+    {
+      "slug": "paciencia-vs-iras",
+      "etiqueta": "Serie Gálatas 5 · Ficha 1 de 9",
+      "titulo": "Paciencia vs. Iras",
+      "subtitulo": "Dos palabras con la misma raíz en el griego, pero con motores opuestos.",
+      "referencia": "Gálatas 5:20, 22",
+      "datoGriego": {
+        "etiqueta": "Dato clave del idioma original",
+        "texto": "En el griego original, ambas palabras se construyen sobre el mismo término base: thymós (calor, ebullición o temperamento encendido).",
+        "terminoDestacado": "thymós"
+      },
+      "fruto": {
+        "etiqueta": "Fruto del Espíritu",
+        "titulo": "Paciencia",
+        "terminoGriego": "makrothymía",
+        "puntos": [
+          {
+            "etiqueta": "Etimología",
+            "texto": "makrós (largo) + thymós (hervor)."
+          },
+          {
+            "etiqueta": "Significado",
+            "texto": "Literalmente «ánimo largo» o «mecha larga»: tardar mucho en hervir frente a la provocación, la demora o el roce con otras personas."
+          },
+          {
+            "etiqueta": "Lo que NO es",
+            "texto": "Ponerle una tapa a la olla a presión apretando los dientes mientras hierves por dentro."
+          },
+          {
+            "etiqueta": "Lo que SÍ es",
+            "texto": "La vida de Cristo —quien es lento para la ira— enfriando esa ebullición desde adentro."
+          }
+        ]
+      },
+      "carne": {
+        "etiqueta": "Obra de la carne",
+        "titulo": "Iras",
+        "terminoGriego": "thymoí, en plural",
+        "puntos": [
+          {
+            "etiqueta": "Significado",
+            "texto": "«Mecha corta», ebulliciones repentinas y estallidos de temperamento cuando la presión rebasa el límite y el ego toma el control."
+          },
+          {
+            "etiqueta": "Reacción en cadena",
+            "texto": "En Gálatas 5:20 aparece justo al lado de pleitos (eris, choque verbal) y contiendas (eritheía, rivalidad por ganar el pulso), que suelen dispararse en cuanto se acaba la paciencia."
+          }
+        ]
+      },
+      "cierreGracia": {
+        "etiqueta": "A la Luz de la Gracia",
+        "resaltado": "Notar el enojo a tiempo no es un fracaso espiritual; es lucidez del Espíritu.",
+        "texto": "Sentir una chispa de molestia es humano; la carne gobierna cuando le entregas el micrófono. Cuando percibas que la temperatura sube, no te regañes ni intentes fabricar paciencia a la fuerza: detente y vuelve a descansar en Cristo."
+      },
+      "estudioRelacionado": {
+        "id": "anatomia-4",
+        "titulo": "Paciencia: El Victimismo Religioso vs. La Espera Soberana"
+      }
+    }
+  ]
+}
